@@ -1,0 +1,1109 @@
+// ============================================================
+// NeuralUI — DateInput (custom datepicker) Styles
+// ViewEncapsulation.None — prefijo BEM .neu-date-input
+// ============================================================
+
+@use '../styles/floating-label' as floating;
+
+neu-date-input[hidden] {
+  display: none !important;
+}
+
+$trigger-height: 48px;
+$panel-z: 200;
+$drum-item-h: 36px;
+
+// ---- Host ----
+.neu-date-input-host {
+  display: block;
+  min-width: 0;
+  font-family: var(--neu-font-sans);
+
+  &--sm {
+    .neu-date-input__trigger {
+      min-height: 36px;
+      font-size: var(--neu-text-sm);
+    }
+  }
+
+  &--lg {
+    .neu-date-input__trigger {
+      min-height: 56px;
+    }
+  }
+}
+
+// ---- Label (static) ----
+.neu-date-input__label {
+  display: block;
+  font-size: var(--neu-text-sm);
+  font-weight: 500;
+  color: var(--neu-text-muted);
+  margin-bottom: var(--neu-space-2);
+}
+
+// ---- Floating label ----
+.neu-date-input--float {
+  position: relative;
+
+  .neu-date-input__float-label {
+    @include floating.single-line;
+    position: absolute;
+    pointer-events: none;
+    // Start after the icon (~24px svg + 8px gap + 12px padding-inline-start)
+    inset-inline-start: calc(var(--neu-space-3) + 32px);
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: var(--neu-text-base);
+    color: var(--neu-text-muted);
+    background: transparent;
+    max-inline-size: calc(100% - var(--neu-space-3) - 72px);
+    padding: 0;
+    z-index: 1;
+    transition:
+      top var(--neu-transition),
+      font-size var(--neu-transition),
+      color var(--neu-transition),
+      transform var(--neu-transition),
+      padding var(--neu-transition),
+      background var(--neu-transition);
+  }
+
+  &.neu-date-input--open,
+  &.neu-date-input--has-value {
+    .neu-date-input__float-label {
+      top: 0;
+      transform: translateY(-50%);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--neu-text);
+      background: var(--neu-surface);
+      padding: 0 4px;
+      inset-inline-start: calc(var(--neu-space-3) - 4px);
+      max-inline-size: calc(100% - var(--neu-space-6));
+    }
+  }
+
+  &.neu-date-input--disabled .neu-date-input__float-label {
+    background: var(--neu-surface-2);
+  }
+
+  &.neu-date-input--error .neu-date-input__float-label {
+    color: var(--neu-error-text, var(--neu-error));
+
+    &.neu-date-input--open .neu-date-input__float-label,
+    &.neu-date-input--has-value .neu-date-input__float-label {
+      color: var(--neu-error-text, var(--neu-error));
+    }
+  }
+}
+
+// ---- Root ----
+.neu-date-input {
+  position: relative;
+  font-family: var(--neu-font-sans);
+}
+
+// ---- Trigger ----
+.neu-date-input__trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--neu-space-2);
+  width: 100%;
+  min-width: 0;
+  min-height: var(--neu-control-height, #{$trigger-height});
+  padding: 0 var(--neu-space-3);
+  background: var(--neu-surface);
+  border: 1.5px solid var(--neu-border);
+  border-radius: var(--neu-radius);
+  overflow: hidden;
+  cursor: pointer;
+  text-align: start;
+  font-family: var(--neu-font-sans);
+  font-size: var(--neu-text-base);
+  color: var(--neu-text);
+  transition:
+    border-color var(--neu-transition),
+    box-shadow var(--neu-transition);
+
+  &:hover:not(:disabled) {
+    border-color: var(--neu-border-hover, var(--neu-border));
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background: var(--neu-surface-2);
+  }
+
+  .neu-date-input--disabled & {
+    cursor: not-allowed;
+  }
+
+  .neu-date-input--open & {
+    border-color: var(--neu-primary);
+    box-shadow: var(--neu-focus-ring);
+  }
+
+  .neu-date-input--error & {
+    border-color: var(--neu-error);
+  }
+}
+
+.neu-date-input__field {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  cursor: text;
+
+  &[readonly] {
+    cursor: pointer;
+  }
+
+  &::placeholder {
+    color: var(--neu-text-disabled);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.neu-date-input__clear,
+.neu-date-input__open {
+  display: inline-grid;
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  place-items: center;
+  color: var(--neu-text-muted);
+  font: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: var(--neu-radius-sm, 4px);
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    color: var(--neu-text);
+    background: var(--neu-surface-2);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--neu-primary);
+    outline-offset: 1px;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+}
+
+.neu-date-input__icon {
+  display: flex;
+  align-items: center;
+  color: var(--neu-text-muted);
+  flex-shrink: 0;
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.neu-date-input__chevron {
+  display: block;
+  width: 18px;
+  height: 18px;
+  transition: transform var(--neu-transition);
+
+  .neu-date-input--open & {
+    transform: rotate(180deg);
+    color: var(--neu-primary);
+  }
+}
+
+.neu-date-input__display {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--neu-text);
+  white-space: nowrap;
+
+  &--placeholder {
+    color: var(--neu-text-disabled);
+  }
+}
+
+// ---- Panel ----
+.neu-date-input__panel {
+  position: relative;
+  z-index: $panel-z;
+  background: var(--neu-surface);
+  border: 1.5px solid var(--neu-border);
+  border-radius: var(--neu-radius);
+  box-shadow: var(--neu-shadow-lg);
+  display: flex;
+  flex-direction: column; // tiempo siempre debajo
+  overflow: hidden;
+  animation: neu-datepicker-in 0.12s ease;
+
+  // Para type="time" puro, orientación horizontal (solo el drum)
+  &--time-only {
+    flex-direction: row;
+  }
+
+  &--inline {
+    position: static;
+    z-index: auto;
+    box-shadow: none;
+    animation: none;
+    width: fit-content;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .neu-date-input__panel {
+    inset-inline-start: auto;
+    inset-inline-end: 0;
+    width: min(280px, calc(100vw - 2rem));
+    max-width: calc(100vw - 2rem);
+  }
+
+  .neu-date-input__panel--inline {
+    inset-inline-start: auto;
+    inset-inline-end: auto;
+  }
+}
+
+@keyframes neu-datepicker-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// ---- Calendar ----
+.neu-date-input__calendar {
+  padding: var(--neu-space-3);
+  width: 280px;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.neu-date-input__cal-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--neu-space-1);
+  margin-bottom: var(--neu-space-2);
+}
+
+.neu-date-input__cal-title {
+  font-size: var(--neu-text-sm);
+  font-weight: 600;
+  color: var(--neu-text);
+  text-transform: capitalize;
+}
+
+.neu-date-input__cal-title--pickers {
+  display: flex;
+  flex: 1;
+  min-inline-size: 0;
+  gap: var(--neu-space-1);
+}
+
+.neu-date-input__picker {
+  appearance: none;
+  min-inline-size: 0;
+  block-size: 36px;
+  padding-inline: var(--neu-space-2) 28px;
+  border: 1px solid var(--neu-border);
+  border-radius: var(--neu-radius-sm);
+  background-color: var(--neu-surface);
+  background-image:
+    linear-gradient(
+      45deg,
+      transparent 38%,
+      var(--neu-text-muted) 38%,
+      var(--neu-text-muted) 62%,
+      transparent 62%
+    ),
+    linear-gradient(
+      -45deg,
+      transparent 38%,
+      var(--neu-text-muted) 38%,
+      var(--neu-text-muted) 62%,
+      transparent 62%
+    );
+  background-position:
+    right 16px center,
+    right 10px center;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+  color: var(--neu-text);
+  font: inherit;
+  font-size: var(--neu-text-xs);
+  text-overflow: ellipsis;
+  cursor: pointer;
+
+  &:first-child {
+    flex: 1;
+    padding-inline: var(--neu-space-1) 24px;
+  }
+
+  &:last-child {
+    flex: 0 0 5rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &:hover {
+    background-color: var(--neu-surface-2);
+    border-color: var(--neu-text-muted);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--neu-primary);
+    outline-offset: 2px;
+  }
+}
+
+@supports (appearance: base-select) {
+  .neu-date-input__picker,
+  .neu-date-input__picker::picker(select) {
+    appearance: base-select;
+  }
+
+  .neu-date-input__picker {
+    &:open {
+      border-color: var(--neu-primary);
+    }
+
+    &::picker-icon {
+      display: none;
+    }
+
+    &::picker(select) {
+      max-block-size: 16rem;
+      margin-block-start: var(--neu-space-1);
+      padding: var(--neu-space-1);
+      border: 1px solid var(--neu-border);
+      border-radius: var(--neu-radius);
+      background: var(--neu-surface);
+      color: var(--neu-text);
+      box-shadow: var(--neu-shadow);
+      overflow-y: auto;
+    }
+
+    option {
+      min-block-size: 32px;
+      padding: var(--neu-space-2);
+      border-radius: var(--neu-radius-sm);
+      font: inherit;
+
+      &:hover,
+      &:focus-visible {
+        background: var(--neu-surface-2);
+      }
+
+      &:checked {
+        background: var(--neu-primary-soft);
+        color: var(--neu-primary);
+        font-weight: 600;
+      }
+    }
+  }
+}
+
+.neu-date-input__cal-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: var(--neu-radius-sm);
+  color: var(--neu-text-muted);
+  cursor: pointer;
+  transition:
+    background var(--neu-transition),
+    color var(--neu-transition);
+
+  &:hover {
+    background: var(--neu-surface-2);
+    color: var(--neu-text);
+  }
+
+  svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+.neu-date-input__cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  margin-bottom: 4px;
+
+  &--numbered {
+    grid-template-columns: repeat(8, 1fr);
+  }
+
+  span {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--neu-text-muted);
+    padding: 4px 0;
+    text-transform: uppercase;
+  }
+}
+
+.neu-date-input__cal-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2px;
+}
+
+.neu-date-input__cal-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.neu-date-input__cal-grid--numbered .neu-date-input__cal-week {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+
+.neu-date-input__week-number {
+  display: grid;
+  place-items: center;
+  font-size: var(--neu-text-xs);
+  color: var(--neu-text-muted);
+  user-select: none;
+}
+
+.neu-date-input__period-grid {
+  display: grid;
+  gap: var(--neu-space-1);
+}
+
+.neu-date-input__period-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--neu-space-1);
+}
+
+.neu-date-input__period-grid--month .neu-date-input__period-row {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.neu-date-input__period-grid--month .neu-date-input__period-cell {
+  padding-inline: 2px;
+}
+
+.neu-date-input__period-cell {
+  min-width: 0;
+  min-height: 40px;
+  padding: var(--neu-space-1);
+  border: 0;
+  border-radius: var(--neu-radius-sm);
+  background: transparent;
+  color: var(--neu-text);
+  font: inherit;
+  font-size: var(--neu-text-sm);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: var(--neu-surface-2);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--neu-primary);
+    outline-offset: -2px;
+  }
+
+  &[aria-selected='true'] {
+    background: var(--neu-primary-solid, var(--neu-primary));
+    color: var(--neu-primary-solid-fg, var(--neu-primary-fg));
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.neu-date-input__cal-day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: var(--neu-radius-sm);
+  font-family: var(--neu-font-sans);
+  font-size: var(--neu-text-sm);
+  color: var(--neu-text);
+  cursor: pointer;
+  transition:
+    background var(--neu-transition),
+    color var(--neu-transition);
+
+  &:hover:not(.neu-date-input__cal-day--other):not(.neu-date-input__cal-day--selected) {
+    background: var(--neu-surface-2);
+  }
+
+  &--other {
+    color: var(--neu-text-disabled);
+    pointer-events: none;
+    cursor: default;
+  }
+
+  &--today {
+    color: var(--neu-text);
+    font-weight: 700;
+  }
+
+  &--selected {
+    background: var(--neu-primary-solid, var(--neu-primary-dark, var(--neu-primary))) !important;
+    color: var(--neu-primary-solid-fg, var(--neu-primary-fg)) !important;
+    font-weight: 600;
+  }
+}
+
+.neu-date-input__cal-day:disabled,
+.neu-drp__cell:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.neu-drp__presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--neu-space-2);
+  padding: var(--neu-space-3) var(--neu-space-3) 0;
+}
+
+.neu-drp__preset {
+  border: 1px solid var(--neu-border);
+  border-radius: var(--neu-radius-sm);
+  background: var(--neu-surface);
+  color: var(--neu-text);
+  padding: var(--neu-space-1) var(--neu-space-2);
+  font: inherit;
+  font-size: var(--neu-text-xs);
+  cursor: pointer;
+}
+
+.neu-date-input__cal-title--pickers {
+  display: inline-flex;
+  gap: var(--neu-space-2);
+  align-items: center;
+}
+
+.neu-date-input__picker {
+  display: block;
+  min-width: 0;
+}
+
+.neu-date-input__picker--month {
+  width: 7.5rem;
+}
+
+.neu-date-input__picker--year {
+  width: 5.5rem;
+}
+
+.neu-date-input__cal-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--neu-space-2);
+  padding-top: var(--neu-space-2);
+  border-top: 1px solid var(--neu-border);
+}
+
+.neu-date-input__cal-footer-btn {
+  background: none;
+  border: none;
+  padding: 4px 8px;
+  font-family: var(--neu-font-sans);
+  font-size: var(--neu-text-xs);
+  color: var(--neu-text-muted);
+  cursor: pointer;
+  border-radius: var(--neu-radius-sm);
+  transition:
+    background var(--neu-transition),
+    color var(--neu-transition);
+
+  &:hover {
+    background: var(--neu-surface-2);
+    color: var(--neu-text);
+  }
+
+  &--today {
+    color: var(--neu-text);
+    font-weight: 500;
+
+    &:hover {
+      color: var(--neu-text);
+    }
+  }
+}
+
+// ---- Separator ----
+.neu-date-input__sep {
+  height: 1px;
+  width: 100%;
+  background: var(--neu-border);
+  flex-shrink: 0;
+}
+
+// ---- Time section ----
+.neu-date-input__time {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--neu-space-2);
+  padding: var(--neu-space-3) var(--neu-space-4);
+  flex-shrink: 0;
+}
+
+.neu-date-input__time-colon {
+  flex: 0 0 12px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--neu-text);
+  line-height: 1;
+  margin-bottom: 4px;
+  user-select: none;
+}
+
+// ---- Drum ----
+.neu-date-input__drum {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.neu-date-input__drum-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 32px;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: var(--neu-radius-sm);
+  color: var(--neu-text-muted);
+  cursor: pointer;
+  transition:
+    background var(--neu-transition),
+    color var(--neu-transition);
+
+  &:hover {
+    background: var(--neu-surface-2);
+    color: var(--neu-text);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--neu-primary);
+    outline-offset: -2px;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+.neu-date-input__drum-track {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  // Highlight the center (selected) slot
+  &::before {
+    content: '';
+    position: absolute;
+    top: $drum-item-h; // skip first adjacent item
+    inset-inline-start: 0;
+    inset-inline-end: 0;
+    height: $drum-item-h;
+    background: var(--neu-primary-soft, rgba(0, 122, 255, 0.1));
+    border-radius: var(--neu-radius-sm);
+    pointer-events: none;
+  }
+}
+
+.neu-date-input__drum-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: $drum-item-h;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--neu-text);
+  font: inherit;
+  font-family: var(--neu-font-sans);
+  font-weight: 500;
+  user-select: none;
+  border-radius: var(--neu-radius-sm);
+  transition: opacity var(--neu-transition);
+
+  &:focus-visible {
+    outline: 2px solid var(--neu-primary);
+    outline-offset: -2px;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+
+  &--adjacent {
+    font-size: 13px;
+    color: var(--neu-text-muted);
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background: var(--neu-surface-2);
+    }
+  }
+
+  &--selected {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--neu-text);
+    cursor: default;
+  }
+}
+
+// ---- Error / Hint ----
+.neu-date-input__error {
+  margin-top: var(--neu-space-1);
+  font-size: var(--neu-text-xs);
+  color: var(--neu-error-text, var(--neu-error));
+  font-family: var(--neu-font-sans);
+}
+
+.neu-date-input__hint {
+  margin-top: var(--neu-space-1);
+  font-size: var(--neu-text-xs);
+  color: var(--neu-text-muted);
+  font-family: var(--neu-font-sans);
+}
+
+// ============================================================
+// Range mode styles (type="range") — fusionado desde neu-date-range-picker
+// Range mode styles — merged from neu-date-range-picker
+// ============================================================
+
+.neu-drp {
+  position: relative;
+  display: block;
+  font-family: var(--neu-font-sans);
+
+  &--disabled {
+    opacity: 0.55;
+    pointer-events: none;
+  }
+}
+
+.neu-drp__label {
+  display: block;
+  font-size: var(--neu-text-sm);
+  font-weight: 500;
+  color: var(--neu-text-muted);
+  margin-bottom: var(--neu-space-2);
+}
+
+.neu-drp__trigger {
+  all: unset;
+  display: flex;
+  align-items: center;
+  gap: var(--neu-space-2);
+  width: 100%;
+  min-height: 48px;
+  padding: 0 var(--neu-space-3);
+  border: 1.5px solid var(--neu-border);
+  border-radius: var(--neu-radius);
+  background: var(--neu-surface);
+  color: var(--neu-text);
+  font-size: var(--neu-text-base);
+  font-family: var(--neu-font-sans);
+  cursor: pointer;
+  box-sizing: border-box;
+  transition:
+    border-color var(--neu-transition),
+    box-shadow var(--neu-transition);
+
+  &:hover:not([disabled]) {
+    border-color: var(--neu-border-hover, var(--neu-border));
+  }
+
+  &:focus-visible {
+    outline: none;
+    border-color: var(--neu-primary);
+    box-shadow: var(--neu-focus-ring);
+  }
+
+  &[disabled] {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background: var(--neu-surface-2);
+  }
+
+  .neu-drp--open & {
+    border-color: var(--neu-primary);
+    box-shadow: var(--neu-focus-ring);
+  }
+}
+
+.neu-drp__icon {
+  display: flex;
+  align-items: center;
+  color: var(--neu-text-muted);
+  flex-shrink: 0;
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.neu-drp__value {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  &--placeholder {
+    color: var(--neu-text-disabled);
+  }
+}
+
+.neu-drp__panel {
+  position: relative;
+  background: var(--neu-surface);
+  border: 1.5px solid var(--neu-border);
+  border-radius: var(--neu-radius-lg);
+  box-shadow: var(--neu-shadow-lg);
+  padding: var(--neu-space-4);
+  z-index: 1000;
+  animation: neu-drp-in 100ms ease;
+  min-width: 560px;
+}
+
+@keyframes neu-drp-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.neu-drp__calendars {
+  display: flex;
+  gap: var(--neu-space-6);
+}
+
+.neu-drp__cal {
+  flex: 1;
+}
+
+.neu-drp__cal-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--neu-space-3);
+
+  button {
+    all: unset;
+    padding: 4px 8px;
+    border-radius: var(--neu-radius);
+    cursor: pointer;
+    font-size: 1.1rem;
+    color: var(--neu-text-muted);
+
+    &:hover {
+      background: var(--neu-surface-2);
+    }
+  }
+}
+
+.neu-drp__cal-title {
+  font-size: var(--neu-text-sm);
+  font-weight: 600;
+  text-transform: capitalize;
+  color: var(--neu-text);
+}
+
+.neu-drp__cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.neu-drp__day-label {
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--neu-text-muted);
+  padding: 4px 0;
+}
+
+.neu-drp__cell {
+  all: unset;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: var(--neu-text-sm);
+  cursor: pointer;
+  transition: background var(--neu-transition);
+  box-sizing: border-box;
+  margin: 1px auto;
+
+  &:hover {
+    background: var(--neu-surface-2);
+  }
+
+  &--other-month {
+    opacity: 0.35;
+  }
+
+  &--today {
+    font-weight: 700;
+    border: 1.5px solid var(--neu-primary);
+  }
+
+  &--selected,
+  &--range-start,
+  &--range-end {
+    background: var(--neu-primary-solid, var(--neu-primary-dark, var(--neu-primary)));
+    color: var(--neu-primary-solid-fg, var(--neu-primary-fg));
+    border-radius: 50%;
+  }
+
+  &--in-range {
+    background: var(--neu-primary-soft, rgba(14, 165, 233, 0.15));
+    border-radius: 0;
+  }
+}
+
+.neu-drp__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--neu-space-2);
+  padding-top: var(--neu-space-3);
+  border-top: 1px solid var(--neu-border);
+  margin-top: var(--neu-space-3);
+}
+
+.neu-drp__clear {
+  all: unset;
+  padding: 7px 14px;
+  border-radius: var(--neu-radius);
+  font-size: var(--neu-text-sm);
+  color: var(--neu-text-muted);
+  cursor: pointer;
+  background: var(--neu-surface-2);
+
+  &:hover {
+    background: var(--neu-surface-3, var(--neu-surface-2));
+    color: var(--neu-text);
+  }
+}
+
+.neu-drp__apply {
+  all: unset;
+  padding: 7px 18px;
+  border-radius: var(--neu-radius);
+  font-size: var(--neu-text-sm);
+  font-weight: 500;
+  background: var(--neu-primary-solid, var(--neu-primary-dark, var(--neu-primary)));
+  color: var(--neu-primary-solid-fg, var(--neu-primary-fg));
+  cursor: pointer;
+
+  &:hover:not([disabled]) {
+    filter: brightness(1.08);
+  }
+
+  &[disabled] {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--neu-primary);
+    outline-offset: 2px;
+  }
+}
+
+@media (max-width: 600px) {
+  .neu-drp__panel {
+    inset-inline-start: 0;
+    inset-inline-end: auto;
+    min-width: 0;
+    width: min(100%, 360px, calc(100vw - 2rem));
+    max-width: calc(100vw - 2rem);
+    padding: var(--neu-space-2);
+  }
+
+  .neu-drp__calendars {
+    flex-direction: column;
+    gap: var(--neu-space-4);
+  }
+
+  .neu-drp__cal {
+    width: 100%;
+    max-width: 320px;
+    margin-inline: auto;
+  }
+
+  .neu-drp__footer {
+    flex-wrap: wrap;
+  }
+}
+
+// ---- Sizes / Tamaños ----------------------------------------
+// sm: 36px | md: 48px (default) | lg: 56px

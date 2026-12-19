@@ -1,0 +1,106 @@
+import { PNG } from 'pngjs';
+import pixelmatch from 'pixelmatch';
+import { writeFileSync } from 'node:fs';
+import { isDeepStrictEqual } from 'node:util';
+import assert from 'node:assert/strict';
+
+export async function comparator(sessions) {
+  const pages = sessions.map((s) => s.page);
+  const failures = [];
+  const report = { states: [], accessibility: {}, timing: {} };
+  for (const page of pages) await page.addScriptTag({ path: 'node_modules/axe-core/axe.min.js' });
+  async function accessibility(step, expected = []) {
+    const results = [];
+    for (const page of pages)
+      results.push(
+        await page.evaluate(async () => {
+          const result = await window.axe.run(document, {
+            runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] },
+          });
+          return result.violations.map((v) => ({ id: v.id, targets: v.nodes.map((n) => n.target) }));
+        }),
+      );
+    report.accessibility[step] = results;
+    assert.deepEqual(results[1], results[0]);
+    assert.deepEqual(results[1], expected);
+  }
+  async function compare(step) {
+    const dom = [],
+      png = [];
+    for (const [i, page] of pages.entries()) {
+      await page.bringToFront();
+      await page.evaluate(async () => {
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      });
+      await page.evaluate(() =>
+        Promise.all(
+          document
+            .getAnimations()
+            .filter((a) => a.effect.getTiming().iterations !== Infinity)
+            .map((a) => a.finished.catch(() => {})),
+        ),
+      );
+      // Wait until compositing has settled after the final transition frame.
+      await page.evaluate(
+        () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))),
+      );
+      const name = '.parity/' + step + (i ? '-vue' : '-angular');
+      const state = await page.evaluate(() => {
+        function snapshot(el) {
+          if (el.nodeType === 3) return el.textContent;
+          if (el.nodeType !== 1) return null;
+          const attrs = {};
+          for (const a of [...el.attributes].sort((a, b) => a.name.localeCompare(b.name))) {
+            if (/^(_ng(content|host)-|data-v-[a-f0-9]+$)/.test(a.name)) continue;
+            attrs[a.name] =
+              a.name === 'class'
+                ? [...el.classList].sort()
+                : a.name === 'style'
+                  ? Object.fromEntries(
+                      [...el.style].sort().map((k) => [k, el.style.getPropertyValue(k)]),
+                    )
+                  : a.value;
+          }
+          return [
+            el.localName,
+            attrs,
+            ...[...el.childNodes].map(snapshot).filter((c) => c !== null && c !== ''),
+          ];
+        }
+        return {
+          components: [...document.querySelectorAll('main > *,.cdk-overlay-container:not(:empty),body > .cdk-drag-preview')].map(
+            snapshot,
+          ),
+          fields: [...document.querySelectorAll('main input, main textarea')].map((e) => [
+            e.value,
+            e.checked,
+            e.indeterminate,
+          ]),
+          editorValue: document.querySelector('td input')?.value ?? null,
+          focusedRow: document.activeElement.closest('tr')?.dataset.rowToken ?? null,
+          form: document.forms[0] ? [...new FormData(document.forms[0])] : [],
+          events: window.events,
+          focus: [
+            document.activeElement.tagName,
+            document.activeElement.id,
+            [...document.activeElement.classList].sort(),
+          ],
+        };
+      });
+      writeFileSync(name + '.json', JSON.stringify(state, null, 2));
+      dom.push(state);
+      png.push(PNG.sync.read(await page.screenshot({ path: name + '.png', animations: 'disabled' })));
+    }
+    const pixels = pixelmatch(png[0].data, png[1].data, null, png[0].width, png[0].height, {
+      threshold: 0,
+      includeAA: true,
+    });
+    const diff = Object.keys(dom[0]).filter((k) => !isDeepStrictEqual(dom[0][k], dom[1][k]));
+    report.states.push({ step, diff, pixels });
+    if (diff.length || pixels) failures.push({ step, diff, pixels });
+  }
+  const both = async (action) => {
+    for (const p of pages) await action(p);
+  };
+  return { pages, report, failures, compare, accessibility, both };
+}

@@ -1,0 +1,72 @@
+
+    :host,
+    .editor {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      min-width: 0;
+      gap: var(--neu-space-5);
+      overflow-wrap: anywhere;
+    }
+    :host {
+      container-type: inline-size;
+    }
+    nav,
+    .entry,
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--neu-space-3);
+    }
+    nav {
+      gap: var(--neu-space-1);
+      padding-block-end: var(--neu-space-3);
+      border-block-end: 1px solid var(--neu-border);
+    }
+    .identity {
+      display: grid;
+      justify-items: start;
+      gap: var(--neu-space-1);
+      flex: 1 1 10rem;
+    }
+    .identity button,
+    nav button {
+      padding: var(--neu-space-1) 0;
+      line-height: 1.4;
+      text-align: start;
+      overflow-wrap: anywhere;
+    }
+    .entry {
+      justify-content: space-between;
+    }
+    .editor {
+      padding: var(--neu-space-3);
+      border: 1px solid var(--neu-border);
+      border-radius: var(--neu-radius-md);
+    }
+    button,
+    .entry > div,
+    neu-data-view {
+      min-width: 0;
+      max-width: 100%;
+      white-space: normal;
+    }
+    small {
+      color: var(--neu-text-muted);
+    }
+    @container (max-width: 27rem) {
+      .entry .actions {
+        flex-basis: 100%;
+      }
+      .actions {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.25rem), 1fr));
+        align-items: stretch;
+      }
+      .actions button {
+        padding-inline: var(--neu-space-1);
+        line-height: 1.25;
+        min-height: 2.75rem;
+      }
+    }
+  

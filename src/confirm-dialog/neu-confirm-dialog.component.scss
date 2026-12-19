@@ -1,0 +1,122 @@
+.neu-confirm-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--neu-surface-1, #ffffff);
+  border: 1px solid var(--neu-border-color, #e5e7eb);
+  border-radius: var(--neu-radius-xl, 16px);
+  box-shadow: 0 20px 40px -8px rgb(0 0 0 / 0.18);
+  padding: 24px;
+  width: clamp(280px, 90vw, 420px);
+  animation: neu-confirm-in 140ms ease;
+
+  /* ── Title ─────────────────────────────────────────────────────── */
+  &__title {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--neu-text-primary, #111);
+  }
+
+  /* ── Message ────────────────────────────────────────────────────── */
+  &__message {
+    margin: 0;
+    font-size: 0.9375rem;
+    color: var(--neu-text-secondary, #4b5563);
+    line-height: 1.55;
+  }
+
+  /* ── Actions ────────────────────────────────────────────────────── */
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 4px;
+  }
+
+  &__btn {
+    all: unset;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 8px 18px;
+    border-radius: var(--neu-radius, 8px);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid var(--neu-focus-ring, #0ea5e9);
+      outline-offset: 2px;
+    }
+
+    &--reject {
+      color: var(--neu-text-secondary, #4b5563);
+      background: var(--neu-surface-2, #f3f4f6);
+
+      &:hover {
+        background: var(--neu-surface-3, #e5e7eb);
+      }
+
+      &.neu-confirm-dialog__btn--danger {
+        background: var(--neu-error, #ef4444);
+        color: var(--neu-primary-fg);
+
+        &:hover {
+          filter: brightness(1.08);
+        }
+      }
+    }
+
+    &--primary {
+      background: var(
+        --neu-primary-solid,
+        var(--neu-primary-dark, var(--neu-primary, #006ee6))
+      );
+      color: var(--neu-primary-solid-fg, var(--neu-primary-fg));
+
+      &:hover {
+        background: var(--neu-primary-solid-hover, var(--neu-primary-dark, #005fcc));
+      }
+    }
+
+    &--danger {
+      background: var(--neu-error, #ef4444);
+      color: var(--neu-primary-fg);
+
+      &:hover {
+        filter: brightness(1.08);
+      }
+    }
+  }
+}
+
+@media (max-width: 360px) {
+  .neu-confirm-dialog {
+    padding: 20px;
+
+    &__actions,
+    &__btn {
+      width: 100%;
+    }
+
+    &__btn {
+      text-align: center;
+    }
+  }
+}
+
+@keyframes neu-confirm-in {
+  from {
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ── Backdrop ────────────────────────────────────────────────── */
+.neu-confirm-dialog-backdrop {
+  background: var(--neu-overlay-bg);
+  backdrop-filter: blur(2px);
+}

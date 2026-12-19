@@ -1,0 +1,221 @@
+// ============================================================
+// NeuralUI — Sidebar Component Styles  (light theme v2)
+// ViewEncapsulation.None — prefijo BEM .neu-sidebar
+// ============================================================
+@use '../styles/breakpoints' as *;
+
+// ---- Overlay ----
+.neu-sidebar__overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--neu-overlay-bg-soft);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: var(--neu-z-overlay, 400);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--neu-transition-slow);
+
+  &--visible {
+    opacity: 1;
+    pointer-events: all;
+  }
+}
+
+// ---- Panel base (modo overlay) / Base panel (overlay mode) ----
+.neu-sidebar {
+  position: fixed;
+  top: 0;
+  inset-inline-start: 0;
+  height: 100dvh;
+  width: 100%;
+  background: var(--neu-sidebar-bg, var(--neu-surface));
+  border-inline-end: 1px solid var(--neu-border);
+  // The drawer must always sit above its own blurred backdrop, regardless of
+  // the global token ordering used by the consuming application.
+  z-index: calc(var(--neu-z-overlay, 400) + 1);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(-100%);
+  transition:
+    transform var(--neu-transition-slow),
+    box-shadow var(--neu-transition-slow);
+  overflow: hidden;
+
+  @include neu-from-mobile {
+    width: var(--neu-sidebar-width, 260px);
+  }
+
+  // Overlay abierto (izquierda)
+  &--open:not(.neu-sidebar--persistent):not(.neu-sidebar--right) {
+    transform: translateX(0);
+    box-shadow: var(--neu-shadow-lg);
+  }
+
+  // ---- Variante derecha / Right variant ----
+  &--right {
+    inset-inline-start: auto;
+    inset-inline-end: 0;
+    border-inline-end: none;
+    border-inline-start: 1px solid var(--neu-border);
+    transform: translateX(100%);
+
+    &.neu-sidebar--open:not(.neu-sidebar--persistent) {
+      transform: translateX(0);
+      box-shadow: var(--neu-shadow-lg);
+    }
+  }
+
+  // ---- Modo persistente (desktop) / Persistent mode ----
+  &--persistent {
+    position: sticky;
+    top: var(--neu-header-height);
+    height: calc(100dvh - var(--neu-header-height));
+    transform: none;
+    box-shadow: none;
+    border-inline-end: 1px solid var(--neu-border);
+    flex-shrink: 0;
+    z-index: var(--neu-z-base);
+  }
+}
+
+[dir='rtl'] .neu-sidebar:not(.neu-sidebar--right):not(.neu-sidebar--open) {
+  transform: translateX(100%);
+}
+
+[dir='rtl'] .neu-sidebar--right:not(.neu-sidebar--open) {
+  transform: translateX(-100%);
+}
+
+// ---- Cabecera / Header ----
+.neu-sidebar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--neu-space-5);
+  min-height: var(--neu-header-height, 64px);
+  border-bottom: 1px solid var(--neu-border);
+  flex-shrink: 0;
+}
+
+.neu-sidebar__title {
+  font-family: var(--neu-font-sans);
+  font-size: var(--neu-text-sm);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--neu-text);
+}
+
+// ---- Botón cerrar / Close button ----
+.neu-sidebar__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--neu-radius);
+  color: var(--neu-text-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background-color var(--neu-transition),
+    color var(--neu-transition),
+    border-color var(--neu-transition);
+
+  &:hover {
+    background: var(--neu-surface-2);
+    color: var(--neu-text);
+    border-color: var(--neu-border);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--neu-focus-ring-strong);
+  }
+}
+
+// ---- Contenido / Content ----
+.neu-sidebar__content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: var(--neu-space-3) 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--neu-surface-3) transparent;
+
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--neu-surface-3);
+    border-radius: var(--neu-radius-full);
+  }
+}
+
+// ---- Footer ----
+.neu-sidebar__footer {
+  padding: var(--neu-space-4) var(--neu-space-5);
+  border-top: 1px solid var(--neu-border);
+  flex-shrink: 0;
+
+  &:empty {
+    display: none;
+  }
+}
+
+// ---- Collapsed mode (icon-only) / Modo colapsado (solo iconos) ----
+.neu-sidebar--collapsed {
+  width: var(--neu-sidebar-collapsed-width, 60px) !important;
+
+  .neu-sidebar__header {
+    flex-direction: column;
+    justify-content: center;
+    padding: 0;
+    min-height: var(--neu-header-height, 64px);
+
+    .neu-sidebar__title {
+      display: none;
+    }
+  }
+
+  .neu-sidebar__content {
+    padding: var(--neu-space-2) 0;
+  }
+
+  // Hide text labels in nav items via CSS (assumes items have class like .nav-item or similar)
+  // Applications can further style nav items inside collapsed sidebar
+  a,
+  button {
+    span:not([neu-sidebar-header]) {
+      max-width: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition:
+        max-width var(--neu-transition),
+        opacity var(--neu-transition);
+    }
+  }
+
+  .neu-sidebar__footer {
+    padding: var(--neu-space-2) var(--neu-space-3);
+    min-height: auto;
+
+    span {
+      display: none;
+    }
+  }
+
+  // Close button in collapsed mode (if not persistent)
+  .neu-sidebar__close {
+    width: 40px;
+    height: 40px;
+  }
+}

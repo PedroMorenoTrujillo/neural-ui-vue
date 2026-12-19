@@ -1,0 +1,210 @@
+// ============================================================
+// NeuralUI — Timeline Component Styles
+// ViewEncapsulation.None — prefijo BEM .neu-timeline
+// ============================================================
+
+neu-timeline { display: block; min-inline-size: 0; max-inline-size: 100%; }
+
+.neu-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: var(--neu-font-sans);
+  min-inline-size: 0;
+}
+
+// ---- Item ----
+.neu-timeline__item {
+  display: flex;
+  gap: var(--neu-space-4);
+  min-height: 56px;
+}
+
+// ---- Eje (dot + línea) / Axis (dot + line) ----
+.neu-timeline__axis {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 24px;
+}
+
+.neu-timeline__dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 2.5px solid;
+  background: var(--neu-surface);
+
+  &--neutral {
+    border-color: var(--neu-border);
+    color: var(--neu-text-disabled);
+    background: var(--neu-surface-2);
+  }
+  &--success {
+    border-color: var(--neu-success);
+    color: var(--neu-success);
+  }
+  &--warning {
+    border-color: var(--neu-warning);
+    color: var(--neu-warning);
+  }
+  &--danger {
+    border-color: var(--neu-error);
+    color: var(--neu-error);
+  }
+  &--info {
+    border-color: var(--neu-primary);
+    color: var(--neu-primary);
+  }
+}
+
+.neu-timeline__dot-icon {
+  width: 12px;
+  height: 12px;
+}
+
+.neu-timeline__line {
+  width: 2px;
+  flex: 1;
+  background: var(--neu-border);
+  margin: 4px 0;
+  min-height: 16px;
+}
+
+// ---- Contenido / Content ----
+.neu-timeline__content {
+  flex: 1;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  padding-bottom: var(--neu-space-5);
+  padding-top: 2px;
+}
+
+.neu-timeline__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--neu-space-3);
+  margin-bottom: 4px;
+}
+
+.neu-timeline__title {
+  font-size: var(--neu-text-sm);
+  font-weight: 600;
+  color: var(--neu-text);
+}
+
+.neu-timeline__time {
+  font-size: var(--neu-text-xs);
+  color: var(--neu-text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.neu-timeline__desc {
+  font-size: var(--neu-text-sm);
+  color: var(--neu-text-muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.neu-timeline--right,
+.neu-timeline--alternate {
+  .neu-timeline__item {
+    flex-direction: row-reverse;
+  }
+
+  .neu-timeline__content {
+    text-align: end;
+  }
+
+  .neu-timeline__header {
+    flex-direction: row-reverse;
+  }
+}
+
+.neu-timeline--alternate {
+  .neu-timeline__item:nth-child(odd) {
+    flex-direction: row;
+  }
+
+  .neu-timeline__item:nth-child(odd) .neu-timeline__content {
+    text-align: start;
+  }
+
+  .neu-timeline__item:nth-child(odd) .neu-timeline__header {
+    flex-direction: row;
+  }
+}
+
+.neu-timeline--density-compact {
+  .neu-timeline__item {
+    min-height: 44px;
+    gap: var(--neu-space-3);
+  }
+
+  .neu-timeline__axis,
+  .neu-timeline__dot {
+    width: 18px;
+  }
+
+  .neu-timeline__dot {
+    height: 18px;
+    border-width: 2px;
+  }
+
+  .neu-timeline__content {
+    padding-bottom: var(--neu-space-3);
+    padding-top: 0;
+  }
+}
+
+.neu-timeline--right {
+  .neu-timeline__item {
+    flex-direction: row-reverse;
+  }
+
+  .neu-timeline__content,
+  .neu-timeline__header {
+    text-align: end;
+  }
+}
+
+.neu-timeline--alternate {
+  .neu-timeline__item:nth-child(even) {
+    flex-direction: row-reverse;
+
+    .neu-timeline__content,
+    .neu-timeline__header {
+      text-align: end;
+    }
+  }
+}
+
+.neu-timeline--density-compact {
+  .neu-timeline__item {
+    min-height: 42px;
+    gap: var(--neu-space-3);
+  }
+
+  .neu-timeline__content {
+    padding-bottom: var(--neu-space-3);
+  }
+}
+
+.neu-timeline--density-relaxed {
+  .neu-timeline__item {
+    min-height: 72px;
+    gap: var(--neu-space-6);
+  }
+
+  .neu-timeline__content {
+    padding-bottom: var(--neu-space-6);
+  }
+}

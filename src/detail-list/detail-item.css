@@ -1,0 +1,22 @@
+
+    :host {
+      display: grid;
+      gap: var(--neu-space-1);
+      min-inline-size: 0;
+      align-content: start;
+    }
+
+    dt {
+      color: var(--neu-text-muted);
+      font-size: var(--neu-text-sm);
+      font-weight: var(--neu-font-weight-semibold, 600);
+      overflow-wrap: anywhere;
+    }
+
+    dd {
+      margin: 0;
+      min-inline-size: 0;
+      color: var(--neu-text);
+      overflow-wrap: anywhere;
+    }
+  

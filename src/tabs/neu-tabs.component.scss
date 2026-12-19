@@ -1,0 +1,145 @@
+// ============================================================
+// NeuralUI — Tabs Component Styles (light theme)
+// ViewEncapsulation.None — prefijo BEM .neu-tabs
+// ============================================================
+
+neu-tabs,
+neu-tab-panel {
+  display: block;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.neu-tabs {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+// ---- Barra de pestañas / Tab bar ----
+.neu-tabs__nav {
+  position: relative;
+  display: flex;
+  border-bottom: 1.5px solid var(--neu-border);
+  overflow-x: auto;
+  cursor: grab;
+  touch-action: pan-x;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  &--dragging {
+    cursor: grabbing;
+    user-select: none;
+  }
+}
+
+// ---- Botón de pestaña / Tab button ----
+.neu-tabs__tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--neu-space-2);
+  padding: var(--neu-space-3) var(--neu-space-5);
+  background: transparent;
+  border: none;
+  font-family: var(--neu-font-sans);
+  font-size: var(--neu-text-sm);
+  font-weight: 500;
+  color: color-mix(in srgb, var(--neu-text) 72%, var(--neu-surface) 28%);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition:
+    color var(--neu-transition),
+    background-color var(--neu-transition);
+  outline: none;
+
+  &:hover:not(:disabled) {
+    color: var(--neu-text);
+    background: var(--neu-surface-2);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--neu-primary);
+    outline-offset: -2px;
+    border-radius: var(--neu-radius-sm) var(--neu-radius-sm) 0 0;
+  }
+
+  &--active {
+    color: var(--neu-primary-dark, var(--neu-primary));
+    font-weight: 600;
+
+    &::after {
+      position: absolute;
+      inset-inline: 0;
+      bottom: -1.5px;
+      height: 2.5px;
+      border-radius: var(--neu-radius-full) var(--neu-radius-full) 0 0;
+      background: var(--neu-primary);
+      content: '';
+      pointer-events: none;
+    }
+  }
+
+  &--disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+// ---- Badge en la pestaña / Tab badge ----
+.neu-tabs__tab-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--neu-radius-full);
+  background: var(--neu-primary-100);
+  color: var(--neu-primary-dark, var(--neu-primary));
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+:where([data-theme='dark'], .dark) {
+  .neu-tabs__tab--active,
+  .neu-tabs__tab-badge {
+    color: var(--neu-primary-light, var(--neu-primary));
+  }
+}
+
+// ---- Paneles / Panels ----
+.neu-tabs__panels {
+  flex: 1;
+}
+
+.neu-tab-panel {
+  padding-top: 1.5rem;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  animation: neu-tab-fade 180ms ease;
+}
+
+.neu-tabs--flush > .neu-tabs__panels > neu-tab-panel > .neu-tab-panel {
+  padding-top: 0;
+}
+
+@keyframes neu-tab-fade {
+  from {
+    transform: translateY(4px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neu-tab-panel {
+    animation: none;
+  }
+}

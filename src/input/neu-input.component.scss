@@ -1,0 +1,258 @@
+// ============================================================
+// NeuralUI — Input Component Styles (light theme)
+// ViewEncapsulation.None — prefijo BEM .neu-input
+// ============================================================
+@use '../styles/breakpoints' as *;
+@use '../styles/floating-label' as floating;
+@use '../styles/text-overflow' as text;
+@use '../styles/focus-state' as focus;
+
+neu-input[hidden] {
+  display: none !important;
+}
+
+$input-height: 48px; // md — default
+$input-height-sm: 36px; // sm
+$input-height-lg: 56px; // lg
+$label-font-floating: 12px;
+
+// ---- Host ----
+.neu-input-host {
+  display: block;
+
+  &--sm {
+    .neu-input__wrapper {
+      height: $input-height-sm;
+    }
+
+    .neu-input__field {
+      font-size: var(--neu-text-sm);
+    }
+  }
+
+  &--lg {
+    .neu-input__wrapper {
+      height: $input-height-lg;
+    }
+  }
+}
+
+// ---- Wrapper ----
+.neu-input__wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--neu-input-background, var(--neu-surface));
+  border: 1.5px solid var(--neu-input-border, var(--neu-border));
+  border-radius: var(--neu-radius);
+  height: var(--neu-control-height, #{$input-height});
+  transition:
+    border-color var(--neu-transition),
+    box-shadow var(--neu-transition),
+    background-color var(--neu-transition);
+
+  &:hover:not(.neu-input__wrapper--disabled) {
+    border-color: var(--neu-border-hover);
+  }
+
+  &--focused {
+    border-color: var(--neu-input-focus-border, var(--neu-primary));
+    box-shadow: var(--neu-input-focus-ring, var(--neu-focus-ring));
+  }
+
+  &--error {
+    border-color: var(--neu-error);
+
+    &.neu-input__wrapper--focused {
+      @include focus.invalid-focus;
+    }
+  }
+
+  &--disabled {
+    background: var(--neu-surface-2);
+    cursor: not-allowed;
+  }
+
+  // Padding extra para iconos
+  &--has-start-icon .neu-input__field {
+    padding-inline-start: 40px;
+  }
+  &--has-end-icon .neu-input__field {
+    padding-inline-end: 40px;
+  }
+}
+
+// ---- Campo nativo / Native input ----
+.neu-input__field {
+  @include text.ellipsis;
+  width: 100%;
+  height: 100%;
+  padding: 0 var(--neu-space-3);
+  border: none;
+  background: transparent;
+  outline: none;
+  font-family: var(--neu-font-sans);
+  font-size: var(--neu-text-base);
+  color: var(--neu-text);
+  caret-color: var(--neu-primary);
+
+  &:disabled {
+    cursor: not-allowed;
+    color: var(--neu-text-disabled);
+  }
+
+  // Placeholder oculto en modo floating — visible sólo al enfocar
+  &::placeholder {
+    color: transparent;
+    transition: color var(--neu-transition);
+  }
+
+  // WebKit fires animationstart when a credential manager autofills the field.
+  &:-webkit-autofill {
+    animation: neu-autofill-start 0.01s both;
+  }
+}
+
+@keyframes neu-autofill-start {
+  to { opacity: 1; }
+}
+
+// Placeholder visible cuando el wrapper está enfocado (label ya flotó)
+.neu-input__wrapper--focused .neu-input__field::placeholder {
+  color: var(--neu-text-disabled);
+}
+
+// ---- Floating Label — estilo "outlined" / "outlined" style (floats to top border) ----
+.neu-input__label {
+  --_neu-input-label-start: var(--neu-space-3);
+  --_neu-input-label-end: var(--neu-space-3);
+
+  @include floating.single-line;
+  position: absolute;
+  inset-inline-start: var(--_neu-input-label-start);
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: var(--neu-text-base);
+  color: var(--neu-text-muted);
+  pointer-events: none;
+  max-inline-size: calc(100% - var(--_neu-input-label-start) - var(--_neu-input-label-end));
+  transition:
+    top var(--neu-transition),
+    font-size var(--neu-transition),
+    color var(--neu-transition),
+    transform var(--neu-transition),
+    padding var(--neu-transition),
+    background var(--neu-transition);
+
+  .neu-input__wrapper--has-start-icon & {
+    --_neu-input-label-start: 40px;
+  }
+
+  .neu-input__wrapper--has-end-icon & {
+    --_neu-input-label-end: 40px;
+  }
+
+  // Cuando el input tiene valor o está enfocado → sube al borde
+  .neu-input__wrapper--focused &,
+  .neu-input__wrapper--has-value &,
+  .neu-input__wrapper:has(.neu-input__field:-webkit-autofill) & {
+    top: 0;
+    transform: translateY(-50%);
+    font-size: $label-font-floating;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    background: var(--neu-input-background, var(--neu-surface));
+    padding: 0 4px;
+    --_neu-input-label-start: calc(var(--neu-space-3) - 4px);
+    --_neu-input-label-end: var(--neu-space-3);
+  }
+
+  .neu-input__wrapper--focused & {
+    color: var(--neu-text);
+  }
+
+  .neu-input__wrapper--error & {
+    color: var(--neu-error);
+  }
+
+  // En wrapper deshabilitado, usar color de fondo correcto
+  .neu-input__wrapper--disabled & {
+    background: var(--neu-surface-2);
+  }
+}
+
+// ---- Iconos / Icons ----
+.neu-input__icon {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  color: var(--neu-text-muted);
+  pointer-events: none;
+  flex-shrink: 0;
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  &--start {
+    inset-inline-start: 0;
+  }
+  &--end {
+    inset-inline-end: 0;
+  }
+}
+
+// ---- Error / Hint ----
+.neu-input__error {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: var(--neu-space-1);
+  font-size: var(--neu-text-xs);
+  color: var(--neu-error-text);
+  font-family: var(--neu-font-sans);
+  line-height: 1.4;
+}
+
+.neu-input__hint {
+  margin-top: var(--neu-space-1);
+  font-size: var(--neu-text-xs);
+  color: var(--neu-text-muted);
+  font-family: var(--neu-font-sans);
+}
+
+// ---- Static label (floatingLabel=false) ----
+.neu-input__static-label {
+  display: block;
+  font-size: var(--neu-text-sm);
+  font-weight: 500;
+  color: var(--neu-text-muted);
+  margin-bottom: var(--neu-space-2);
+}
+
+// ---- No float mode ----
+.neu-input__wrapper--no-float {
+  .neu-input__field {
+    padding: 0 var(--neu-space-3);
+
+    &::placeholder {
+      color: var(--neu-text-disabled);
+    }
+  }
+
+  // Keep the icon clearance when the static-label rule resets the base padding.
+  &.neu-input__wrapper--has-start-icon .neu-input__field {
+    padding-inline-start: 40px;
+  }
+
+  &.neu-input__wrapper--has-end-icon .neu-input__field {
+    padding-inline-end: 40px;
+  }
+}
+
+// ---- Sizes / Tamaños ----------------------------------------
+// sm: 36px | md: 48px (default) | lg: 56px

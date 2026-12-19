@@ -1,0 +1,27 @@
+name: Check Vue
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.22.3'
+      - run: npm ci
+      - run: npm ci --prefix tools/linker
+      - run: ./node_modules/.bin/playwright install --with-deps chromium
+      - run: npm test
+      - run: npm run check:consumer
+      - run: npm run check:beta

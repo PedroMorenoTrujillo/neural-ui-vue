@@ -1,0 +1,11 @@
+@use 'text-overflow' as text;
+
+// Keep the label on one line without changing its full text in the DOM.
+@mixin single-line {
+  @include text.ellipsis;
+  display: block;
+  box-sizing: border-box;
+  inline-size: max-content;
+  max-inline-size: 100%;
+  line-height: 1.2;
+}

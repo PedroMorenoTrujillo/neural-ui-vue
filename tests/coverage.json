@@ -1,0 +1,419 @@
+{
+  "controls": {
+    "components": ["Button", "Input"],
+    "templates": []
+  },
+  "display": {
+    "components": [
+      "Avatar",
+      "AvatarGroup",
+      "Badge",
+      "ButtonGroup",
+      "Card",
+      "Tag",
+      "Chip",
+      "Spinner",
+      "ProgressBar",
+      "Skeleton",
+      "Divider",
+      "DetailList",
+      "DetailItem",
+      "MeterGroup"
+    ],
+    "templates": ["NeuTagIconDirective"]
+  },
+  "forms": {
+    "components": ["Checkbox", "Switch", "RadioGroup", "Radio", "Textarea"],
+    "templates": []
+  },
+  "feedback": {
+    "components": [
+      "FormField",
+      "FormErrorSummary",
+      "InputGroup",
+      "Alert",
+      "StatsCard",
+      "EmptyState",
+      "BlockUI",
+      "Watermark",
+      "QrCode"
+    ],
+    "templates": []
+  },
+  "compare": {
+    "components": ["Compare", "CompareItem", "CompareHandle", "CompareIndicator", "FilterBar"],
+    "templates": []
+  },
+  "panels": {
+    "components": ["Panel", "Fieldset", "ScrollArea", "Tabs", "TabPanel"],
+    "templates": ["NeuTabLabelDirective"]
+  },
+  "values": {
+    "components": ["Password", "InputOTP", "InputMask", "Rating", "Knob"],
+    "templates": []
+  },
+  "time": {
+    "components": ["Timeline", "TimelineGrid", "ScrollTop"],
+    "templates": ["NeuTimelineItemDirective", "NeuTimelineMarkerDirective", "NeuScrollTopIconDirective"]
+  },
+  "interactive": {
+    "components": ["Terminal", "SignaturePad", "Splitter"],
+    "templates": []
+  },
+  "lists": {
+    "components": ["VirtualList", "Carousel", "ToggleButtonGroup"],
+    "templates": [
+      "NeuVirtualItemDirective",
+      "NeuCarouselItemDirective",
+      "NeuCarouselHeaderDirective",
+      "NeuCarouselFooterDirective",
+      "NeuToggleButtonItemDirective"
+    ]
+  },
+  "documents": {
+    "components": ["SavedViews", "JsonEditor", "CodeBlock"],
+    "templates": []
+  },
+  "pagination": {
+    "components": ["Pagination"],
+    "templates": []
+  },
+  "select": {
+    "components": ["Select"],
+    "templates": [
+      "NeuSelectItemDirective",
+      "NeuSelectSelectedDirective",
+      "NeuSelectFilterDirective",
+      "NeuSelectEmptyDirective",
+      "NeuSelectEmptyFilterDirective",
+      "NeuSelectHeaderDirective",
+      "NeuSelectFooterDirective",
+      "NeuSelectFilterIconDirective",
+      "NeuSelectGroupDirective",
+      "NeuSelectLoaderDirective",
+      "NeuSelectClearIconDirective",
+      "NeuSelectLoadingIconDirective",
+      "NeuSelectDropdownIconDirective"
+    ]
+  },
+  "numbers": {
+    "components": ["NumberInput"],
+    "templates": []
+  },
+  "tablequery": {
+    "components": [],
+    "templates": []
+  },
+  "tablerows": {
+    "components": [],
+    "templates": [
+      "NeuTableRowDetailDirective",
+      "NeuTableCaptionDirective",
+      "NeuTableToolbarDirective",
+      "NeuTablePaginatorDirective"
+    ]
+  },
+  "fields": {
+    "components": ["Slider", "PhoneInput", "Mention"],
+    "templates": []
+  },
+  "view": {
+    "components": ["DataView", "ToastContainer"],
+    "templates": ["NeuDataViewItemDirective", "NeuDataViewHeaderDirective", "NeuDataViewFooterDirective"]
+  },
+  "crop": {
+    "components": ["ImageCropper"],
+    "templates": []
+  },
+  "steps": {
+    "components": ["Stepper"],
+    "templates": []
+  },
+  "tooltips": {
+    "components": [],
+    "templates": ["NeuTooltipDirective"]
+  },
+  "accordion": {
+    "components": ["Accordion"],
+    "templates": ["NeuAccordionHeaderDirective", "NeuAccordionBodyDirective"]
+  },
+  "navigation": {
+    "components": ["Breadcrumb", "Dock"],
+    "templates": ["NeuDockItemDirective"]
+  },
+  "speed": {
+    "components": ["SpeedDial"],
+    "templates": ["NeuSpeedDialItemDirective", "NeuSpeedDialTriggerDirective"]
+  },
+  "notifications": {
+    "components": ["NotificationCenter"],
+    "templates": []
+  },
+  "menus": {
+    "components": ["Menu", "MenuButton", "Menubar"],
+    "templates": ["NeuMenuItemDirective"]
+  },
+  "toolbar": {
+    "components": ["Toolbar"],
+    "templates": []
+  },
+  "layers": {
+    "components": ["Sidebar", "BottomSheet"],
+    "templates": ["NeuFocusTrapDirective"]
+  },
+  "palette": {
+    "components": ["CommandPalette"],
+    "templates": ["NeuCommandPaletteItemDirective"]
+  },
+  "dialogs": {
+    "components": ["Dialog"],
+    "templates": []
+  },
+  "confirmation": {
+    "components": ["ConfirmDialog"],
+    "templates": []
+  },
+  "actions": {
+    "components": ["ConfirmPopup", "SplitButton"],
+    "templates": ["NeuSplitButtonItemDirective"]
+  },
+  "tabletransfer": {
+    "components": [],
+    "templates": []
+  },
+  "tablefilters": {
+    "components": [],
+    "templates": ["NeuTableFilterDirective"]
+  },
+  "ordering": {
+    "components": ["OrderList", "PickList"],
+    "templates": ["NeuPickListItemDirective", "NeuOrderListItemDirective"]
+  },
+  "tags": {
+    "components": ["InputTags"],
+    "templates": [
+      "NeuInputTagsGroupDirective",
+      "NeuInputTagsItemDirective",
+      "NeuInputTagsOptionDirective",
+      "NeuInputTagsHeaderDirective",
+      "NeuInputTagsFooterDirective",
+      "NeuInputTagsRemoveIconDirective"
+    ]
+  },
+  "choices": {
+    "components": ["Listbox"],
+    "templates": [
+      "NeuListboxItemDirective",
+      "NeuListboxIndicatorDirective",
+      "NeuListboxGroupDirective",
+      "NeuListboxFilterDirective",
+      "NeuListboxLoaderDirective",
+      "NeuListboxHeaderDirective",
+      "NeuListboxFooterDirective",
+      "NeuListboxEmptyDirective",
+      "NeuListboxEmptyFilterDirective"
+    ]
+  },
+  "tiering": {
+    "components": ["TieredMenu"],
+    "templates": ["NeuMenuItemDirective"]
+  },
+  "mega": {
+    "components": ["MegaMenu"],
+    "templates": ["NeuMegaMenuItemDirective", "NeuMegaMenuStartDirective", "NeuMegaMenuEndDirective"]
+  },
+  "sections": {
+    "components": [],
+    "templates": ["NeuSectionNavDirective"]
+  },
+  "nav": {
+    "components": ["Nav"],
+    "templates": []
+  },
+  "dates": {
+    "components": ["Calendar"],
+    "templates": ["NeuCalendarEventDirective"]
+  },
+  "civil": {
+    "components": ["DateInput"],
+    "templates": []
+  },
+  "interval": {
+    "components": ["DateTimeRangeInput"],
+    "templates": []
+  },
+  "inline": {
+    "components": ["InlineEditor"],
+    "templates": []
+  },
+  "schedule": {
+    "components": ["Scheduler"],
+    "templates": ["NeuSchedulerItemDirective"]
+  },
+  "uploads": {
+    "components": ["Uploader"],
+    "templates": []
+  },
+  "files": {
+    "components": ["FileManager"],
+    "templates": []
+  },
+  "barcode": {
+    "components": ["BarcodeScanner"],
+    "templates": []
+  },
+  "tableimport": {
+    "components": ["DataImporter"],
+    "templates": []
+  },
+  "grid": {
+    "components": ["DashboardGrid"],
+    "templates": []
+  },
+  "tour": {
+    "components": ["Tour"],
+    "templates": []
+  },
+  "filters": {
+    "components": ["FilterBuilder"],
+    "templates": []
+  },
+  "rich": {
+    "components": ["RichTextEditor"],
+    "templates": []
+  },
+  "pdfsuite": {
+    "components": ["PdfViewer"],
+    "templates": []
+  },
+  "cascade": {
+    "components": ["CascadeSelect"],
+    "templates": [
+      "NeuCascadeSelectItemDirective",
+      "NeuCascadeSelectSelectedDirective",
+      "NeuCascadeSelectHeaderDirective",
+      "NeuCascadeSelectFooterDirective",
+      "NeuCascadeSelectEmptyDirective"
+    ]
+  },
+  "trees": {
+    "components": ["TreeSelect"],
+    "templates": [
+      "NeuTreeSelectNodeDirective",
+      "NeuTreeSelectSelectedDirective",
+      "NeuTreeSelectHeaderDirective",
+      "NeuTreeSelectFooterDirective",
+      "NeuTreeSelectEmptyDirective"
+    ]
+  },
+  "colors": {
+    "components": ["ColorPicker"],
+    "templates": []
+  },
+  "suggest": {
+    "components": ["Autocomplete"],
+    "templates": [
+      "NeuAutocompleteItemDirective",
+      "NeuAutocompleteGroupDirective",
+      "NeuAutocompleteHeaderDirective",
+      "NeuAutocompleteFooterDirective",
+      "NeuAutocompleteLoaderDirective",
+      "NeuAutocompleteEmptyDirective",
+      "NeuAutocompleteLoadingIconDirective",
+      "NeuAutocompleteClearIconDirective",
+      "NeuAutocompleteDropdownIconDirective"
+    ]
+  },
+  "board": {
+    "components": ["Kanban"],
+    "templates": []
+  },
+  "hierarchy": {
+    "components": ["Tree"],
+    "templates": ["NeuTreeNodeDirective"]
+  },
+  "media": {
+    "components": ["Gallery"],
+    "templates": ["NeuGalleryCaptionDirective", "NeuGalleryItemDirective", "NeuImageViewerDirective"]
+  },
+  "behaviors": {
+    "components": [],
+    "templates": [
+      "NeuKeyFilterDirective",
+      "NeuAnimateOnScrollDirective",
+      "NeuRippleDirective",
+      "NeuBlockUIDirective",
+      "NeuCopyTextDirective"
+    ]
+  },
+  "popup": {
+    "components": [],
+    "templates": ["NeuPopoverDirective", "NeuContextMenuDirective", "NeuContextMenuItemDirective"]
+  },
+  "transfers": {
+    "components": [],
+    "templates": [
+      "NeuDragDropGroupDirective",
+      "NeuDraggableDirective",
+      "NeuDropZoneDirective",
+      "NeuDragHandleDirective"
+    ]
+  },
+  "tabletree": {
+    "components": ["TreeTable"],
+    "templates": []
+  },
+  "tabletreeslots": {
+    "components": [],
+    "templates": [
+      "NeuTreeTableCaptionDirective",
+      "NeuTreeTableToolbarDirective",
+      "NeuTreeTableHeaderDirective",
+      "NeuTreeTableNodeDirective",
+      "NeuTreeTableCellDirective",
+      "NeuTreeTableFooterDirective",
+      "NeuTreeTableSummaryDirective",
+      "NeuTreeTableEmptyDirective",
+      "NeuTreeTableLoadingDirective",
+      "NeuTreeTableErrorDirective",
+      "NeuTreeTableEditorDirective"
+    ]
+  },
+  "tabletreejump": {
+    "components": [],
+    "templates": []
+  },
+  "tabletreedata": {
+    "components": [],
+    "templates": []
+  },
+  "tableedit": {
+    "components": [],
+    "templates": [
+      "NeuTableHeaderDirective",
+      "NeuTableCellDirective",
+      "NeuTableFooterDirective",
+      "NeuTableSummaryDirective",
+      "NeuTableEmptyDirective",
+      "NeuTableLoadingDirective",
+      "NeuTableErrorDirective",
+      "NeuTableEditorDirective"
+    ]
+  },
+  "tablelayout": {
+    "components": [],
+    "templates": []
+  },
+  "tablegroups": {
+    "components": [],
+    "templates": ["NeuTableGroupHeaderDirective", "NeuTableGroupFooterDirective"]
+  },
+  "tablebuilder": {
+    "components": [],
+    "templates": []
+  },
+  "tablevirtual": {
+    "components": ["Table"],
+    "templates": []
+  }
+}

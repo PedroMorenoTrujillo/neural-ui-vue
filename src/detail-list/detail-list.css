@@ -1,0 +1,17 @@
+
+    :host {
+      display: block;
+      min-inline-size: 0;
+    }
+
+    dl {
+      --neu-detail-gap: var(--neu-space-4);
+      display: grid;
+      grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, max(12rem, calc((100% + var(--neu-detail-gap)) / var(--neu-detail-columns) - var(--neu-detail-gap)))), 1fr)
+      );
+      gap: var(--neu-detail-gap);
+      margin: 0;
+    }
+  

@@ -1,0 +1,82 @@
+{
+  "name": "@neural-ui/vue",
+  "version": "1.0.0-beta.1",
+  "description": "Neural UI components for Vue 3 and TypeScript",
+  "license": "MIT",
+  "author": "Pedro Moreno Trujillo",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PedroMorenoTrujillo/neural-ui-vue.git"
+  },
+  "homepage": "https://ui.neuralui.org/vue/v1/en",
+  "bugs": {
+    "url": "https://github.com/PedroMorenoTrujillo/neural-ui-vue/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "tag": "beta"
+  },
+  "keywords": [
+    "vue",
+    "vue3",
+    "typescript",
+    "components",
+    "neural-ui"
+  ],
+  "type": "module",
+  "scripts": {
+    "build": "vite build && vue-tsc --declaration --emitDeclarationOnly --outDir dist/types && tsc --strict --noEmit --target ES2022 --module ESNext --moduleResolution Bundler --lib ES2022,DOM,DOM.Iterable --types vite/client tests/consumer.ts",
+    "test": "npm run build && node --test tests/*.test.mjs && npm run parity",
+    "parity": "node tools/run-parity.mjs",
+    "check:consumer": "vue-tsc --project tests/tsconfig.consumer.json --noEmit",
+    "check:beta": "node tools/check-beta.mjs"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@angular/cdk": "^22.0.0",
+    "@angular/common": "^22.0.0",
+    "@angular/compiler": "^22.0.0",
+    "@angular/core": "^22.0.0",
+    "@angular/forms": "^22.0.0",
+    "@angular/platform-browser": "^22.0.0",
+    "@angular/router": "^22.0.0",
+    "@neural-ui/core": "2.5.4",
+    "@vitejs/plugin-vue": "^6.0.0",
+    "axe-core": "^4.11.0",
+    "esbuild": "^0.27.0",
+    "pixelmatch": "^7.1.0",
+    "playwright": "^1.57.0",
+    "pngjs": "^7.0.0",
+    "prettier": "^3.10.3",
+    "rxjs": "^7.8.2",
+    "sass": "^1.97.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.0",
+    "vue": "^3.5.0",
+    "vue-router": "^4.6.5",
+    "vue-tsc": "^3.2.0"
+  },
+  "dependencies": {
+    "@zxing/library": "0.21.3",
+    "libphonenumber-js": "1.13.16",
+    "parse5": "8.1.1",
+    "pdfjs-dist": "6.5.438",
+    "read-excel-file": "9.3.26",
+    "uqr": "0.1.3"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/neural.js"
+    },
+    "./style.css": "./dist/neural.css"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "types": "./dist/types/index.d.ts"
+}

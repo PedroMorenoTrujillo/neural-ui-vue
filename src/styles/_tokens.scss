@@ -1,0 +1,526 @@
+// ============================================================
+// NeuralUI — Sistema de Design Tokens v2
+// Estética High-End · Neural-Blue · Light Theme
+// ============================================================
+
+:root {
+  // ------------------------------------------------
+  // Brand — Neural-Blue (inspirado en Apple HIG)
+  // ------------------------------------------------
+  --neu-primary: #007aff;
+  --neu-primary-dark: #005fcc;
+  --neu-primary-light: #339dff;
+  --neu-primary-50: #eff6ff;
+  --neu-primary-100: #dbeafe;
+  --neu-primary-fg: #ffffff;
+  --neu-primary-solid: #006ee6;
+  --neu-primary-solid-hover: #005fcc;
+  --neu-primary-solid-fg: #ffffff;
+
+  --neu-primary-alpha: rgb(0 122 255 / 0.1);
+  --neu-primary-200: #bfdbfe;
+  --neu-primary-contrast: var(--neu-primary-fg);
+  --neu-primary-soft: var(--neu-primary-50);
+
+  --neu-secondary: #10b981;
+  --neu-secondary-dark: #059669;
+  --neu-secondary-fg: #ffffff;
+
+  --neu-accent: #5ac8fa;
+
+  // ------------------------------------------------
+  // Fondos (ultra-clean, Slate scale)
+  // ------------------------------------------------
+  --neu-bg: #f8fafc; // Slate-50 — fondo base
+  --neu-surface: #ffffff; // Blanco puro — tarjetas
+  --neu-surface-1: var(--neu-surface); // Alias compatible para superficies base
+  --neu-surface-2: #f1f5f9; // Slate-100 — fondos secundarios
+  --neu-surface-3: #e2e8f0; // Slate-200 — hover, separadores
+  --neu-surface-raised: var(--neu-surface);
+  --neu-surface-hover: var(--neu-surface-2);
+  --neu-surface-muted: var(--neu-surface-2);
+  --neu-surface-inverse: #020617;
+  --neu-surface-rgb: 255, 255, 255;
+
+  // ------------------------------------------------
+  // Bordes
+  // ------------------------------------------------
+  --neu-border: rgba(15, 23, 42, 0.08);
+  --neu-border-hover: rgba(15, 23, 42, 0.16);
+  --neu-border-focus: var(--neu-primary);
+  --neu-border-color: var(--neu-border);
+  --neu-border-subtle: var(--neu-border);
+
+  // ------------------------------------------------
+  // Tipografía (Slate scale)
+  // ------------------------------------------------
+  --neu-text: #0f172a; // Slate-900
+  --neu-text-muted: #475569; // Slate-600
+  --neu-text-disabled: #64748b; // Slate-500
+  --neu-text-inverse: #ffffff;
+  --neu-text-primary: var(--neu-text);
+  --neu-text-secondary: var(--neu-text-muted);
+  --neu-knob-display-color: var(--neu-text);
+  --neu-knob-label-color: var(--neu-text-muted);
+
+  --neu-font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --neu-font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+
+  --neu-text-xs: 0.75rem;
+  --neu-text-sm: 0.875rem;
+  --neu-text-base: 1rem;
+  --neu-text-lg: 1.125rem;
+  --neu-text-xl: 1.25rem;
+  --neu-text-2xl: 1.5rem;
+  --neu-text-3xl: 1.875rem;
+  --neu-text-4xl: 2.25rem;
+
+  // ------------------------------------------------
+  // Estados semánticos
+  // ------------------------------------------------
+  --neu-success: #15803d;
+  --neu-success-bg: #d1fae5;
+  --neu-success-text: #065f46;
+
+  --neu-warning: #f59e0b;
+  --neu-warning-bg: #fef3c7;
+  --neu-warning-text: #92400e;
+
+  --neu-error: #dc2626;
+  --neu-error-bg: #fee2e2;
+  --neu-error-text: #991b1b;
+
+  --neu-info: #007aff;
+  --neu-info-bg: #eff6ff;
+  --neu-info-text: #1d4ed8;
+
+  // ------------------------------------------------
+  // Radio de borde
+  // ------------------------------------------------
+  --neu-radius-xs: 2px;
+  --neu-radius-sm: 6px;
+  --neu-radius: 8px;
+  --neu-radius-lg: 12px;
+  --neu-radius-xl: 16px;
+  --neu-radius-2xl: 24px;
+  --neu-radius-full: 9999px;
+
+  // ------------------------------------------------
+  // Espaciado
+  // ------------------------------------------------
+  --neu-space-1: 0.25rem;
+  --neu-space-2: 0.5rem;
+  --neu-space-3: 0.75rem;
+  --neu-space-4: 1rem;
+  --neu-space-5: 1.25rem;
+  --neu-space-6: 1.5rem;
+  --neu-space-8: 2rem;
+  --neu-space-10: 2.5rem;
+  --neu-space-12: 3rem;
+  --neu-space-16: 4rem;
+
+  // ------------------------------------------------
+  // Transiciones y animación
+  // ------------------------------------------------
+  --neu-transition: 200ms ease;
+  --neu-transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+  --neu-transition-bounce: 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  // ------------------------------------------------
+  // Layout estructural
+  // ------------------------------------------------
+  --neu-header-height: 64px;
+  --neu-sidebar-width: 260px;
+  --neu-sidebar-bg: var(--neu-surface);
+
+  // Dialog — layout configurable without piercing component encapsulation
+  --neu-dialog-height: auto;
+  --neu-dialog-max-height: 90vh;
+  --neu-dialog-inset: 0;
+  --neu-dialog-margin: auto;
+  --neu-dialog-body-flex: 0 1 auto;
+  --neu-dialog-body-max-height: none;
+  --neu-dialog-body-padding: var(--neu-space-5);
+  --neu-dialog-footer-padding: var(--neu-space-4) var(--neu-space-5);
+  --neu-dialog-footer-wrap: nowrap;
+  --neu-dialog-width-sm: 400px;
+  --neu-dialog-width-md: 560px;
+  --neu-dialog-width-lg: 720px;
+  --neu-dialog-width-xl: 900px;
+  --neu-dialog-width-full: 1120px;
+
+  // ------------------------------------------------
+  // Z-index
+  // ------------------------------------------------
+  --neu-z-base: 1;
+  --neu-z-dropdown: 50;
+  --neu-z-sticky: 80;
+  // Shared CDK container. It must sit above Neural modal/toast layers so
+  // connected overlays opened from inside dialogs are never trapped below them.
+  --neu-z-overlay: 400;
+  --neu-z-sidebar: 100;
+  --neu-z-modal: 200;
+  --neu-z-toast: 300;
+
+  // ------------------------------------------------
+  // Sombras (sutiles – tema claro)
+  // ------------------------------------------------
+  --neu-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --neu-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --neu-shadow: 0 4px 12px rgba(15, 23, 42, 0.08), 0 2px 4px rgba(15, 23, 42, 0.04);
+  --neu-shadow-lg: 0 10px 30px rgba(15, 23, 42, 0.1), 0 4px 8px rgba(15, 23, 42, 0.04);
+  --neu-shadow-glow: 0 0 20px rgba(0, 122, 255, 0.2);
+
+  // ------------------------------------------------
+  // Focus ring — anillo de enfoque accesible
+  // Modern browsers (color-mix) auto-adapt on theme change.
+  // ------------------------------------------------
+  --neu-focus-color: var(--neu-primary);
+  --neu-focus-ring-color: var(--neu-focus-color);
+  --neu-focus-ring-width: 3px;
+  --neu-focus-ring-offset: 0px;
+  --neu-focus-ring-alpha: 25%;
+  --neu-focus-ring-strong-alpha: 50%;
+  --neu-focus-ring: 0 0 0 var(--neu-focus-ring-width) rgba(0, 122, 255, 0.15);
+  --neu-focus-ring-strong: 0 0 0 var(--neu-focus-ring-width) rgba(0, 122, 255, 0.35);
+
+  // ------------------------------------------------
+  // Tooltip
+  // ------------------------------------------------
+  --neu-tooltip-bg: #0f172a; // Ink-Black
+  --neu-tooltip-fg: #ffffff;
+  --neu-tooltip-radius: 6px;
+  --neu-tooltip-shadow: 0 4px 12px rgba(15, 23, 42, 0.24);
+
+  // ------------------------------------------------
+  // Toast
+  // ------------------------------------------------
+  --neu-toast-bg: var(--neu-surface);
+  --neu-toast-radius: 10px;
+  --neu-toast-shadow: 0 8px 24px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.06);
+
+  // ------------------------------------------------
+  // Tabla — density padding (v1.3.0)
+  // ------------------------------------------------
+  --neu-table-density-compact-padding: 0.375rem 0.625rem;
+  --neu-table-density-relaxed-padding: 1.125rem 1.25rem;
+
+  // ------------------------------------------------
+  // Alert (v1.3.0)
+  // ------------------------------------------------
+  --neu-alert-info-bg: var(--neu-info-bg);
+  --neu-alert-info-text: var(--neu-info-text);
+  --neu-alert-info-border: rgba(0, 122, 255, 0.2);
+
+  --neu-alert-success-bg: var(--neu-success-bg);
+  --neu-alert-success-text: var(--neu-success-text);
+  --neu-alert-success-border: rgba(16, 185, 129, 0.2);
+
+  --neu-alert-warning-bg: var(--neu-warning-bg);
+  --neu-alert-warning-text: var(--neu-warning-text);
+  --neu-alert-warning-border: rgba(245, 158, 11, 0.2);
+
+  --neu-alert-error-bg: var(--neu-error-bg);
+  --neu-alert-error-text: var(--neu-error-text);
+  --neu-alert-error-border: rgba(239, 68, 68, 0.2);
+  --neu-alert-danger-bg: var(--neu-alert-error-bg);
+  --neu-alert-danger-text: var(--neu-alert-error-text);
+  --neu-alert-danger-border: var(--neu-alert-error-border);
+
+  // ------------------------------------------------
+  // Popover (v1.3.0)
+  // ------------------------------------------------
+  --neu-popover-bg: var(--neu-surface);
+  --neu-popover-border: var(--neu-border);
+  --neu-popover-shadow: var(--neu-shadow-lg);
+  --neu-popover-radius: var(--neu-radius-lg);
+
+  // ------------------------------------------------
+  // Context Menu (v1.3.0)
+  // ------------------------------------------------
+  --neu-context-menu-bg: var(--neu-surface);
+  --neu-context-menu-shadow: var(--neu-shadow-lg);
+  --neu-context-menu-hover: var(--neu-surface-2);
+  --neu-context-menu-radius: var(--neu-radius);
+
+  // ------------------------------------------------
+  // Meter Group (v1.3.0)
+  // ------------------------------------------------
+  --neu-meter-track-bg: var(--neu-surface-3);
+  --neu-meter-radius: var(--neu-radius-full);
+
+  // ------------------------------------------------
+  // Splitter (v1.3.0)
+  // ------------------------------------------------
+  --neu-splitter-handle-bg: var(--neu-surface-3);
+
+  // ------------------------------------------------
+  // Knob (v1.3.0)
+  // ------------------------------------------------
+  --neu-knob-track: var(--neu-surface-3);
+
+  // ------------------------------------------------
+  // Command Palette (v1.3.0)
+  // ------------------------------------------------
+  --neu-cmd-bg: var(--neu-surface);
+  --neu-cmd-highlight: var(--neu-primary-50);
+  --neu-cmd-shadow: var(--neu-shadow-lg);
+  --neu-cmd-radius: var(--neu-radius-xl);
+
+  // ------------------------------------------------
+  // Input OTP (v1.3.0)
+  // ------------------------------------------------
+  --neu-otp-cell-size: 2.75rem;
+  --neu-otp-cell-radius: var(--neu-radius);
+  --neu-otp-cell-border: var(--neu-border);
+  --neu-otp-cell-focus-border: var(--neu-primary);
+
+  // ------------------------------------------------
+  // Number Input (v1.3.0)
+  // ------------------------------------------------
+  --neu-number-input-btn-size: 2rem;
+
+  // ------------------------------------------------
+  // Block UI (v1.3.0)
+  // ------------------------------------------------
+  --neu-block-ui-bg: rgba(255, 255, 255, 0.6);
+  --neu-block-ui-radius: var(--neu-radius-lg);
+
+  // ------------------------------------------------
+  // Notification Center (v1.3.0)
+  // ------------------------------------------------
+  --neu-notification-unread-bg: rgba(0, 122, 255, 0.08);
+
+  // ------------------------------------------------
+  // Overlay / Backdrop — fondos semitransparentes de capas / semi-transparent layer backgrounds
+  // ------------------------------------------------
+  --neu-overlay-bg: rgba(15, 23, 42, 0.45);
+  --neu-overlay-bg-soft: rgba(15, 23, 42, 0.35);
+
+  // Component defaults. Components consume these with var() and never reset
+  // them on an internal selector, keeping the normal CSS cascade available.
+  --neu-autocomplete-option-height: 40px;
+  --neu-select-option-height: 44px;
+  --neu-number-input-height: 48px;
+  --neu-number-input-width: 80px;
+  --neu-number-input-stacked-min-width: 120px;
+  --neu-on-primary: var(--neu-primary-fg);
+  --neu-otp-cell-bg: var(--neu-surface-1);
+  --neu-otp-gap: var(--neu-space-2);
+  --neu-scroll-area-thumb: var(--neu-border);
+  --neu-sidebar-collapsed-width: 60px;
+  --neu-spinner-track: var(--neu-surface-3);
+  --neu-splitter-handle-size: 4px;
+  --neu-table-header-height: 44px;
+  --neu-table-max-height: 480px;
+  --neu-table-sticky-offset: 0px;
+  --neu-table-space-xs: var(--neu-space-1);
+  --neu-table-space-sm: var(--neu-space-2);
+  --neu-table-cell-block: 0.625rem;
+  --neu-table-cell-block-compact: 0.375rem;
+  --neu-table-cell-block-relaxed: 0.875rem;
+  --neu-table-cell-inline: var(--neu-space-3);
+  --neu-table-group-background: color-mix(in srgb, currentColor 4%, transparent);
+  --neu-table-selected-background: color-mix(in srgb, currentColor 9%, transparent);
+  --neu-table-stripe-background: color-mix(in srgb, currentColor 4%, transparent);
+  --neu-table-state-block: var(--neu-space-6);
+  --neu-table-virtual-block-size: 24rem;
+  --neu-tree-table-virtual-block-size: 24rem;
+  --neu-meter-track: var(--neu-meter-track-bg);
+
+  --neu-context-menu-border: var(--neu-border-color);
+  --neu-context-menu-color: var(--neu-text-primary);
+  --neu-context-menu-disabled-color: var(--neu-text-muted);
+  --neu-popover-color: var(--neu-text-primary);
+  --neu-popover-min-width: 200px;
+  --neu-popover-max-width: 320px;
+  --neu-popover-padding: var(--neu-space-3) var(--neu-space-4);
+
+  --neu-toolbar-bg: var(--neu-surface-1);
+  --neu-toolbar-color: var(--neu-text);
+  --neu-toolbar-primary-bg: var(--neu-primary-dark);
+  --neu-toolbar-primary-color: var(--neu-primary-fg);
+
+  // Terminal is intentionally dark in both themes; its tokens are public.
+  --neu-terminal-bg: #0f172a;
+  --neu-terminal-border: #334155;
+  --neu-terminal-text: #e2e8f0;
+  --neu-terminal-font: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --neu-terminal-prompt: #38bdf8;
+  --neu-terminal-muted: #94a3b8;
+  --neu-terminal-error: #fca5a5;
+
+  --neu-stepper-indicator-size: 32px;
+  --neu-stepper-indicator-radius: calc(var(--neu-stepper-indicator-size) / 2);
+  --neu-stepper-connector-gap: var(--neu-space-2);
+  --neu-nav-toggle-size: 28px;
+  --neu-nav-toggle-offset-top: 18px;
+  --neu-nav-toggle-bg: var(--neu-surface);
+  --neu-nav-toggle-bg-hover: var(--neu-surface-2);
+  --neu-nav-toggle-border: var(--neu-border);
+  --neu-nav-toggle-color: var(--neu-text-muted);
+  --neu-nav-toggle-shadow:
+    0 6px 14px color-mix(in srgb, var(--neu-text) 10%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--neu-surface) 82%, white);
+
+  // ------------------------------------------------
+  // Table — badge cell semantic colors / colores semánticos de celda badge
+  // ------------------------------------------------
+  --neu-table-badge-success-bg: rgba(16, 185, 129, 0.12);
+  --neu-table-badge-success-text: #059669;
+  --neu-table-badge-warning-bg: rgba(245, 158, 11, 0.12);
+  --neu-table-badge-warning-text: #d97706;
+  --neu-table-badge-danger-bg: rgba(239, 68, 68, 0.12);
+  --neu-table-badge-danger-text: #dc2626;
+
+  // ------------------------------------------------
+  // Alert — dismiss button hover / hover del botón de cierre
+  // ------------------------------------------------
+  --neu-alert-dismiss-hover-bg: rgb(0 0 0 / 8%);
+
+  // ------------------------------------------------
+  // Split Button — divider on primary variant / separador en variante primary
+  // ------------------------------------------------
+  --neu-split-button-primary-divider: rgba(255, 255, 255, 0.25);
+
+  // ------------------------------------------------
+  // Image Viewer — dark lightbox overlay (always dark) / overlay lightbox oscuro (siempre oscuro)
+  // ------------------------------------------------
+  --neu-image-viewer-bg: rgb(0 0 0 / 0.9);
+  --neu-image-viewer-muted: rgb(255 255 255 / 0.7);
+  --neu-image-viewer-btn-hover: rgb(255 255 255 / 0.15);
+  --neu-image-viewer-caption: rgb(255 255 255 / 0.65);
+  --neu-image-viewer-arrow-bg: rgb(255 255 255 / 0.12);
+  --neu-image-viewer-arrow-hover: rgb(255 255 255 / 0.25);
+
+  // ------------------------------------------------
+  // Code Block — Tokyo Night theme (always dark) / tema Tokyo Night (siempre oscuro)
+  // ------------------------------------------------
+  --neu-code-block-bg: #1a1b26;
+  --neu-code-block-bar-bg: #16161e;
+  --neu-code-block-border: rgba(255, 255, 255, 0.14);
+  --neu-code-block-text: #d9e2ff;
+  --neu-code-block-accent: #9ab8ff;
+  --neu-code-block-muted: #565f89;
+  --neu-code-block-copy-bg: rgba(255, 255, 255, 0.12);
+  --neu-code-block-copy-text: #d9e2ff;
+  --neu-code-block-copy-hover-text: #ffffff;
+  --neu-code-block-copy-border: rgba(255, 255, 255, 0.22);
+  --neu-code-block-copy-hover-bg: rgba(255, 255, 255, 0.18);
+  --neu-code-block-copy-hover-border: rgba(255, 255, 255, 0.34);
+
+  // Keep nested feature queries after declarations for Sass's CSS-compatible
+  // mixed-declaration ordering.
+  @supports (color: color-mix(in srgb, red, blue)) {
+    --neu-focus-ring: 0 0 0 var(--neu-focus-ring-width) color-mix(in srgb, var(--neu-focus-ring-color) var(--neu-focus-ring-alpha), transparent);
+    --neu-focus-ring-strong: 0 0 0 var(--neu-focus-ring-width) color-mix(in srgb, var(--neu-focus-ring-color) var(--neu-focus-ring-strong-alpha), transparent);
+  }
+}
+
+// ============================================================
+// NeuralUI — Dark Theme Tokens
+// Activado con: document.documentElement.setAttribute('data-theme', 'dark')
+// ============================================================
+[data-theme='dark'] {
+  // ---- Brand (mismo azul / same blue, fondos adaptados / adapted backgrounds) ----
+  --neu-primary: #007aff;
+  --neu-primary-dark: #005fcc;
+  --neu-primary-light: #339dff;
+  --neu-primary-50: rgba(0, 122, 255, 0.12);
+  --neu-primary-100: rgba(0, 122, 255, 0.2);
+  // Opaque blue chosen to keep white text above WCAG AA in dark surfaces.
+  --neu-primary-solid: #006ee6;
+  --neu-primary-solid-hover: #005fcc;
+
+  // ---- Fondos / Backgrounds ----
+  --neu-bg: #0d1117; // GitHub-dark inspired — fondo base
+  --neu-surface: #161b22; // Tarjetas, paneles
+  --neu-surface-2: #21262d; // Hover, fondos secundarios
+  --neu-surface-3: #30363d; // Separadores, track de switch
+  --neu-surface-inverse: #e6edf3;
+  --neu-surface-rgb: 22, 27, 34;
+
+  // ---- Bordes / Borders ----
+  --neu-border: rgba(255, 255, 255, 0.08);
+  --neu-border-hover: rgba(255, 255, 255, 0.16);
+
+  // ---- Texto / Text ----
+  --neu-text: #e6edf3; // Casi blanco — texto principal
+  --neu-text-muted: #a9b2bc; // AA-safe secondary text on dark surfaces
+  --neu-text-disabled: #a9b2bc; // Keeps disabled form labels legible on surface-2
+  --neu-knob-display-color: #f8fafc;
+  --neu-knob-label-color: #8b949e;
+
+  // ---- Semánticos — fondos ajustados a dark / Semantic — backgrounds adjusted for dark mode ----
+  --neu-success-bg: rgba(16, 185, 129, 0.15);
+  --neu-success-text: #6ee7b7;
+
+  --neu-warning-bg: rgba(245, 158, 11, 0.15);
+  --neu-warning-text: #fcd34d;
+
+  --neu-error-bg: rgba(239, 68, 68, 0.15);
+  --neu-error-text: #fca5a5;
+
+  --neu-info: #007aff;
+  --neu-info-bg: rgba(0, 122, 255, 0.15);
+  --neu-info-text: #93c5fd;
+
+  // ---- Sombras / Shadows (hidden in dark mode, borders used instead) ----
+  --neu-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --neu-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.3);
+  --neu-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), 0 2px 4px rgba(0, 0, 0, 0.3);
+  --neu-shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.5), 0 4px 8px rgba(0, 0, 0, 0.3);
+  --neu-shadow-glow: 0 0 20px rgba(0, 122, 255, 0.35);
+
+  // ---- Tooltip: fondo claro sobre dark / light bg on dark for contrast ----
+  --neu-tooltip-bg: #e6edf3;
+  --neu-tooltip-fg: #0d1117;
+  --neu-tooltip-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+
+  // ---- Toast ----
+  --neu-toast-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.3);
+
+  // ---- Alert dark overrides (v1.3.0) ----
+  --neu-alert-info-bg: rgba(0, 122, 255, 0.15);
+  --neu-alert-info-text: #93c5fd;
+  --neu-alert-info-border: rgba(0, 122, 255, 0.3);
+
+  --neu-alert-success-bg: rgba(16, 185, 129, 0.15);
+  --neu-alert-success-text: #6ee7b7;
+  --neu-alert-success-border: rgba(16, 185, 129, 0.3);
+
+  --neu-alert-warning-bg: rgba(245, 158, 11, 0.15);
+  --neu-alert-warning-text: #fcd34d;
+  --neu-alert-warning-border: rgba(245, 158, 11, 0.3);
+
+  --neu-alert-error-bg: rgba(239, 68, 68, 0.15);
+  --neu-alert-error-text: #fca5a5;
+  --neu-alert-error-border: rgba(239, 68, 68, 0.3);
+  --neu-alert-danger-bg: var(--neu-alert-error-bg);
+  --neu-alert-danger-text: var(--neu-alert-error-text);
+  --neu-alert-danger-border: var(--neu-alert-error-border);
+
+  // ---- Block UI dark override (v1.3.0) ----
+  --neu-block-ui-bg: rgba(13, 17, 23, 0.7);
+
+  // ---- Notification dark override (v1.3.0) ----
+  --neu-notification-unread-bg: rgba(0, 122, 255, 0.18);
+
+  // ---- Command Palette dark override (v1.3.0) ----
+  --neu-cmd-highlight: rgba(0, 122, 255, 0.15);
+
+  // ---- Overlay dark overrides / Overrides de overlay para modo oscuro ----
+  --neu-overlay-bg: rgba(0, 0, 0, 0.65);
+  --neu-overlay-bg-soft: rgba(0, 0, 0, 0.5);
+
+  // ---- Table badge dark overrides / Overrides de badge de tabla para modo oscuro ----
+  --neu-table-badge-success-bg: rgba(16, 185, 129, 0.18);
+  --neu-table-badge-success-text: #6ee7b7;
+  --neu-table-badge-warning-bg: rgba(245, 158, 11, 0.18);
+  --neu-table-badge-warning-text: #fcd34d;
+  --neu-table-badge-danger-bg: rgba(239, 68, 68, 0.18);
+  --neu-table-badge-danger-text: #fca5a5;
+
+  // ---- Alert dismiss dark override / Override de botón de cierre de alert en oscuro ----
+  --neu-alert-dismiss-hover-bg: rgb(255 255 255 / 12%);
+}

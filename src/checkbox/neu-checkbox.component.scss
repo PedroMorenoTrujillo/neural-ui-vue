@@ -1,0 +1,66 @@
+@use '../styles/checkbox-indicator' as indicator;
+
+neu-checkbox[hidden] {
+  display: none !important;
+}
+
+.neu-checkbox-host {
+  display: inline-block;
+}
+
+.neu-checkbox {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  gap: var(--neu-space-3);
+  cursor: pointer;
+  user-select: none;
+
+  &--disabled {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+}
+
+.neu-checkbox__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+
+  &:focus-visible + .neu-checkbox__box {
+    outline: 2px solid var(--neu-primary);
+    outline-offset: 2px;
+  }
+}
+
+.neu-checkbox__box {
+  @include indicator.box;
+}
+
+.neu-checkbox__check {
+  @include indicator.check;
+}
+
+.neu-checkbox__check-mark {
+  @include indicator.mark;
+}
+
+.neu-checkbox__label {
+  font-family: var(--neu-font-sans);
+  font-size: var(--neu-text-sm);
+  color: var(--neu-text);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+@media (pointer: coarse) {
+  .neu-checkbox {
+    min-height: 44px;
+  }
+}

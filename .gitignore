@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.parity/
+.private/
+reference/angular-findings.md
+reference/verification.json
+*.tgz
+.npmrc
+.env*
+.DS_Store

@@ -1,0 +1,11 @@
+{
+  "name": "neural-vue-fixture-linker",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@angular/compiler": "22.3.3",
+    "@angular/compiler-cli": "22.3.3",
+    "@babel/core": "8.1.0",
+    "typescript": "6.0.3"
+  }
+}

@@ -1,0 +1,237 @@
+neu-slider[hidden] {
+  display: none !important;
+}
+
+// ============================================================
+// NeuralUI — Slider Component Styles
+// ViewEncapsulation.None — prefijo BEM .neu-slider
+// ============================================================
+
+$thumb-size: 18px;
+$hit-size: 24px;
+$track-height: 4px;
+
+.neu-slider {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  font-family: var(--neu-font-sans);
+
+  &--disabled {
+    pointer-events: none;
+
+    .neu-slider__label,
+    .neu-slider__value,
+    .neu-slider__ticks {
+      color: var(--neu-text-disabled);
+    }
+
+    .neu-slider__track-wrap {
+      opacity: 0.45;
+    }
+  }
+
+  &--readonly .neu-slider__input,
+  &--readonly .neu-slider__range-thumb {
+    cursor: default;
+  }
+
+  &--vertical {
+    .neu-slider__track-wrap {
+      inline-size: $hit-size;
+      block-size: 200px;
+      align-self: flex-start;
+    }
+
+    .neu-slider__track {
+      inset-inline: auto;
+      inset-block: 0;
+      inline-size: $track-height;
+      block-size: 100%;
+      inset-inline-start: calc(($hit-size - $track-height) / 2);
+    }
+
+    .neu-slider__fill {
+      inline-size: 100%;
+    }
+
+    .neu-slider__input {
+      // Its writing mode rotates logical axes: inline is the physical height.
+      inline-size: 200px;
+      block-size: $hit-size;
+      writing-mode: vertical-lr;
+      direction: rtl;
+    }
+
+    .neu-slider__ticks {
+      display: none;
+    }
+  }
+}
+
+.neu-slider__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.neu-slider__label {
+  font-size: var(--neu-text-sm);
+  font-weight: 500;
+  color: var(--neu-text-muted);
+}
+
+.neu-slider__value {
+  font-size: var(--neu-text-xs);
+  font-weight: 600;
+  color: var(--neu-primary-dark, var(--neu-primary));
+  min-width: 32px;
+  text-align: end;
+}
+
+html[data-theme='dark'] {
+  .neu-slider__label,
+  .neu-slider__value {
+    color: #f2f7fb;
+  }
+}
+
+// ---- Track wrapper (posicionamiento relativo input + fill) ----
+.neu-slider__track-wrap {
+  position: relative;
+  height: $hit-size;
+  display: flex;
+  align-items: center;
+  touch-action: none;
+}
+
+.neu-slider__track {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
+  height: $track-height;
+  background: var(--neu-surface-3);
+  border-radius: var(--neu-radius-full);
+  pointer-events: none;
+}
+
+.neu-slider__fill {
+  position: absolute;
+  block-size: 100%;
+  background: var(--neu-primary);
+  border-radius: var(--neu-radius-full);
+  transition: width 0.05s linear;
+}
+
+.neu-slider__range-thumb {
+  position: absolute;
+  top: 50%;
+  inline-size: $hit-size;
+  block-size: $hit-size;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  z-index: 1;
+  touch-action: none;
+
+  // Keep the visual thumb compact without shrinking its interactive target.
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block: calc(($hit-size - $thumb-size) / 2);
+    inset-inline: calc(($hit-size - $thumb-size) / 2);
+    border: 2.5px solid var(--neu-primary);
+    border-radius: 50%;
+    background: var(--neu-surface);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+    pointer-events: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--neu-primary);
+    outline-offset: 3px;
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+}
+
+.neu-slider--vertical .neu-slider__range-thumb {
+  top: auto;
+  inset-inline-start: calc(50% - ($hit-size / 2));
+  transform: translateY(50%);
+}
+
+// ---- Input range (resets necesarios) ----
+.neu-slider__input {
+  position: relative;
+  // The numeric axis matches the range controls and keyboard contract even
+  // when surrounding labels use RTL. The vertical orientation rule overrides it.
+  direction: ltr;
+  width: 100%;
+  height: $hit-size;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  outline: none;
+  z-index: 1;
+
+  // Track invisible (el visual lo hace .neu-slider__track)
+  &::-webkit-slider-runnable-track {
+    background: transparent;
+    height: $track-height;
+  }
+  &::-moz-range-track {
+    background: transparent;
+    height: $track-height;
+  }
+
+  // Thumb
+  &::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: $thumb-size;
+    height: $thumb-size;
+    border-radius: 50%;
+    background: var(--neu-surface);
+    border: 2.5px solid var(--neu-primary);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+    transition: box-shadow 0.15s;
+    cursor: pointer;
+    margin-top: calc(($track-height - $thumb-size) / 2);
+  }
+
+  &::-moz-range-thumb {
+    width: $thumb-size;
+    height: $thumb-size;
+    border-radius: 50%;
+    background: var(--neu-surface);
+    border: 2.5px solid var(--neu-primary);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+  }
+
+  &:hover::-webkit-slider-thumb,
+  &:focus-visible::-webkit-slider-thumb {
+    box-shadow: 0 0 0 4px var(--neu-primary-100);
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+// ---- Ticks ----
+.neu-slider__ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--neu-text-xs);
+  color: var(--neu-text-disabled);
+}

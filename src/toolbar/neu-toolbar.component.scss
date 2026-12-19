@@ -1,0 +1,230 @@
+.neu-toolbar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  gap: 8px;
+  background: var(--neu-toolbar-bg, var(--neu-surface-1, #ffffff));
+  color: var(--neu-toolbar-color, var(--neu-text, #111));
+
+  &--sm {
+    padding: 6px 12px;
+    min-height: 40px;
+  }
+
+  &--md {
+    padding: 8px 16px;
+    min-height: 52px;
+  }
+
+  &--lg {
+    padding: 12px 20px;
+    min-height: 64px;
+  }
+
+  &--solid.neu-toolbar--brand {
+    background: var(--neu-toolbar-primary-bg, var(--neu-primary-solid, var(--neu-primary)));
+    color: var(--neu-toolbar-primary-color, var(--neu-primary-solid-fg, #fff));
+
+    .neu-button--ghost {
+      color: rgb(255 255 255 / 0.92);
+
+      &:hover:not(:disabled):not(.neu-button--disabled) {
+        background: rgb(255 255 255 / 0.12);
+        color: #fff;
+      }
+    }
+  }
+
+  &--solid.neu-toolbar--neutral {
+    background: var(--neu-text);
+    color: var(--neu-surface);
+  }
+
+  &--soft.neu-toolbar--brand {
+    background: var(--neu-primary-soft);
+    color: var(--neu-text);
+  }
+
+  @each $tone, $token, $fill, $foreground in (
+    (success, success, var(--neu-success), #fff),
+    (info, info, color-mix(in srgb, var(--neu-info) 82%, black), #fff),
+    (warning, warning, var(--neu-warning), #111827),
+    (danger, error, var(--neu-error), #fff)
+  ) {
+    &--solid.neu-toolbar--#{$tone} {
+      background: #{$fill};
+      color: #{$foreground};
+
+      .neu-button--ghost {
+        color: inherit;
+
+        &:hover:not(:disabled):not(.neu-button--disabled) {
+          background: color-mix(in srgb, #{$foreground} 12%, transparent);
+          color: inherit;
+        }
+      }
+    }
+
+    &--soft.neu-toolbar--#{$tone} {
+      background: var(--neu-#{$token}-bg);
+      color: var(--neu-#{$token}-text);
+    }
+
+    &--ghost.neu-toolbar--#{$tone} {
+      color: var(--neu-#{$token}-text);
+    }
+  }
+
+  &--ghost {
+    background: transparent;
+  }
+
+  &--shadow {
+    box-shadow: 0 1px 4px 0 rgb(0 0 0 / 0.1);
+  }
+
+  &--bordered {
+    border-bottom: 1px solid var(--neu-border-color, #e5e7eb);
+  }
+
+  &--density-compact {
+    gap: 6px;
+
+    &.neu-toolbar--sm {
+      padding: 4px 8px;
+      min-height: 34px;
+    }
+
+    &.neu-toolbar--md {
+      padding: 6px 10px;
+      min-height: 42px;
+    }
+
+    &.neu-toolbar--lg {
+      padding: 8px 12px;
+      min-height: 50px;
+    }
+  }
+
+  &--density-relaxed {
+    gap: 12px;
+
+    &.neu-toolbar--sm {
+      padding: 8px 16px;
+      min-height: 46px;
+    }
+
+    &.neu-toolbar--md {
+      padding: 12px 20px;
+      min-height: 60px;
+    }
+
+    &.neu-toolbar--lg {
+      padding: 16px 24px;
+      min-height: 72px;
+    }
+  }
+
+  &--wrap {
+    flex-wrap: wrap;
+
+    .neu-toolbar__section {
+      min-width: 0;
+      max-inline-size: 100%;
+      flex-wrap: wrap;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  &--nowrap {
+    overflow-x: auto;
+  }
+}
+
+/* ── Sections ───────────────────────────────────────────────── */
+.neu-toolbar__section {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.neu-toolbar__section--start {
+  flex: 0 0 auto;
+  margin-inline-end: auto;
+}
+
+.neu-toolbar__section--center {
+  flex: 0 1 auto;
+  justify-content: center;
+}
+
+.neu-toolbar__section--end {
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+}
+
+.neu-toolbar__section--secondary {
+  flex: 1 1 100%;
+  order: 4;
+  display: none;
+}
+
+.neu-toolbar__section--secondary:not(:empty) {
+  display: flex;
+}
+
+.neu-toolbar__actions {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  min-inline-size: 0;
+  align-items: center;
+  justify-content: safe flex-end;
+  gap: inherit;
+}
+
+/* Empty projection slots must not use the action group's width through flex gaps. */
+.neu-toolbar:has(> .neu-toolbar__actions) > .neu-toolbar__section:empty {
+  display: none;
+}
+
+.neu-toolbar__action,
+.neu-toolbar__more {
+  flex: 0 0 auto;
+}
+
+.neu-toolbar__action-slot {
+  display: contents;
+}
+
+.neu-toolbar__action-slot--measuring {
+  display: block;
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0;
+  inline-size: 0;
+  block-size: 0;
+  overflow: clip;
+  visibility: hidden;
+  pointer-events: none;
+
+  > * {
+    inline-size: max-content;
+  }
+}
+
+@media (max-width: 640px) {
+  .neu-toolbar--wrap {
+    .neu-toolbar__section--center {
+      order: 3;
+      flex: 1 1 100%;
+      justify-content: flex-start;
+    }
+
+    .neu-toolbar__section--end {
+      margin-inline-start: 0;
+    }
+  }
+}

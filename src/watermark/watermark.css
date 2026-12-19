@@ -1,0 +1,17 @@
+
+    :host {
+      display: block;
+      position: relative;
+      isolation: isolate;
+      min-inline-size: 0;
+    }
+    svg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
+      color: var(--neu-watermark-color, currentColor);
+      font: 600 var(--neu-watermark-size, 1rem) sans-serif;
+    }
+  

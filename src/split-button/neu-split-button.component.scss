@@ -1,0 +1,147 @@
+// ============================================================
+// NeuralUI — SplitButton Component Styles
+// ViewEncapsulation.None — prefijo BEM .neu-split-button
+// ============================================================
+// Incluimos los estilos del botón porque el template usa clases BEM
+// de NeuButtonComponent con <button> nativo (no <neu-button>)
+@use '../button/neu-button.component' as *;
+
+.neu-split-button-host {
+  display: inline-block;
+}
+
+// ---- Contenedor / Container ----
+.neu-split-button {
+  display: inline-flex;
+  align-items: stretch;
+
+  &--disabled {
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  // Main button pierde el border-radius derecho
+  .neu-split-button__main {
+    border-start-end-radius: 0 !important;
+    border-end-end-radius: 0 !important;
+    border-inline-end: none !important;
+    flex: 1;
+  }
+
+  // Chevron pierde el border-radius izquierdo
+  .neu-split-button__chevron {
+    border-start-start-radius: 0 !important;
+    border-end-start-radius: 0 !important;
+    padding-inline: 10px !important;
+    min-width: auto;
+
+    svg {
+      width: 14px;
+      height: 14px;
+      display: block;
+    }
+  }
+}
+
+// ---- Separador vertical entre botones / Vertical separator between buttons ----
+.neu-split-button__divider {
+  width: 1px;
+  background: var(--neu-split-button-primary-divider);
+  align-self: stretch;
+  flex-shrink: 0;
+
+  .neu-button--neutral &,
+  .neu-button--ghost &,
+  .neu-button--outline & {
+    background: var(--neu-border);
+  }
+}
+
+// ---- Dropdown ----
+.neu-split-button__dropdown {
+  position: relative;
+  z-index: 200;
+  min-width: 180px;
+  background: var(--neu-surface);
+  border: 1.5px solid var(--neu-border);
+  border-radius: var(--neu-radius);
+  box-shadow: var(--neu-shadow-lg);
+  padding: var(--neu-space-1) 0;
+  animation: neu-split-btn-in 0.1s ease;
+}
+
+@keyframes neu-split-btn-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Hace relativo al contenedor para que el dropdown salga bien
+.neu-split-button {
+  position: relative;
+}
+
+.neu-split-button__dropdown-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 9px var(--neu-space-4);
+  border: none;
+  background: none;
+  font-family: var(--neu-font-sans);
+  font-size: var(--neu-text-sm);
+  color: var(--neu-text);
+  cursor: pointer;
+  text-align: start;
+  transition: background var(--neu-transition);
+
+  &:hover:not(:disabled):not(.neu-split-button__dropdown-item--disabled) {
+    background: var(--neu-surface-2);
+  }
+
+  &--disabled,
+  &:disabled {
+    color: var(--neu-text-disabled);
+    cursor: not-allowed;
+  }
+}
+
+.neu-split-button__dropdown-sep {
+  height: 1px;
+  background: var(--neu-border);
+  margin: var(--neu-space-1) 0;
+}
+
+html[data-theme='dark'] {
+  .neu-split-button__main.neu-button--brand.neu-button--solid,
+  .neu-split-button__chevron.neu-button--brand.neu-button--solid {
+    background: #0b66d4;
+    border-color: #0b66d4;
+    color: #ffffff;
+  }
+
+  .neu-split-button__main.neu-button--ghost,
+  .neu-split-button__chevron.neu-button--ghost {
+    color: #f2f7fb;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neu-split-button__dropdown,
+  .neu-split-button__dropdown-item {
+    animation: none;
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .neu-split-button__dropdown-item:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

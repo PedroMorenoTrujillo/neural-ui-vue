@@ -1,0 +1,123 @@
+// ============================================================
+// NeuralUI — Badge Component Styles (light theme)
+// ViewEncapsulation.None — prefijo BEM .neu-badge
+// ============================================================
+
+.neu-badge {
+  display: inline-flex;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--neu-font-sans);
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+
+  // ---- Tamaños / Sizes ----
+  &--sm {
+    padding: 2px 8px;
+    font-size: 11px;
+    border-radius: var(--neu-radius-sm);
+  }
+
+  &--md {
+    padding: 4px 10px;
+    font-size: var(--neu-text-xs);
+    border-radius: var(--neu-radius);
+  }
+
+  &--pill {
+    &.neu-badge--sm {
+      border-radius: var(--neu-radius-full);
+    }
+    &.neu-badge--md {
+      border-radius: var(--neu-radius-full);
+    }
+  }
+
+  // ---- Variantes / Variants ----
+  &--neutral {
+    background: var(--neu-surface-2);
+    color: color-mix(in srgb, var(--neu-text) 72%, var(--neu-surface) 28%);
+    border: 1px solid var(--neu-border);
+
+    .neu-badge__dot {
+      background: var(--neu-text-disabled);
+    }
+  }
+
+  &--success {
+    background: var(--neu-success-bg);
+    color: color-mix(in srgb, var(--neu-text) 78%, var(--neu-success) 22%);
+    border: 1px solid transparent;
+
+    .neu-badge__dot {
+      background: var(--neu-success);
+    }
+  }
+
+  &--info {
+    background: var(--neu-info-bg);
+    color: color-mix(in srgb, var(--neu-text) 76%, var(--neu-info) 24%);
+    border: 1px solid transparent;
+
+    .neu-badge__dot {
+      background: var(--neu-info);
+    }
+  }
+
+  &--warning {
+    background: var(--neu-warning-bg);
+    color: color-mix(in srgb, var(--neu-text) 78%, var(--neu-warning) 22%);
+    border: 1px solid transparent;
+
+    .neu-badge__dot {
+      background: var(--neu-warning);
+    }
+  }
+
+  &--danger {
+    background: var(--neu-error-bg);
+    color: color-mix(in srgb, var(--neu-text) 74%, var(--neu-error) 26%);
+    border: 1px solid transparent;
+
+    .neu-badge__dot {
+      background: var(--neu-error);
+    }
+  }
+
+  // ---- Outline variant ----
+  &--outline {
+    background: transparent;
+
+    &.neu-badge--success {
+      border-color: var(--neu-success);
+      background: transparent;
+    }
+
+    &.neu-badge--info {
+      border-color: var(--neu-info);
+      background: transparent;
+    }
+
+    &.neu-badge--warning {
+      border-color: var(--neu-warning);
+      background: transparent;
+    }
+
+    &.neu-badge--danger {
+      border-color: var(--neu-error);
+      background: transparent;
+    }
+  }
+}
+
+// ---- Punto de estado / Status dot ----
+.neu-badge__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--neu-radius-full);
+  flex-shrink: 0;
+}

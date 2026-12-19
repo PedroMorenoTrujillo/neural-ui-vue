@@ -1,0 +1,2355 @@
+{
+  "repository": "PedroMorenoTrujillo/neural-ui-workspace",
+  "sha": "5488005730c9b9d8d7e54ebfab217f5d7e9ebb1f",
+  "version": "2.5.4",
+  "summary": {
+    "entrypoints": 117,
+    "exportedDeclarations": 942,
+    "declarationKinds": {
+      "class": 23,
+      "component": 115,
+      "directive": 122,
+      "function": 60,
+      "interface": 302,
+      "reexport": 48,
+      "service": 12,
+      "token": 5,
+      "type": 208,
+      "variable": 47
+    },
+    "publicSymbols": 5737,
+    "statuses": {
+      "SUPPORTED": 3658,
+      "COMPATIBILITY": 0,
+      "DEPRECATED": 0,
+      "INTERNAL/UNSUPPORTED": 2034,
+      "REVIEW": 45
+    },
+    "bindings": {
+      "input": 1332,
+      "output": 258,
+      "model": 31,
+      "total": 1621
+    },
+    "designTokens": 251
+  },
+  "directives": [
+    {
+      "entrypoint": "./accordion",
+      "name": "NeuAccordionBodyDirective"
+    },
+    {
+      "entrypoint": "./accordion",
+      "name": "NeuAccordionHeaderDirective"
+    },
+    {
+      "entrypoint": "./animate-on-scroll",
+      "name": "NeuAnimateOnScrollDirective"
+    },
+    {
+      "entrypoint": "./autocomplete",
+      "name": "NeuAutocompleteClearIconDirective"
+    },
+    {
+      "entrypoint": "./autocomplete",
+      "name": "NeuAutocompleteDropdownIconDirective"
+    },
+    {
+      "entrypoint": "./autocomplete",
+      "name": "NeuAutocompleteEmptyDirective"
+    },
+    {
+      "entrypoint": "./autocomplete",
+      "name": "NeuAutocompleteFooterDirective"
+    },
+    {
+      "entrypoint": "./autocomplete",
+      "name": "NeuAutocompleteGroupDirective"
+    },
+    {
+      "entrypoint": "./autocomplete",
+      "name": "NeuAutocompleteHeaderDirective"
+    },
+    {
+      "entrypoint": "./autocomplete",
+      "name": "NeuAutocompleteItemDirective"
+    },
+    {
+      "entrypoint": "./autocomplete",
+      "name": "NeuAutocompleteLoaderDirective"
+    },
+    {
+      "entrypoint": "./autocomplete",
+      "name": "NeuAutocompleteLoadingIconDirective"
+    },
+    {
+      "entrypoint": "./block-ui",
+      "name": "NeuBlockUIDirective"
+    },
+    {
+      "entrypoint": "./calendar",
+      "name": "NeuCalendarEventDirective"
+    },
+    {
+      "entrypoint": "./carousel",
+      "name": "NeuCarouselFooterDirective"
+    },
+    {
+      "entrypoint": "./carousel",
+      "name": "NeuCarouselHeaderDirective"
+    },
+    {
+      "entrypoint": "./carousel",
+      "name": "NeuCarouselItemDirective"
+    },
+    {
+      "entrypoint": "./cascade-select",
+      "name": "NeuCascadeSelectEmptyDirective"
+    },
+    {
+      "entrypoint": "./cascade-select",
+      "name": "NeuCascadeSelectFooterDirective"
+    },
+    {
+      "entrypoint": "./cascade-select",
+      "name": "NeuCascadeSelectHeaderDirective"
+    },
+    {
+      "entrypoint": "./cascade-select",
+      "name": "NeuCascadeSelectItemDirective"
+    },
+    {
+      "entrypoint": "./cascade-select",
+      "name": "NeuCascadeSelectSelectedDirective"
+    },
+    {
+      "entrypoint": "./code-block",
+      "name": "NeuCopyTextDirective"
+    },
+    {
+      "entrypoint": "./command-palette",
+      "name": "NeuCommandPaletteItemDirective"
+    },
+    {
+      "entrypoint": "./context-menu",
+      "name": "NeuContextMenuDirective"
+    },
+    {
+      "entrypoint": "./context-menu",
+      "name": "NeuContextMenuItemDirective"
+    },
+    {
+      "entrypoint": "./data-view",
+      "name": "NeuDataViewFooterDirective"
+    },
+    {
+      "entrypoint": "./data-view",
+      "name": "NeuDataViewHeaderDirective"
+    },
+    {
+      "entrypoint": "./data-view",
+      "name": "NeuDataViewItemDirective"
+    },
+    {
+      "entrypoint": "./dock",
+      "name": "NeuDockItemDirective"
+    },
+    {
+      "entrypoint": "./drag-drop",
+      "name": "NeuDragDropGroupDirective"
+    },
+    {
+      "entrypoint": "./drag-drop",
+      "name": "NeuDraggableDirective"
+    },
+    {
+      "entrypoint": "./drag-drop",
+      "name": "NeuDragHandleDirective"
+    },
+    {
+      "entrypoint": "./drag-drop",
+      "name": "NeuDropZoneDirective"
+    },
+    {
+      "entrypoint": "./focus-trap",
+      "name": "NeuFocusTrapDirective"
+    },
+    {
+      "entrypoint": "./gallery",
+      "name": "NeuGalleryCaptionDirective"
+    },
+    {
+      "entrypoint": "./gallery",
+      "name": "NeuGalleryItemDirective"
+    },
+    {
+      "entrypoint": "./image-viewer",
+      "name": "NeuImageViewerDirective"
+    },
+    {
+      "entrypoint": "./input-tags",
+      "name": "NeuInputTagsFooterDirective"
+    },
+    {
+      "entrypoint": "./input-tags",
+      "name": "NeuInputTagsGroupDirective"
+    },
+    {
+      "entrypoint": "./input-tags",
+      "name": "NeuInputTagsHeaderDirective"
+    },
+    {
+      "entrypoint": "./input-tags",
+      "name": "NeuInputTagsItemDirective"
+    },
+    {
+      "entrypoint": "./input-tags",
+      "name": "NeuInputTagsOptionDirective"
+    },
+    {
+      "entrypoint": "./input-tags",
+      "name": "NeuInputTagsRemoveIconDirective"
+    },
+    {
+      "entrypoint": "./key-filter",
+      "name": "NeuKeyFilterDirective"
+    },
+    {
+      "entrypoint": "./listbox",
+      "name": "NeuListboxEmptyDirective"
+    },
+    {
+      "entrypoint": "./listbox",
+      "name": "NeuListboxEmptyFilterDirective"
+    },
+    {
+      "entrypoint": "./listbox",
+      "name": "NeuListboxFilterDirective"
+    },
+    {
+      "entrypoint": "./listbox",
+      "name": "NeuListboxFooterDirective"
+    },
+    {
+      "entrypoint": "./listbox",
+      "name": "NeuListboxGroupDirective"
+    },
+    {
+      "entrypoint": "./listbox",
+      "name": "NeuListboxHeaderDirective"
+    },
+    {
+      "entrypoint": "./listbox",
+      "name": "NeuListboxIndicatorDirective"
+    },
+    {
+      "entrypoint": "./listbox",
+      "name": "NeuListboxItemDirective"
+    },
+    {
+      "entrypoint": "./listbox",
+      "name": "NeuListboxLoaderDirective"
+    },
+    {
+      "entrypoint": "./mega-menu",
+      "name": "NeuMegaMenuEndDirective"
+    },
+    {
+      "entrypoint": "./mega-menu",
+      "name": "NeuMegaMenuItemDirective"
+    },
+    {
+      "entrypoint": "./mega-menu",
+      "name": "NeuMegaMenuStartDirective"
+    },
+    {
+      "entrypoint": "./menu",
+      "name": "NeuMenuItemDirective"
+    },
+    {
+      "entrypoint": "./nav",
+      "name": "NeuSectionNavDirective"
+    },
+    {
+      "entrypoint": "./pick-list",
+      "name": "NeuOrderListItemDirective"
+    },
+    {
+      "entrypoint": "./pick-list",
+      "name": "NeuPickListItemDirective"
+    },
+    {
+      "entrypoint": "./popover",
+      "name": "NeuPopoverDirective"
+    },
+    {
+      "entrypoint": "./ripple",
+      "name": "NeuRippleDirective"
+    },
+    {
+      "entrypoint": "./scheduler",
+      "name": "NeuSchedulerItemDirective"
+    },
+    {
+      "entrypoint": "./scroll-top",
+      "name": "NeuScrollTopIconDirective"
+    },
+    {
+      "entrypoint": "./select",
+      "name": "NeuSelectClearIconDirective"
+    },
+    {
+      "entrypoint": "./select",
+      "name": "NeuSelectDropdownIconDirective"
+    },
+    {
+      "entrypoint": "./select",
+      "name": "NeuSelectEmptyDirective"
+    },
+    {
+      "entrypoint": "./select",
+      "name": "NeuSelectEmptyFilterDirective"
+    },
+    {
+      "entrypoint": "./select",
+      "name": "NeuSelectFilterDirective"
+    },
+    {
+      "entrypoint": "./select",
+      "name": "NeuSelectFilterIconDirective"
+    },
+    {
+      "entrypoint": "./select",
+      "name": "NeuSelectFooterDirective"
+    },
+    {
+      "entrypoint": "./select",
+      "name": "NeuSelectGroupDirective"
+    },
+    {
+      "entrypoint": "./select",
+      "name": "NeuSelectHeaderDirective"
+    },
+    {
+      "entrypoint": "./select",
+      "name": "NeuSelectItemDirective"
+    },
+    {
+      "entrypoint": "./select",
+      "name": "NeuSelectLoaderDirective"
+    },
+    {
+      "entrypoint": "./select",
+      "name": "NeuSelectLoadingIconDirective"
+    },
+    {
+      "entrypoint": "./select",
+      "name": "NeuSelectSelectedDirective"
+    },
+    {
+      "entrypoint": "./speed-dial",
+      "name": "NeuSpeedDialItemDirective"
+    },
+    {
+      "entrypoint": "./speed-dial",
+      "name": "NeuSpeedDialTriggerDirective"
+    },
+    {
+      "entrypoint": "./split-button",
+      "name": "NeuSplitButtonItemDirective"
+    },
+    {
+      "entrypoint": "./table",
+      "name": "NeuTableCaptionDirective"
+    },
+    {
+      "entrypoint": "./table",
+      "name": "NeuTableCellDirective"
+    },
+    {
+      "entrypoint": "./table",
+      "name": "NeuTableEditorDirective"
+    },
+    {
+      "entrypoint": "./table",
+      "name": "NeuTableEmptyDirective"
+    },
+    {
+      "entrypoint": "./table",
+      "name": "NeuTableErrorDirective"
+    },
+    {
+      "entrypoint": "./table",
+      "name": "NeuTableFilterDirective"
+    },
+    {
+      "entrypoint": "./table",
+      "name": "NeuTableFooterDirective"
+    },
+    {
+      "entrypoint": "./table",
+      "name": "NeuTableGroupFooterDirective"
+    },
+    {
+      "entrypoint": "./table",
+      "name": "NeuTableGroupHeaderDirective"
+    },
+    {
+      "entrypoint": "./table",
+      "name": "NeuTableHeaderDirective"
+    },
+    {
+      "entrypoint": "./table",
+      "name": "NeuTableLoadingDirective"
+    },
+    {
+      "entrypoint": "./table",
+      "name": "NeuTablePaginatorDirective"
+    },
+    {
+      "entrypoint": "./table",
+      "name": "NeuTableRowDetailDirective"
+    },
+    {
+      "entrypoint": "./table",
+      "name": "NeuTableSummaryDirective"
+    },
+    {
+      "entrypoint": "./table",
+      "name": "NeuTableToolbarDirective"
+    },
+    {
+      "entrypoint": "./tabs",
+      "name": "NeuTabLabelDirective"
+    },
+    {
+      "entrypoint": "./tag",
+      "name": "NeuTagIconDirective"
+    },
+    {
+      "entrypoint": "./timeline",
+      "name": "NeuTimelineItemDirective"
+    },
+    {
+      "entrypoint": "./timeline",
+      "name": "NeuTimelineMarkerDirective"
+    },
+    {
+      "entrypoint": "./toggle-button-group",
+      "name": "NeuToggleButtonItemDirective"
+    },
+    {
+      "entrypoint": "./tooltip",
+      "name": "NeuTooltipDirective"
+    },
+    {
+      "entrypoint": "./tree-select",
+      "name": "NeuTreeSelectEmptyDirective"
+    },
+    {
+      "entrypoint": "./tree-select",
+      "name": "NeuTreeSelectFooterDirective"
+    },
+    {
+      "entrypoint": "./tree-select",
+      "name": "NeuTreeSelectHeaderDirective"
+    },
+    {
+      "entrypoint": "./tree-select",
+      "name": "NeuTreeSelectNodeDirective"
+    },
+    {
+      "entrypoint": "./tree-select",
+      "name": "NeuTreeSelectSelectedDirective"
+    },
+    {
+      "entrypoint": "./tree-table",
+      "name": "NeuTreeTableCaptionDirective"
+    },
+    {
+      "entrypoint": "./tree-table",
+      "name": "NeuTreeTableCellDirective"
+    },
+    {
+      "entrypoint": "./tree-table",
+      "name": "NeuTreeTableEditorDirective"
+    },
+    {
+      "entrypoint": "./tree-table",
+      "name": "NeuTreeTableEmptyDirective"
+    },
+    {
+      "entrypoint": "./tree-table",
+      "name": "NeuTreeTableErrorDirective"
+    },
+    {
+      "entrypoint": "./tree-table",
+      "name": "NeuTreeTableFooterDirective"
+    },
+    {
+      "entrypoint": "./tree-table",
+      "name": "NeuTreeTableHeaderDirective"
+    },
+    {
+      "entrypoint": "./tree-table",
+      "name": "NeuTreeTableLoadingDirective"
+    },
+    {
+      "entrypoint": "./tree-table",
+      "name": "NeuTreeTableNodeDirective"
+    },
+    {
+      "entrypoint": "./tree-table",
+      "name": "NeuTreeTableSummaryDirective"
+    },
+    {
+      "entrypoint": "./tree-table",
+      "name": "NeuTreeTableToolbarDirective"
+    },
+    {
+      "entrypoint": "./tree",
+      "name": "NeuTreeNodeDirective"
+    },
+    {
+      "entrypoint": "./virtual-list",
+      "name": "NeuVirtualItemDirective"
+    }
+  ],
+  "catalog": [
+    {
+      "entrypoint": "./accordion",
+      "name": "NeuAccordionComponent"
+    },
+    {
+      "entrypoint": "./alert",
+      "name": "NeuAlertComponent"
+    },
+    {
+      "entrypoint": "./autocomplete",
+      "name": "NeuAutocompleteComponent"
+    },
+    {
+      "entrypoint": "./avatar-group",
+      "name": "NeuAvatarGroupComponent"
+    },
+    {
+      "entrypoint": "./avatar",
+      "name": "NeuAvatarComponent"
+    },
+    {
+      "entrypoint": "./badge",
+      "name": "NeuBadgeComponent"
+    },
+    {
+      "entrypoint": "./barcode-scanner",
+      "name": "NeuBarcodeScannerComponent"
+    },
+    {
+      "entrypoint": "./block-ui",
+      "name": "NeuBlockUIComponent"
+    },
+    {
+      "entrypoint": "./bottom-sheet",
+      "name": "NeuBottomSheetComponent"
+    },
+    {
+      "entrypoint": "./breadcrumb",
+      "name": "NeuBreadcrumbComponent"
+    },
+    {
+      "entrypoint": "./button-group",
+      "name": "NeuButtonGroupComponent"
+    },
+    {
+      "entrypoint": "./button",
+      "name": "NeuButtonComponent"
+    },
+    {
+      "entrypoint": "./calendar",
+      "name": "NeuCalendarComponent"
+    },
+    {
+      "entrypoint": "./card",
+      "name": "NeuCardComponent"
+    },
+    {
+      "entrypoint": "./carousel",
+      "name": "NeuCarouselComponent"
+    },
+    {
+      "entrypoint": "./cascade-select",
+      "name": "NeuCascadeSelectComponent"
+    },
+    {
+      "entrypoint": "./checkbox",
+      "name": "NeuCheckboxComponent"
+    },
+    {
+      "entrypoint": "./chip",
+      "name": "NeuChipComponent"
+    },
+    {
+      "entrypoint": "./code-block",
+      "name": "NeuCodeBlockComponent"
+    },
+    {
+      "entrypoint": "./color-picker",
+      "name": "NeuColorPickerComponent"
+    },
+    {
+      "entrypoint": "./command-palette",
+      "name": "NeuCommandPaletteComponent"
+    },
+    {
+      "entrypoint": "./compare",
+      "name": "NeuCompareComponent"
+    },
+    {
+      "entrypoint": "./compare",
+      "name": "NeuCompareHandleComponent"
+    },
+    {
+      "entrypoint": "./compare",
+      "name": "NeuCompareIndicatorComponent"
+    },
+    {
+      "entrypoint": "./compare",
+      "name": "NeuCompareItemComponent"
+    },
+    {
+      "entrypoint": "./confirm-dialog",
+      "name": "NeuConfirmDialogComponent"
+    },
+    {
+      "entrypoint": "./confirm-popup",
+      "name": "NeuConfirmPopupComponent"
+    },
+    {
+      "entrypoint": "./dashboard-grid",
+      "name": "NeuDashboardGridComponent"
+    },
+    {
+      "entrypoint": "./data-importer",
+      "name": "NeuDataImporterComponent"
+    },
+    {
+      "entrypoint": "./data-view",
+      "name": "NeuDataViewComponent"
+    },
+    {
+      "entrypoint": "./date-input",
+      "name": "NeuDateInputControl"
+    },
+    {
+      "entrypoint": "./date-input",
+      "name": "NeuDateTimeRangeInputComponent"
+    },
+    {
+      "entrypoint": "./detail-list",
+      "name": "NeuDetailItemComponent"
+    },
+    {
+      "entrypoint": "./detail-list",
+      "name": "NeuDetailListComponent"
+    },
+    {
+      "entrypoint": "./divider",
+      "name": "NeuDividerComponent"
+    },
+    {
+      "entrypoint": "./dock",
+      "name": "NeuDockComponent"
+    },
+    {
+      "entrypoint": "./empty-state",
+      "name": "NeuEmptyStateComponent"
+    },
+    {
+      "entrypoint": "./file-manager",
+      "name": "NeuFileManagerComponent"
+    },
+    {
+      "entrypoint": "./filter-bar",
+      "name": "NeuFilterBarComponent"
+    },
+    {
+      "entrypoint": "./filter-builder",
+      "name": "NeuFilterBuilderComponent"
+    },
+    {
+      "entrypoint": "./form-field",
+      "name": "NeuFormErrorSummaryComponent"
+    },
+    {
+      "entrypoint": "./form-field",
+      "name": "NeuFormFieldComponent"
+    },
+    {
+      "entrypoint": "./form-field",
+      "name": "NeuInputGroupComponent"
+    },
+    {
+      "entrypoint": "./gallery",
+      "name": "NeuGalleryComponent"
+    },
+    {
+      "entrypoint": "./image-cropper",
+      "name": "NeuImageCropperComponent"
+    },
+    {
+      "entrypoint": "./inline-editor",
+      "name": "NeuInlineEditorControl"
+    },
+    {
+      "entrypoint": "./input-mask",
+      "name": "NeuInputMaskComponent"
+    },
+    {
+      "entrypoint": "./input-otp",
+      "name": "NeuInputOTPComponent"
+    },
+    {
+      "entrypoint": "./input-tags",
+      "name": "NeuInputTagsComponent"
+    },
+    {
+      "entrypoint": "./input",
+      "name": "NeuInputComponent"
+    },
+    {
+      "entrypoint": "./json-editor",
+      "name": "NeuJsonEditorComponent"
+    },
+    {
+      "entrypoint": "./kanban",
+      "name": "NeuKanbanComponent"
+    },
+    {
+      "entrypoint": "./knob",
+      "name": "NeuKnobComponent"
+    },
+    {
+      "entrypoint": "./listbox",
+      "name": "NeuListboxComponent"
+    },
+    {
+      "entrypoint": "./mega-menu",
+      "name": "NeuMegaMenuComponent"
+    },
+    {
+      "entrypoint": "./mention",
+      "name": "NeuMentionComponent"
+    },
+    {
+      "entrypoint": "./menu",
+      "name": "NeuMenubarComponent"
+    },
+    {
+      "entrypoint": "./menu",
+      "name": "NeuMenuButtonComponent"
+    },
+    {
+      "entrypoint": "./menu",
+      "name": "NeuMenuComponent"
+    },
+    {
+      "entrypoint": "./menu",
+      "name": "NeuTieredMenuComponent"
+    },
+    {
+      "entrypoint": "./meter-group",
+      "name": "NeuMeterGroupComponent"
+    },
+    {
+      "entrypoint": "./modal",
+      "name": "NeuDialogComponent"
+    },
+    {
+      "entrypoint": "./nav",
+      "name": "NeuNavComponent"
+    },
+    {
+      "entrypoint": "./notification-center",
+      "name": "NeuNotificationCenterComponent"
+    },
+    {
+      "entrypoint": "./number-input",
+      "name": "NeuNumberInputComponent"
+    },
+    {
+      "entrypoint": "./pagination",
+      "name": "NeuPaginationComponent"
+    },
+    {
+      "entrypoint": "./panel",
+      "name": "NeuFieldsetComponent"
+    },
+    {
+      "entrypoint": "./panel",
+      "name": "NeuPanelComponent"
+    },
+    {
+      "entrypoint": "./panel",
+      "name": "NeuScrollAreaComponent"
+    },
+    {
+      "entrypoint": "./password",
+      "name": "NeuPasswordComponent"
+    },
+    {
+      "entrypoint": "./pdf-viewer",
+      "name": "NeuPdfViewerComponent"
+    },
+    {
+      "entrypoint": "./phone-input",
+      "name": "NeuPhoneInputComponent"
+    },
+    {
+      "entrypoint": "./pick-list",
+      "name": "NeuOrderListComponent"
+    },
+    {
+      "entrypoint": "./pick-list",
+      "name": "NeuPickListComponent"
+    },
+    {
+      "entrypoint": "./progress-bar",
+      "name": "NeuProgressBarComponent"
+    },
+    {
+      "entrypoint": "./qr-code",
+      "name": "NeuQrCodeComponent"
+    },
+    {
+      "entrypoint": "./radio",
+      "name": "NeuRadioComponent"
+    },
+    {
+      "entrypoint": "./radio",
+      "name": "NeuRadioGroupComponent"
+    },
+    {
+      "entrypoint": "./rating",
+      "name": "NeuRatingComponent"
+    },
+    {
+      "entrypoint": "./rich-text-editor",
+      "name": "NeuRichTextEditorComponent"
+    },
+    {
+      "entrypoint": "./saved-views",
+      "name": "NeuSavedViewsComponent"
+    },
+    {
+      "entrypoint": "./scheduler",
+      "name": "NeuSchedulerComponent"
+    },
+    {
+      "entrypoint": "./scroll-top",
+      "name": "NeuScrollTopComponent"
+    },
+    {
+      "entrypoint": "./select",
+      "name": "NeuSelectComponent"
+    },
+    {
+      "entrypoint": "./sidebar",
+      "name": "NeuSidebarComponent"
+    },
+    {
+      "entrypoint": "./signature-pad",
+      "name": "NeuSignaturePadComponent"
+    },
+    {
+      "entrypoint": "./skeleton",
+      "name": "NeuSkeletonComponent"
+    },
+    {
+      "entrypoint": "./slider",
+      "name": "NeuSliderComponent"
+    },
+    {
+      "entrypoint": "./speed-dial",
+      "name": "NeuSpeedDialComponent"
+    },
+    {
+      "entrypoint": "./spinner",
+      "name": "NeuSpinnerComponent"
+    },
+    {
+      "entrypoint": "./split-button",
+      "name": "NeuSplitButtonComponent"
+    },
+    {
+      "entrypoint": "./splitter",
+      "name": "NeuSplitterComponent"
+    },
+    {
+      "entrypoint": "./stats-card",
+      "name": "NeuStatsCardComponent"
+    },
+    {
+      "entrypoint": "./stepper",
+      "name": "NeuStepperComponent"
+    },
+    {
+      "entrypoint": "./switch",
+      "name": "NeuSwitchComponent"
+    },
+    {
+      "entrypoint": "./table",
+      "name": "NeuTableComponent"
+    },
+    {
+      "entrypoint": "./tabs",
+      "name": "NeuTabPanelComponent"
+    },
+    {
+      "entrypoint": "./tabs",
+      "name": "NeuTabsComponent"
+    },
+    {
+      "entrypoint": "./tag",
+      "name": "NeuTagComponent"
+    },
+    {
+      "entrypoint": "./terminal",
+      "name": "NeuTerminalComponent"
+    },
+    {
+      "entrypoint": "./textarea",
+      "name": "NeuTextareaComponent"
+    },
+    {
+      "entrypoint": "./timeline-grid",
+      "name": "NeuTimelineGridComponent"
+    },
+    {
+      "entrypoint": "./timeline",
+      "name": "NeuTimelineComponent"
+    },
+    {
+      "entrypoint": "./toast",
+      "name": "NeuToastContainerComponent"
+    },
+    {
+      "entrypoint": "./toggle-button-group",
+      "name": "NeuToggleButtonGroupComponent"
+    },
+    {
+      "entrypoint": "./toolbar",
+      "name": "NeuToolbarComponent"
+    },
+    {
+      "entrypoint": "./tour",
+      "name": "NeuTourComponent"
+    },
+    {
+      "entrypoint": "./tree-select",
+      "name": "NeuTreeSelectComponent"
+    },
+    {
+      "entrypoint": "./tree-table",
+      "name": "NeuTreeTableComponent"
+    },
+    {
+      "entrypoint": "./tree",
+      "name": "NeuTreeComponent"
+    },
+    {
+      "entrypoint": "./uploader",
+      "name": "NeuUploaderComponent"
+    },
+    {
+      "entrypoint": "./virtual-list",
+      "name": "NeuVirtualListComponent"
+    },
+    {
+      "entrypoint": "./watermark",
+      "name": "NeuWatermarkComponent"
+    }
+  ],
+  "bindings": [
+    {
+      "id": "./select#NeuSelectComponent.input:ariaDescribedBy",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "ariaDescribedBy",
+      "publicName": "ariaDescribedBy",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "ariaDescribedBy: import(\"@angular/core\").InputSignal<string | null>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:ariaFilterLabel",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "ariaFilterLabel",
+      "publicName": "ariaFilterLabel",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "ariaFilterLabel: import(\"@angular/core\").InputSignal<string>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:ariaLabel",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "ariaLabel",
+      "publicName": "ariaLabel",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "ariaLabel: import(\"@angular/core\").InputSignal<string | null>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:ariaLabelledBy",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "ariaLabelledBy",
+      "publicName": "ariaLabelledBy",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "ariaLabelledBy: import(\"@angular/core\").InputSignal<string | null>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:autocomplete",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "autocomplete",
+      "publicName": "autocomplete",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "autocomplete: import(\"@angular/core\").InputSignal<string | null>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:autofocus",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "autofocus",
+      "publicName": "autofocus",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "autofocus: import(\"@angular/core\").InputSignal<boolean>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:autofocusFilter",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "autofocusFilter",
+      "publicName": "autofocusFilter",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "autofocusFilter: import(\"@angular/core\").InputSignal<boolean>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:autoOptionFocus",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "autoOptionFocus",
+      "publicName": "autoOptionFocus",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "autoOptionFocus: import(\"@angular/core\").InputSignal<boolean>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:checkmark",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "checkmark",
+      "publicName": "checkmark",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "checkmark: import(\"@angular/core\").InputSignal<boolean>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:clearable",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "clearable",
+      "publicName": "clearable",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "clearable: import(\"@angular/core\").InputSignal<boolean>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:clearAllLabel",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "clearAllLabel",
+      "publicName": "clearAllLabel",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "clearAllLabel: import(\"@angular/core\").InputSignal<string>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:clearAriaLabel",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "clearAriaLabel",
+      "publicName": "clearAriaLabel",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "clearAriaLabel: import(\"@angular/core\").InputSignal<string>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:compareWith",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "compareWith",
+      "publicName": "compareWith",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "compareWith: import(\"@angular/core\").InputSignal<(left: V, right: V) => boolean>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:dataFirst",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "dataFirst",
+      "publicName": "dataFirst",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "dataFirst: import(\"@angular/core\").InputSignal<number>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:dirty",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "dirty",
+      "publicName": "dirty",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "dirty: import(\"@angular/core\").InputSignal<boolean>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:disabled",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "disabled",
+      "publicName": "disabled",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly disabled: import(\"@angular/core\").InputSignal<boolean>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:emptyMessage",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "emptyMessage",
+      "publicName": "emptyMessage",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "emptyMessage: import(\"@angular/core\").InputSignal<string>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:errorMessage",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "errorMessage",
+      "publicName": "errorMessage",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "errorMessage: import(\"@angular/core\").InputSignal<string>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:errors",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "errors",
+      "publicName": "errors",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "errors: import(\"@angular/core\").InputSignal<readonly ValidationError.WithOptionalFieldTree[]>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:filterConfig",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "filterConfig",
+      "publicName": "filterConfig",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "filterConfig: import(\"@angular/core\").InputSignal<Readonly<NeuOptionFilterConfig<T>>>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:filterOptions",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "filterOptions",
+      "publicName": "filterOptions",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly filterOptions: import(\"@angular/core\").InputSignal<Readonly<NeuSelectFilterOptions>>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:filterValue",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "filterValue",
+      "publicName": "filterValue",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "filterValue: import(\"@angular/core\").InputSignal<string | null>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:floatingLabel",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "floatingLabel",
+      "publicName": "floatingLabel",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "floatingLabel: import(\"@angular/core\").InputSignal<boolean>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:fluid",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "fluid",
+      "publicName": "fluid",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "fluid: import(\"@angular/core\").InputSignal<boolean>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:focusOnHover",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "focusOnHover",
+      "publicName": "focusOnHover",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "focusOnHover: import(\"@angular/core\").InputSignal<boolean>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:groupConfig",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "groupConfig",
+      "publicName": "groupConfig",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "groupConfig: import(\"@angular/core\").InputSignal<NeuOptionGroupConfig<T, G> | null>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:groups",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "groups",
+      "publicName": "groups",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "groups: import(\"@angular/core\").InputSignal<readonly G[]>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:hidden",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "hidden",
+      "publicName": "hidden",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "hidden: import(\"@angular/core\").InputSignal<boolean>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:hint",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "hint",
+      "publicName": "hint",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "hint: import(\"@angular/core\").InputSignal<string>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:id",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "id",
+      "publicName": "id",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "id: import(\"@angular/core\").InputSignal<string | null>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:inputId",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "inputId",
+      "publicName": "inputId",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "inputId: import(\"@angular/core\").InputSignal<string | null>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:invalid",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "invalid",
+      "publicName": "invalid",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "invalid: import(\"@angular/core\").InputSignal<boolean>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:label",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "label",
+      "publicName": "label",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "label: import(\"@angular/core\").InputSignal<string>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:lazy",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "lazy",
+      "publicName": "lazy",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "lazy: import(\"@angular/core\").InputSignal<boolean>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:loading",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "loading",
+      "publicName": "loading",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "loading: import(\"@angular/core\").InputSignal<boolean>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:loadingLabel",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "loadingLabel",
+      "publicName": "loadingLabel",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "loadingLabel: import(\"@angular/core\").InputSignal<string>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:mode",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "mode",
+      "publicName": "mode",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly mode: import(\"@angular/core\").InputSignal<M>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:name",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "name",
+      "publicName": "name",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "name: import(\"@angular/core\").InputSignal<string>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:noResultsMessage",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "noResultsMessage",
+      "publicName": "noResultsMessage",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "noResultsMessage: import(\"@angular/core\").InputSignal<string>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:open",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "open",
+      "publicName": "open",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly open: import(\"@angular/core\").InputSignal<boolean | undefined>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:optionDisabled",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "optionDisabled",
+      "publicName": "optionDisabled",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "optionDisabled: import(\"@angular/core\").InputSignal<NeuOptionDisabledAccessor$1<T> | null>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:optionLabel",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "optionLabel",
+      "publicName": "optionLabel",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "optionLabel: import(\"@angular/core\").InputSignal<NeuOptionLabelAccessor$1<T> | null>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:options",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "options",
+      "publicName": "options",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "options: import(\"@angular/core\").InputSignal<readonly T[]>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:optionValue",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "optionValue",
+      "publicName": "optionValue",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "optionValue: import(\"@angular/core\").InputSignal<(option: T) => V>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:pending",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "pending",
+      "publicName": "pending",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "pending: import(\"@angular/core\").InputSignal<boolean>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:placeholder",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "placeholder",
+      "publicName": "placeholder",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "placeholder: import(\"@angular/core\").InputSignal<string>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:readonly",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "readonly",
+      "publicName": "readonly",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly readonly: import(\"@angular/core\").InputSignal<boolean>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:required",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "required",
+      "publicName": "required",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "required: import(\"@angular/core\").InputSignal<boolean>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:resetFilterOnHide",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "resetFilterOnHide",
+      "publicName": "resetFilterOnHide",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "resetFilterOnHide: import(\"@angular/core\").InputSignal<boolean>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:scrollHeight",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "scrollHeight",
+      "publicName": "scrollHeight",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "scrollHeight: import(\"@angular/core\").InputSignal<string>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:searchable",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "searchable",
+      "publicName": "searchable",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "searchable: import(\"@angular/core\").InputSignal<boolean>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:searchPlaceholder",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "searchPlaceholder",
+      "publicName": "searchPlaceholder",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "searchPlaceholder: import(\"@angular/core\").InputSignal<string>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:selectAllLabel",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "selectAllLabel",
+      "publicName": "selectAllLabel",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "selectAllLabel: import(\"@angular/core\").InputSignal<string>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:selectionOptions",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "selectionOptions",
+      "publicName": "selectionOptions",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly selectionOptions: import(\"@angular/core\").InputSignal<Readonly<NeuSelectSelectionOptions>>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:selectOnFocus",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "selectOnFocus",
+      "publicName": "selectOnFocus",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "selectOnFocus: import(\"@angular/core\").InputSignal<boolean>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:size",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "size",
+      "publicName": "size",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "size: import(\"@angular/core\").InputSignal<NeuSelectSize>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:tabindex",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "tabindex",
+      "publicName": "tabindex",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "tabindex: import(\"@angular/core\").InputSignal<number>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:totalItems",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "totalItems",
+      "publicName": "totalItems",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "totalItems: import(\"@angular/core\").InputSignal<number | null>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:touched",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "touched",
+      "publicName": "touched",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "touched: import(\"@angular/core\").InputSignal<boolean>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:variant",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "variant",
+      "publicName": "variant",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "variant: import(\"@angular/core\").InputSignal<NeuSelectVariant>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:virtualScroll",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "virtualScroll",
+      "publicName": "virtualScroll",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "virtualScroll: import(\"@angular/core\").InputSignal<boolean>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:virtualScrollBuffer",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "virtualScrollBuffer",
+      "publicName": "virtualScrollBuffer",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "virtualScrollBuffer: import(\"@angular/core\").InputSignal<number>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:virtualScrollItemSize",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "virtualScrollItemSize",
+      "publicName": "virtualScrollItemSize",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "virtualScrollItemSize: import(\"@angular/core\").InputSignal<number | null>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.input:virtualScrollVisibleItems",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "virtualScrollVisibleItems",
+      "publicName": "virtualScrollVisibleItems",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "virtualScrollVisibleItems: import(\"@angular/core\").InputSignal<number>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.model:value",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "value",
+      "publicName": "value",
+      "changePublicName": "valueChange",
+      "kind": "model",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly value: import(\"@angular/core\").ModelSignal<NeuSelectionValue<V, M>>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.output:cleared",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "cleared",
+      "publicName": "cleared",
+      "kind": "output",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly cleared: import(\"@angular/core\").OutputEmitterRef<NeuSelectClearedEvent>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.output:closed",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "closed",
+      "publicName": "closed",
+      "kind": "output",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly closed: import(\"@angular/core\").OutputEmitterRef<void>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.output:dataRequest",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "dataRequest",
+      "publicName": "dataRequest",
+      "kind": "output",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly dataRequest: import(\"@angular/core\").OutputEmitterRef<NeuOptionDataRequest>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.output:filterChange",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "filterChange",
+      "publicName": "filterChange",
+      "kind": "output",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly filterChange: import(\"@angular/core\").OutputEmitterRef<string>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.output:focusEntered",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "focusEntered",
+      "publicName": "focusEntered",
+      "kind": "output",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly focusEntered: import(\"@angular/core\").OutputEmitterRef<FocusEvent>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.output:focusLeft",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "focusLeft",
+      "publicName": "focusLeft",
+      "kind": "output",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly focusLeft: import(\"@angular/core\").OutputEmitterRef<FocusEvent>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.output:openChange",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "openChange",
+      "publicName": "openChange",
+      "kind": "output",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly openChange: import(\"@angular/core\").OutputEmitterRef<boolean>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.output:opened",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "opened",
+      "publicName": "opened",
+      "kind": "output",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly opened: import(\"@angular/core\").OutputEmitterRef<void>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.output:optionActivated",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "optionActivated",
+      "publicName": "optionActivated",
+      "kind": "output",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly optionActivated: import(\"@angular/core\").OutputEmitterRef<NeuOptionActivatedEvent<T, V>>;"
+    },
+    {
+      "id": "./select#NeuSelectComponent.output:touch",
+      "entrypoint": "./select",
+      "declaration": "NeuSelectComponent",
+      "selector": "neu-select",
+      "propertyName": "touch",
+      "publicName": "touch",
+      "kind": "output",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly touch: import(\"@angular/core\").OutputEmitterRef<void>;"
+    },
+    {
+      "id": "./table#NeuTableComponent.input:appearance",
+      "entrypoint": "./table",
+      "declaration": "NeuTableComponent",
+      "selector": "neu-table",
+      "propertyName": "appearance",
+      "publicName": "appearance",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly appearance: InputSignal<NeuTableAppearance>;"
+    },
+    {
+      "id": "./table#NeuTableComponent.input:columnOptions",
+      "entrypoint": "./table",
+      "declaration": "NeuTableComponent",
+      "selector": "neu-table",
+      "propertyName": "columnOptions",
+      "publicName": "columnOptions",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly columnOptions: InputSignal<NeuTableColumnOptions>;"
+    },
+    {
+      "id": "./table#NeuTableComponent.input:columns",
+      "entrypoint": "./table",
+      "declaration": "NeuTableComponent",
+      "selector": "neu-table",
+      "propertyName": "columns",
+      "publicName": "columns",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly columns: InputSignal<readonly NeuTableColumn<T, F>[]>;"
+    },
+    {
+      "id": "./table#NeuTableComponent.input:data",
+      "entrypoint": "./table",
+      "declaration": "NeuTableComponent",
+      "selector": "neu-table",
+      "propertyName": "data",
+      "publicName": "data",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly data: InputSignal<readonly T[]>;"
+    },
+    {
+      "id": "./table#NeuTableComponent.input:dataMode",
+      "entrypoint": "./table",
+      "declaration": "NeuTableComponent",
+      "selector": "neu-table",
+      "propertyName": "dataMode",
+      "publicName": "dataMode",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly dataMode: InputSignal<NeuTableDataMode>;"
+    },
+    {
+      "id": "./table#NeuTableComponent.input:editingOptions",
+      "entrypoint": "./table",
+      "declaration": "NeuTableComponent",
+      "selector": "neu-table",
+      "propertyName": "editingOptions",
+      "publicName": "editingOptions",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly editingOptions: InputSignal<NeuTableEditingOptions<T, K, F>>;"
+    },
+    {
+      "id": "./table#NeuTableComponent.input:editState",
+      "entrypoint": "./table",
+      "declaration": "NeuTableComponent",
+      "selector": "neu-table",
+      "propertyName": "editState",
+      "publicName": "editState",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly editState: InputSignal<NeuTableEditState<K>>;"
+    },
+    {
+      "id": "./table#NeuTableComponent.input:expandedKeys",
+      "entrypoint": "./table",
+      "declaration": "NeuTableComponent",
+      "selector": "neu-table",
+      "propertyName": "expandedKeys",
+      "publicName": "expandedKeys",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly expandedKeys: InputSignal<readonly K[]>;"
+    },
+    {
+      "id": "./table#NeuTableComponent.input:expansionOptions",
+      "entrypoint": "./table",
+      "declaration": "NeuTableComponent",
+      "selector": "neu-table",
+      "propertyName": "expansionOptions",
+      "publicName": "expansionOptions",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly expansionOptions: InputSignal<NeuTableExpansionOptions<T>>;"
+    },
+    {
+      "id": "./table#NeuTableComponent.input:filterOptions",
+      "entrypoint": "./table",
+      "declaration": "NeuTableComponent",
+      "selector": "neu-table",
+      "propertyName": "filterOptions",
+      "publicName": "filterOptions",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly filterOptions: InputSignal<NeuTableFilterOptions<T, F>>;"
+    },
+    {
+      "id": "./table#NeuTableComponent.input:grouping",
+      "entrypoint": "./table",
+      "declaration": "NeuTableComponent",
+      "selector": "neu-table",
+      "propertyName": "grouping",
+      "publicName": "grouping",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly grouping: InputSignal<NeuTableGroupingState<F> | null>;"
+    },
+    {
+      "id": "./table#NeuTableComponent.input:groupingOptions",
+      "entrypoint": "./table",
+      "declaration": "NeuTableComponent",
+      "selector": "neu-table",
+      "propertyName": "groupingOptions",
+      "publicName": "groupingOptions",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly groupingOptions: InputSignal<NeuTableGroupingOptions<T, F>>;"
+    },
+    {
+      "id": "./table#NeuTableComponent.input:interactionOptions",
+      "entrypoint": "./table",
+      "declaration": "NeuTableComponent",
+      "selector": "neu-table",
+      "propertyName": "interactionOptions",
+      "publicName": "interactionOptions",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly interactionOptions: InputSignal<NeuTableInteractionOptions>;"
+    },
+    {
+      "id": "./table#NeuTableComponent.input:labels",
+      "entrypoint": "./table",
+      "declaration": "NeuTableComponent",
+      "selector": "neu-table",
+      "propertyName": "labels",
+      "publicName": "labels",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly labels: InputSignal<NeuTableLabels>;"
+    },
+    {
+      "id": "./table#NeuTableComponent.input:layout",
+      "entrypoint": "./table",
+      "declaration": "NeuTableComponent",
+      "selector": "neu-table",
+      "propertyName": "layout",
+      "publicName": "layout",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly layout: InputSignal<NeuTableLayoutState>;"
+    },
+    {
+      "id": "./table#NeuTableComponent.input:metadata",
+      "entrypoint": "./table",
+      "declaration": "NeuTableComponent",
+      "selector": "neu-table",
+      "propertyName": "metadata",
+      "publicName": "metadata",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly metadata: InputSignal<NeuTableMetadata>;"
+    },
+    {
+      "id": "./table#NeuTableComponent.input:paginationOptions",
+      "entrypoint": "./table",
+      "declaration": "NeuTableComponent",
+      "selector": "neu-table",
+      "propertyName": "paginationOptions",
+      "publicName": "paginationOptions",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly paginationOptions: InputSignal<NeuTablePaginationOptions>;"
+    },
+    {
+      "id": "./table#NeuTableComponent.input:query",
+      "entrypoint": "./table",
+      "declaration": "NeuTableComponent",
+      "selector": "neu-table",
+      "propertyName": "query",
+      "publicName": "query",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly query: InputSignal<NeuTableQuery<F>>;"
+    },
+    {
+      "id": "./table#NeuTableComponent.input:rowKey",
+      "entrypoint": "./table",
+      "declaration": "NeuTableComponent",
+      "selector": "neu-table",
+      "propertyName": "rowKey",
+      "publicName": "rowKey",
+      "kind": "input",
+      "required": true,
+      "status": "SUPPORTED",
+      "signature": "readonly rowKey: InputSignal<NeuRowKey<T, K>>;"
+    },
+    {
+      "id": "./table#NeuTableComponent.input:rowOptions",
+      "entrypoint": "./table",
+      "declaration": "NeuTableComponent",
+      "selector": "neu-table",
+      "propertyName": "rowOptions",
+      "publicName": "rowOptions",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly rowOptions: InputSignal<NeuTableRowOptions<T, K>>;"
+    },
+    {
+      "id": "./table#NeuTableComponent.input:rowTrackBy",
+      "entrypoint": "./table",
+      "declaration": "NeuTableComponent",
+      "selector": "neu-table",
+      "propertyName": "rowTrackBy",
+      "publicName": "rowTrackBy",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly rowTrackBy: InputSignal<NeuRowTrackBy<T> | undefined>;"
+    },
+    {
+      "id": "./table#NeuTableComponent.input:selection",
+      "entrypoint": "./table",
+      "declaration": "NeuTableComponent",
+      "selector": "neu-table",
+      "propertyName": "selection",
+      "publicName": "selection",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly selection: InputSignal<NeuTableSelection<K, F>>;"
+    },
+    {
+      "id": "./table#NeuTableComponent.input:selectionOptions",
+      "entrypoint": "./table",
+      "declaration": "NeuTableComponent",
+      "selector": "neu-table",
+      "propertyName": "selectionOptions",
+      "publicName": "selectionOptions",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly selectionOptions: InputSignal<NeuTableSelectionOptions<T>>;"
+    },
+    {
+      "id": "./table#NeuTableComponent.input:sortOptions",
+      "entrypoint": "./table",
+      "declaration": "NeuTableComponent",
+      "selector": "neu-table",
+      "propertyName": "sortOptions",
+      "publicName": "sortOptions",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly sortOptions: InputSignal<NeuTableSortOptions>;"
+    },
+    {
+      "id": "./table#NeuTableComponent.input:virtualizationOptions",
+      "entrypoint": "./table",
+      "declaration": "NeuTableComponent",
+      "selector": "neu-table",
+      "propertyName": "virtualizationOptions",
+      "publicName": "virtualizationOptions",
+      "kind": "input",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly virtualizationOptions: InputSignal<NeuTableVirtualizationOptions>;"
+    },
+    {
+      "id": "./table#NeuTableComponent.output:dataRequest",
+      "entrypoint": "./table",
+      "declaration": "NeuTableComponent",
+      "selector": "neu-table",
+      "propertyName": "dataRequest",
+      "publicName": "dataRequest",
+      "kind": "output",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly dataRequest: OutputEmitterRef<NeuTableDataRequest<F>>;"
+    },
+    {
+      "id": "./table#NeuTableComponent.output:editCancel",
+      "entrypoint": "./table",
+      "declaration": "NeuTableComponent",
+      "selector": "neu-table",
+      "propertyName": "editCancel",
+      "publicName": "editCancel",
+      "kind": "output",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly editCancel: OutputEmitterRef<NeuTableEditCancel<T, K>>;"
+    },
+    {
+      "id": "./table#NeuTableComponent.output:editCommit",
+      "entrypoint": "./table",
+      "declaration": "NeuTableComponent",
+      "selector": "neu-table",
+      "propertyName": "editCommit",
+      "publicName": "editCommit",
+      "kind": "output",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly editCommit: OutputEmitterRef<NeuTableEditCommit<T, K, F>>;"
+    },
+    {
+      "id": "./table#NeuTableComponent.output:editStateChange",
+      "entrypoint": "./table",
+      "declaration": "NeuTableComponent",
+      "selector": "neu-table",
+      "propertyName": "editStateChange",
+      "publicName": "editStateChange",
+      "kind": "output",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly editStateChange: OutputEmitterRef<NeuTableEditChange<K>>;"
+    },
+    {
+      "id": "./table#NeuTableComponent.output:expandedKeysChange",
+      "entrypoint": "./table",
+      "declaration": "NeuTableComponent",
+      "selector": "neu-table",
+      "propertyName": "expandedKeysChange",
+      "publicName": "expandedKeysChange",
+      "kind": "output",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly expandedKeysChange: OutputEmitterRef<NeuTableExpandedKeysChange<K>>;"
+    },
+    {
+      "id": "./table#NeuTableComponent.output:exportRequest",
+      "entrypoint": "./table",
+      "declaration": "NeuTableComponent",
+      "selector": "neu-table",
+      "propertyName": "exportRequest",
+      "publicName": "exportRequest",
+      "kind": "output",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly exportRequest: OutputEmitterRef<NeuTableExportRequest<F>>;"
+    },
+    {
+      "id": "./table#NeuTableComponent.output:featureError",
+      "entrypoint": "./table",
+      "declaration": "NeuTableComponent",
+      "selector": "neu-table",
+      "propertyName": "featureError",
+      "publicName": "featureError",
+      "kind": "output",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly featureError: OutputEmitterRef<NeuTableFeatureError>;"
+    },
+    {
+      "id": "./table#NeuTableComponent.output:groupingChange",
+      "entrypoint": "./table",
+      "declaration": "NeuTableComponent",
+      "selector": "neu-table",
+      "propertyName": "groupingChange",
+      "publicName": "groupingChange",
+      "kind": "output",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly groupingChange: OutputEmitterRef<NeuTableGroupingChange<F>>;"
+    },
+    {
+      "id": "./table#NeuTableComponent.output:layoutChange",
+      "entrypoint": "./table",
+      "declaration": "NeuTableComponent",
+      "selector": "neu-table",
+      "propertyName": "layoutChange",
+      "publicName": "layoutChange",
+      "kind": "output",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly layoutChange: OutputEmitterRef<NeuTableLayoutChange>;"
+    },
+    {
+      "id": "./table#NeuTableComponent.output:pasteResult",
+      "entrypoint": "./table",
+      "declaration": "NeuTableComponent",
+      "selector": "neu-table",
+      "propertyName": "pasteResult",
+      "publicName": "pasteResult",
+      "kind": "output",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly pasteResult: OutputEmitterRef<NeuTablePasteResult<T, K, F>>;"
+    },
+    {
+      "id": "./table#NeuTableComponent.output:queryChange",
+      "entrypoint": "./table",
+      "declaration": "NeuTableComponent",
+      "selector": "neu-table",
+      "propertyName": "queryChange",
+      "publicName": "queryChange",
+      "kind": "output",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly queryChange: OutputEmitterRef<NeuTableQuery<F>>;"
+    },
+    {
+      "id": "./table#NeuTableComponent.output:rangeChange",
+      "entrypoint": "./table",
+      "declaration": "NeuTableComponent",
+      "selector": "neu-table",
+      "propertyName": "rangeChange",
+      "publicName": "rangeChange",
+      "kind": "output",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly rangeChange: OutputEmitterRef<NeuTableRangeChange>;"
+    },
+    {
+      "id": "./table#NeuTableComponent.output:rowAction",
+      "entrypoint": "./table",
+      "declaration": "NeuTableComponent",
+      "selector": "neu-table",
+      "propertyName": "rowAction",
+      "publicName": "rowAction",
+      "kind": "output",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly rowAction: OutputEmitterRef<NeuTableRowAction<T, K>>;"
+    },
+    {
+      "id": "./table#NeuTableComponent.output:rowReorder",
+      "entrypoint": "./table",
+      "declaration": "NeuTableComponent",
+      "selector": "neu-table",
+      "propertyName": "rowReorder",
+      "publicName": "rowReorder",
+      "kind": "output",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly rowReorder: OutputEmitterRef<NeuTableRowMove<K>>;"
+    },
+    {
+      "id": "./table#NeuTableComponent.output:selectionChange",
+      "entrypoint": "./table",
+      "declaration": "NeuTableComponent",
+      "selector": "neu-table",
+      "propertyName": "selectionChange",
+      "publicName": "selectionChange",
+      "kind": "output",
+      "required": false,
+      "status": "SUPPORTED",
+      "signature": "readonly selectionChange: OutputEmitterRef<NeuTableSelectionChange<T, K, F>>;"
+    }
+  ]
+}
