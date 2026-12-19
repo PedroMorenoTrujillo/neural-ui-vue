@@ -18,6 +18,12 @@ export default {
         {
           postcssPlugin: 'renderer-host',
           Rule(rule) {
+            // Angular mounts the global viewer sheet with its overlay. In the static
+            // bundle, keep the trigger's original specificity and lifetime.
+            if (rule.selector === '.neu-iv-trigger') {
+              rule.selector = ':where(:root:has(neu-image-viewer-overlay)) .neu-iv-trigger';
+              return;
+            }
             if (!rule.selector.includes(':host')) return;
             const file = rule.source?.input.file?.split('/').pop()?.split('.')[0];
             if (!file) throw new Error('Missing host style source');
