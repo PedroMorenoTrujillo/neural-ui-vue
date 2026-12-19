@@ -61,7 +61,12 @@ try {
   await key('zoomOut', '-');
   await key('left', 'ArrowLeft');
   await key('limit', 'ArrowLeft');
-  await key('exit', 'Escape');
+  await step('exit', async (p) => {
+    await p.bringToFront();
+    await p.keyboard.press('Escape');
+    await p.waitForFunction(() => document.activeElement?.matches('span.neu-iv-trigger'));
+    assert.equal(await p.locator('.neu-iv__stage:visible').count(), 0);
+  });
   await key('keyboard', 'Space');
   await click('dismiss', '.neu-iv__btn--close');
   await state('controlled');
