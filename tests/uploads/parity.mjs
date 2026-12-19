@@ -36,9 +36,14 @@ try {
   ]);
   await step('tab', (p) => zone(p).focus());
   await step('filedialog', async (p) => {
-    const selected = p.waitForEvent('filechooser');
-    await p.keyboard.press('Space');
-    await (await selected).setFiles([file('key.txt')]);
+    // Chromium requires a foreground document for a native file picker.
+    await p.bringToFront();
+    assert.ok(await zone(p).evaluate((el) => el === document.activeElement && document.hasFocus()));
+    const [selected] = await Promise.all([
+      p.waitForEvent('filechooser'),
+      p.keyboard.press('Space'),
+    ]);
+    await selected.setFiles([file('key.txt')]);
   });
   await step('empty-list', (p) => picker(p).dispatchEvent('change'));
   await step('reset', click('Reset'));
