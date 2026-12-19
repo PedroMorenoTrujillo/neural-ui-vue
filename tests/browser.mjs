@@ -11,6 +11,9 @@ export async function browser() {
     channel: 'chromium',
     args: [
       '--disable-gpu',
+      // Use grayscale glyphs on both sides, including when Chromium promotes
+      // the active input to a composited layer. Keep comparing every pixel.
+      '--disable-lcd-text',
       '--disable-partial-raster',
       '--disable-backgrounding-occluded-windows',
       '--disable-renderer-backgrounding',
