@@ -18,7 +18,16 @@ try {
   const state = (i) => step(String(i), (p) => p.evaluate((n) => window.state(n), i));
   await step('initial');
   await accessibility('initial');
-  const type = (s, value) => step(s, (p) => p.locator('input').pressSequentially(value));
+  const type = (s, value) =>
+    step(s, async (p) => {
+      // The preceding comparison leaves the second tab in the foreground.
+      // Give both native inputs the same focus before dispatching real keys.
+      await p.bringToFront();
+      const field = p.getByRole('textbox', { name: 'Code' });
+      await field.focus();
+      assert.equal(await field.evaluate((el) => document.hasFocus() && document.activeElement === el), true);
+      await field.pressSequentially(value);
+    });
   const expectValue = (value) =>
     both(async (p) => assert.equal(await p.locator('input').inputValue(), value));
   await type('integer', '-21ba');

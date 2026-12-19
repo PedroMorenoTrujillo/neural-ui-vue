@@ -14,7 +14,7 @@ const verified = new Set(),
   slots = new Set(),
   results = [];
 // Exercise native focus and file-picker behavior early on hosted runners.
-const first = ['media', 'uploads'];
+const first = ['behaviors', 'media', 'uploads'];
 const ordered = [...first, 'report', ...Object.keys(suites).filter((suite) => !first.includes(suite))];
 for (const suite of ordered) {
   const path = suite === 'report' ? 'tests/parity.mjs' : 'tests/' + suite + '/parity.mjs';

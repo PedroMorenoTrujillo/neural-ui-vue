@@ -116,8 +116,11 @@ export async function comparator(sessions) {
           const el = document.elementFromPoint((x1 + x2) / 2, (y1 + y2) / 2);
           const active = document.activeElement;
           const style = getComputedStyle(active);
+          const target = el && getComputedStyle(el);
           return {
             element: el?.localName, classes: el?.classList.value,
+            font: target?.font, color: target?.color, background: target?.backgroundColor,
+            bounds: el?.getBoundingClientRect().toJSON(), active: active.localName,
             focusVisible: active.matches(':focus-visible'), outline: style.outline,
             shadow: style.boxShadow, hovered: active.matches(':hover'),
             scroll: [scrollX, scrollY],
