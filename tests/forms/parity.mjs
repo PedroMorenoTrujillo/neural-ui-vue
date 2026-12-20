@@ -6,22 +6,26 @@ import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { PNG } from 'pngjs';
 
-function comparePaint(description, before, after) {
-  assert.deepEqual([before.width, before.height], [after.width, after.height]);
-  let changed = 0;
-  let first;
-  for (let i = 0; i < before.data.length; i += 4) {
-    if (before.data.readUInt32LE(i) === after.data.readUInt32LE(i)) continue;
-    first ??= {
-      x: (i / 4) % before.width,
-      y: Math.floor(i / 4 / before.width),
-      before: before.data.toString('hex', i, i + 4),
-      after: after.data.toString('hex', i, i + 4),
-    };
-    changed++;
+// Request a complete surface paint at the new viewport size before measuring.
+// On a 1px resize Chromium can retain a partial row under the floating label,
+// even between two instances of the same Vue fixture.
+async function paintViewport(page) {
+  const session = await page.context().newCDPSession(page);
+  try {
+    await session.send('Page.enable');
+    await session.send('Page.captureScreenshot', {
+      fromSurface: true,
+      captureBeyondViewport: true,
+      clip: { x: 0, y: 0, ...page.viewportSize(), scale: 1 },
+    });
+  } finally {
+    await session.detach();
   }
-  if (changed) console.log(description, { changed, first });
-  return changed;
+}
+
+function assertSameFrame(description, before, after) {
+  assert.deepEqual([before.width, before.height], [after.width, after.height]);
+  assert.ok(before.data.equals(after.data), description);
 }
 
 const b = await browser();
@@ -77,6 +81,7 @@ try {
     // Refresh the native control at the comparison width after the state
     // change. The following step checks it again at the original 720px.
     await p.setViewportSize({ width: 721, height: 540 });
+    await paintViewport(p);
     // Finish the resize in the foreground before another page takes focus.
     await p.waitForFunction(() => innerWidth === 721 && document.hasFocus());
     readLayouts.push(await p.evaluate(async () => {
@@ -91,13 +96,11 @@ try {
   });
   assert.deepEqual(layouts[1], layouts[0]);
   assert.deepEqual(readLayouts[1], readLayouts[0]);
-  const changes = [comparePaint('read before tab switch', foreground[0], foreground[1])];
+  assertSameFrame('read before tab switch', foreground[0], foreground[1]);
   for (const [index, framework] of ['angular', 'vue'].entries()) {
     const captured = PNG.sync.read(readFileSync('.parity/forms-read-' + framework + '.png'));
-    changes.push(comparePaint(framework + ' after tab switch', foreground[index], captured));
+    assertSameFrame(framework + ' after tab switch', foreground[index], captured);
   }
-  if (changes.some(Boolean)) console.log('read geometry', JSON.stringify(readLayouts));
-  assert.deepEqual(changes, [0, 0, 0]);
   await step('restore-width', (p) => p.setViewportSize({ width: 720, height: 540 }));
   await step('blocked', async (p) => {
     await p.locator('neu-checkbox input').press('Space');
