@@ -10,7 +10,12 @@ try {
     await mount(b, 'angular', '', 'uploads/'),
     await mount(b, 'vue', await renderToString(fixture()), 'uploads/'),
   ];
-  const { both, compare, report, failures, accessibility } = await comparator(sessions);
+  const { both, compare, report, failures, accessibility } = await comparator(sessions, {
+    dropzone: {
+      context: 'Drop files here to add them',
+      instruction: 'Drag files here or select them from your device. · Allowed types: .txt · Max size: 10 B',
+    },
+  });
   const step = async (name, action) => {
     if (action) await both(action);
     await compare('uploads-' + name);

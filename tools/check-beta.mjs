@@ -1,5 +1,6 @@
 import {checkVirtualScroll} from './check-virtual-scroll.mjs';
 import assert from 'node:assert/strict';
+import { checkDropzoneNames } from './check-dropzone-names.mjs';
 import { checkViewer } from './check-viewer.mjs';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -79,6 +80,7 @@ assert.match(html, /<button[^>]+type="reset"/);
 assert.match(html,/Madrid/);
 assert.match(html,/Lisboa/);
 await checkViewer(cwd);
+await checkDropzoneNames(cwd);
 await checkVirtualScroll(cwd);
 writeFileSync(join(folder, 'manifest.json'), JSON.stringify({ version, filename: pack.filename, integrity: pack.integrity, size: bytes.length, files },null,2)+'\n');
 console.log({version,files:files.length,size:bytes.length,integrity:pack.integrity,readmeExamples:examples.length});

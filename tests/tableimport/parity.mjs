@@ -10,7 +10,12 @@ try {
     await mount(b, 'angular', '', 'tableimport/'),
     await mount(b, 'vue', await renderToString(fixture()), 'tableimport/'),
   ];
-  const { both, compare, report, failures, accessibility } = await comparator(sessions);
+  const { both, compare, report, failures, accessibility } = await comparator(sessions, {
+    dropzone: {
+      context: 'Import data',
+      instruction: 'Drop or select a file. · Formats: .csv,.tsv,.xlsx',
+    },
+  });
   const step = async (name, action) => {
     if (action) await both(action);
     const id = 'tableimport-' + name;

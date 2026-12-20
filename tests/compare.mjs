@@ -4,7 +4,7 @@ import { writeFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import assert from 'node:assert/strict';
 
-export async function comparator(sessions) {
+export async function comparator(sessions, { dropzone } = {}) {
   const pages = sessions.map((s) => s.page);
   const failures = [];
   const report = { states: [], accessibility: {}, timing: {} };
@@ -21,8 +21,16 @@ export async function comparator(sessions) {
         }),
       );
     report.accessibility[step] = results;
-    assert.deepEqual(results[1], results[0]);
-    assert.deepEqual(results[1], expected);
+    assert.deepEqual(results[0], expected);
+    if (dropzone) {
+      // Only these fixtures have a known Angular 2.5.4 label mismatch.
+      assert.deepEqual(expected, [
+        { id: 'label-content-name-mismatch', targets: [['.neu-uploader__dropzone']] },
+      ]);
+      assert.deepEqual(results[1], []);
+    } else {
+      assert.deepEqual(results[1], expected);
+    }
   }
   async function compare(step) {
     const dom = [],
@@ -95,7 +103,29 @@ export async function comparator(sessions) {
       threshold: 0,
       includeAA: true,
     });
-    const diff = Object.keys(dom[0]).filter((k) => !isDeepStrictEqual(dom[0][k], dom[1][k]));
+    // Keep both raw snapshots. Derive a strict Vue expectation for the single
+    // accessible name that differs from Angular 2.5.4. No other fields change.
+    const expected = dropzone ? structuredClone(dom[0]) : dom[0];
+    if (dropzone) {
+      const differences = [];
+      function visit(node) {
+        if (!Array.isArray(node)) return;
+        const [tag, attrs, ...children] = node;
+        if (tag === 'div' && attrs.class?.includes('neu-uploader__dropzone')) {
+          assert.equal(attrs['aria-label'], dropzone.context);
+          const name = step === 'uploads-over'
+            ? dropzone.context + ' ' + dropzone.instruction
+            : dropzone.instruction + ' ' + dropzone.context;
+          differences.push({ attribute: 'aria-label', angular: dropzone.context, vue: name });
+          attrs['aria-label'] = name;
+        }
+        children.forEach(visit);
+      }
+      expected.components.forEach(visit);
+      if (step.endsWith('-initial')) assert.equal(differences.length, 1);
+      if (differences.length) (report.expectedDifferences ??= {})[step] = differences;
+    }
+    const diff = Object.keys(expected).filter((k) => !isDeepStrictEqual(expected[k], dom[1][k]));
     if (pixels) {
       // Identify the affected fixture elements without logging their content.
       const bounds = [png[0].width, png[0].height, 0, 0];
