@@ -226,10 +226,10 @@ function moveToSource(): void {
   transfer('target', selectedSet('target'));
 }
 function moveAllToTarget(): void {
-  transfer('source', valuesOf(props.moveAllScope === 'filtered' ? visibleSource.value : props.source));
+  transfer('source', valuesOf(allCandidates('source')), 'all');
 }
 function moveAllToSource(): void {
-  transfer('target', valuesOf(props.moveAllScope === 'filtered' ? visibleTarget.value : props.target));
+  transfer('target', valuesOf(allCandidates('target')), 'all');
 }
 function moveIcon(move: NeuListMove) {
   return move === 'top' || move === 'up' ? iconArrowUp : iconArrowDown;
@@ -283,9 +283,7 @@ function canMoveItem(location: NeuListLocation, index: number, direction: -1 | 1
     index >= 0 &&
     index < visible.length &&
     destination >= 0 &&
-    destination < visible.length &&
-    !isOptionDisabled(visible[index]!) &&
-    !isOptionDisabled(visible[destination]!)
+    destination < visible.length
   );
 }
 function moveItem(location: NeuListLocation, index: number, direction: -1 | 1): void {
@@ -298,7 +296,6 @@ function moveItem(location: NeuListLocation, index: number, direction: -1 | 1): 
     optionValueOf(visible[index]!),
     index + direction,
     (item) => optionValueOf(item),
-    (item) => isOptionDisabled(item),
   );
   if (next)
     commit(
@@ -344,7 +341,7 @@ function onDrop(event: NeuDropEvent<unknown, string>, target: NeuListLocation): 
     neuOptionValuesEqual(optionValueOf(item), draggedKey),
   );
   const appliedIndex = indexOf(sourceItems, payload.item);
-  if (previousIndex < 0 || appliedIndex < 0 || isOptionDisabled(sourceItems[appliedIndex]!)) return;
+  if (previousIndex < 0 || appliedIndex < 0) return;
   let nextSource: T[];
   let nextTarget: T[];
   const currentIndex = Math.min(
@@ -358,7 +355,6 @@ function onDrop(event: NeuDropEvent<unknown, string>, target: NeuListLocation): 
       draggedKey,
       currentIndex,
       (item) => optionValueOf(item),
-      (item) => isOptionDisabled(item),
     );
     if (!reordered) return;
     nextSource = target === 'source' ? reordered : [...props.source];
@@ -429,10 +425,10 @@ function hasMovableTargetSelection(): boolean {
   return props.target.some((item) => hasValue(selected, optionValueOf(item)) && !isOptionDisabled(item));
 }
 function hasMovableSourceItems(): boolean {
-  return !duplicateKey.value && allCandidates('source').some((item) => !isOptionDisabled(item));
+  return !duplicateKey.value && allCandidates('source').length > 0;
 }
 function hasMovableTargetItems(): boolean {
-  return !duplicateKey.value && allCandidates('target').some((item) => !isOptionDisabled(item));
+  return !duplicateKey.value && allCandidates('target').length > 0;
 }
 function toggleLocation(location: NeuListLocation, value: V): void {
   const items = location === 'source' ? props.source : props.target;
@@ -452,7 +448,7 @@ function toggleLocation(location: NeuListLocation, value: V): void {
     );
   }
 }
-function transfer(from: NeuListLocation, selected: Set<V>): void {
+function transfer(from: NeuListLocation, selected: Set<V>, scope: 'selected' | 'all' = 'selected'): void {
   if (!validIdentity()) return;
   const sourceItems = from === 'source' ? props.source : props.target;
   const targetItems = from === 'source' ? props.target : props.source;
@@ -461,7 +457,7 @@ function transfer(from: NeuListLocation, selected: Set<V>): void {
     targetItems,
     [...selected],
     (item) => optionValueOf(item),
-    (item) => isOptionDisabled(item),
+    (item) => scope === 'selected' && isOptionDisabled(item),
   );
   if (!proposal) return;
   const movedKey = optionValueOf(proposal.target[targetItems.length]!);
@@ -592,13 +588,13 @@ defineExpose({
                   neudragscope="neu-pick-list"
                   neudragrole="listitem"
                   :class="{ 'neu-pick-list__item--draggable': dragDrop }"
-                  v-bind="dragAttrs(dragData(item, location), isOptionDisabled(item), 'listitem')"
+                  v-bind="dragAttrs(dragData(item, location), false, 'listitem')"
                   ><template v-if="dragDrop"
                     ><span
                       neudraghandle=""
                       class="neu-pick-list__drag-handle"
                       aria-hidden="true"
-                      v-bind="handleAttrs(isOptionDisabled(item))"
+                      v-bind="handleAttrs(false)"
                       ><IconOutlet
                         size="1em"
                         aria-hidden="true"

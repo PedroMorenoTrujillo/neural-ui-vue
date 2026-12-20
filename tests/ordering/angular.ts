@@ -7,20 +7,20 @@ import {
   NeuPickListItemDirective,
   NeuOrderListItemDirective,
 } from '@neural-ui/core/pick-list';
-import { data } from './cases.ts';
+import { data, enabledRows } from './cases.ts';
 
 class Fixture {
   events: unknown[] = [];
   mode = signal('');
   data = data;
-  items = signal(data.slice(0, 4));
-  source = signal(data.slice(0, 4));
-  target = signal(data.slice(4));
+  items = signal<typeof data>(enabledRows.slice(0, 4));
+  source = signal<typeof data>(enabledRows.slice(0, 4));
+  target = signal<typeof data>(enabledRows.slice(4));
   drop({ originalEvent, ...e }) {
     this.events.push({ ...e, event: originalEvent.type });
   }
   constructor() {
-    Object.assign(window, { events: this.events, state: (s) => this.mode.set(s), fixture: this });
+    Object.assign(window, { events: this.events, state: (s) => this.mode.set(s), fixture: this, disabledRows: () => {this.items.set(data.slice(0,4));this.source.set(data.slice(0,4));this.target.set(data.slice(4));} });
   }
 }
 Component({

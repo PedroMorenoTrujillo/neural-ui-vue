@@ -69,6 +69,27 @@ try {
   await state('err');
   await state('off');
   await state('hidden');
+  const touchPage = sessions[1].page;
+  const device = await touchPage.context().newCDPSession(touchPage);
+  await device.send('Emulation.setTouchEmulationEnabled', {enabled:true, maxTouchPoints:1});
+  await touchPage.setViewportSize({width:360, height:838});
+  assert.equal(await touchPage.evaluate(() => matchMedia('(pointer:coarse)').matches), true);
+  for (const orientation of ['normal', 'vertical']) {
+    await touchPage.evaluate(state => { window.range(); window.state(state); }, orientation);
+    const thumbs = touchPage.locator('.neu-slider__range-thumb');
+    assert.equal(await thumbs.count(),2);
+    for(const thumb of await thumbs.all()) {
+      const geometry = await thumb.evaluate(n => {
+        const rect = n.getBoundingClientRect();
+        const track = n.parentElement.getBoundingClientRect();
+        const paint = getComputedStyle(n, '::before');
+        return [rect.width,rect.height,rect.width-parseFloat(paint.left)-parseFloat(paint.right),
+          rect.height-parseFloat(paint.top)-parseFloat(paint.bottom),
+          n.getAttribute('aria-orientation')==='vertical'?track.width:track.height];
+      });
+      assert.deepEqual(geometry,[44,44,18,18,44]);
+    }
+  }
   for (const s of sessions) assert.deepEqual(s.errors, []);
   writeFileSync('.parity/fields.json', JSON.stringify(report, null, 2));
   console.log(report.states.length, failures);

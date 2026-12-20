@@ -71,6 +71,24 @@ try {
     ]);
     assert.deepEqual(errors, []);
   }
+  // Chromium on Android can commit composition without a trailing input event.
+  const vuePage = sessions[1].page;
+  const field = input(vuePage);
+  const ime = await vuePage.context().newCDPSession(vuePage);
+  for (const action of ['commit', 'blur', 'external']) {
+    await field.fill('');
+    await field.focus();
+    for (const text of ['Ma', 'Maña', 'Mañana']) {
+      await ime.send('Input.imeSetComposition', {text, selectionStart:text.length, selectionEnd:text.length});
+    }
+    assert.equal(await field.inputValue(), 'Mañana');
+    if (action === 'commit') await ime.send('Input.insertText', {text:'Mañana'});
+    if (action === 'external') await vuePage.evaluate(() => window.write('Madrid'));
+    await field.blur();
+    assert.equal(await field.inputValue(), action === 'external' ? 'Madrid' : 'Mañana');
+  }
+  assert.equal(await vuePage.evaluate(() => window.events.filter(e => e === 'Mañana').length), 2);
+  assert.deepEqual(sessions[1].errors, []);
   writeFileSync('.parity/controls.json', JSON.stringify(report, null, 2));
   console.log(report.states.length, failures);
   assert.equal(failures.length, 0);

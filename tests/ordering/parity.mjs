@@ -83,6 +83,45 @@ try {
     assert.equal(await p.evaluate(() => window.events.findLast((e) => e.interaction)?.to), 'target'),
   );
   await state('plain');
+  // Match the exact Angular 2.5.4 movement barrier before verifying the Vue contract.
+  for (const [i, { page }] of sessions.entries()) {
+    await page.evaluate(() => { window.disabledRows(); window.state('drag'); });
+    const row = () => page.locator('.cdk-drag-handle').nth(1);
+    const names = async selector => (await selector.allTextContents()).map(s => s.trim().split(' ')[1]);
+    const initial = ['Alba','Bob','Ana','Dan'];
+    assert.equal(await order(page).nth(1).isDisabled(), true);
+    assert.equal(await button(page,'Move Bob up').isEnabled(), i===1);
+    await drag(page, row(), order(page).first());
+    assert.deepEqual(await names(order(page)), i ? ['Bob','Alba','Ana','Dan'] : initial);
+    if(i) {
+      await button(page, 'Move Bob down').press('Enter');
+      assert.deepEqual(await names(order(page)),initial);
+      await order(page).first().click();
+      await button(page, 'Move selected items to bottom').click();
+      assert.deepEqual(await names(order(page)),['Bob','Ana','Dan','Alba']);
+    }
+    await page.evaluate(() => window.state('pick-drag'));
+    assert.equal(await opts(page).nth(1).isDisabled(),true);
+    await drag(page,row(),opts(page).last());
+    const lists = page.locator('.neu-pick-list__column');
+    const source = lists.first().locator('.neu-pick-list__option');
+    const target = lists.last().locator('.neu-pick-list__option');
+    assert.deepEqual(await names(source),i ? ['Alba','Ana','Dan'] : initial);
+    if (i) {
+      const bob = target.filter({hasText:'Bob'});
+      assert.equal(await bob.isDisabled(),true);
+      await drag(page, lists.last().locator('.cdk-drag').filter({hasText:'Bob'}).locator('.cdk-drag-handle'),source.first());
+      assert.equal(await source.filter({hasText:'Bob'}).isDisabled(),true);
+      await filter(page).fill('Bob');
+      await button(page,'Move all visible items to target').click();
+      assert.equal(await bob.isDisabled(),true);
+      await filter(page).fill('');
+      assert.deepEqual(await names(source),['Alba','Ana','Dan']);
+      await button(page,'Move all visible items to source').click();
+      assert.equal(await source.filter({hasText:'Bob'}).isDisabled(),true);
+    }
+  }
+  report.expectedDifferences = { disabledRows: 'Vue permits repositioning and transfer while keeping selection disabled' };
   for (const s of sessions) assert.deepEqual(s.errors, []);
   writeFileSync('.parity/ordering.json', JSON.stringify(report, null, 2));
   console.log(report.states.length, failures);

@@ -67,7 +67,38 @@ try {
   await step('custom', (p) => p.locator('.neu-calendar__event--compact').first().click());
   await state('custom-week');
   await state('invalid');
-  await step('narrow', (p) => p.setViewportSize({ width: 400, height: 810 }));
+  await both((p) => p.setViewportSize({ width: 400, height: 810 }));
+  // 2.5.4 has the old 48px grid. Retain the raw reference, then compare every
+  // pixel against the same Angular DOM with only the approved compact metrics.
+  const [reference, consumer] = sessions.map(s => s.page);
+  const height = p => p.locator('.neu-calendar__day').first().evaluate(n => n.offsetHeight);
+  assert.equal(await height(reference), 48);
+  assert.equal(await height(consumer), 52);
+  await reference.screenshot({path: '.parity/dates-narrow-2.5.4.png'});
+  await reference.addStyleTag({content: `
+    .neu-calendar--month .neu-calendar__weekdays,
+    .neu-calendar--month .neu-calendar__month-grid { gap:4px; }
+    .neu-calendar--month .neu-calendar__month-grid { grid-auto-rows:52px; }
+    .neu-calendar--month .neu-calendar__weekday { font-size:10px; }
+    .neu-calendar--month .neu-calendar__day { padding:0; border-radius:7px; grid-template-rows:1fr; }
+    .neu-calendar--month .neu-calendar__day-select { min-inline-size:0; border-radius:6px; }
+    .neu-calendar--month .neu-calendar__day-number { inline-size:min(26px, calc(100% - 4px)); height:auto; aspect-ratio:1; font-size:12px; }
+    .neu-calendar--month .neu-calendar__day-count { bottom:4px; }
+  `});
+  report.expectedDifferences = { narrow: 'Compact month, 52px rows and centered dates instead of the 2.5.4 grid' };
+  await step('narrow');
+  for (const width of [320, 360, 540, 600]) {
+    await consumer.setViewportSize({ width, height: 810 });
+    const dimensions = await consumer.locator('.neu-calendar__day').evaluateAll(days => days.map(cell => {
+      const box = cell.getBoundingClientRect();
+      const btn = cell.querySelector('button').getBoundingClientRect();
+      const num = cell.querySelector('.neu-calendar__day-number').getBoundingClientRect();
+      return { inside: btn.left >= box.left && btn.right <= box.right,
+        offset: Math.abs(num.x + num.width / 2 - box.x - box.width / 2), height: box.height };
+    }));
+    assert.equal(dimensions.length, 42);
+    for (const d of dimensions) assert.ok(d.inside && d.offset < 0.1 && d.height === 52, JSON.stringify(d));
+  }
   await both(async (p) => assert.equal(await day(p).count(), 42));
   for (const s of sessions) assert.deepEqual(s.errors, []);
   writeFileSync('.parity/dates.json', JSON.stringify(report, null, 2));

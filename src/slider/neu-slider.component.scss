@@ -8,7 +8,12 @@ neu-slider[hidden] {
 // ============================================================
 
 $thumb-size: 18px;
-$hit-size: 24px;
+$hit-size: var(--_neu-slider-hit-size, 24px);
+
+// Reserve the whole touch target on both axes without enlarging the painted thumb.
+@media (pointer: coarse) {
+  .neu-slider { --_neu-slider-hit-size: 44px; }
+}
 $track-height: 4px;
 
 .neu-slider {

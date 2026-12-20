@@ -14,7 +14,9 @@ export function fixture() {
       if (typeof window !== 'undefined') Object.assign(window, { jump: (t) => list.value.scrollTo(t) });
       return () => [
         h(n.NeuToggleButtonGroup, {
-          options: data.options,
+          options: mode.value === 'long-labels'
+            ? ['Día', 'Semana', 'Mes', 'No disponible'].map((label, value) => ({label, value, disabled:value===3}))
+            : data.options,
           value: selection.value,
           mode: 'multiple',
           disabled: mode.value === 'off',

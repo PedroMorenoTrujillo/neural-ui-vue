@@ -22,7 +22,22 @@ try {
   const click = (p) => trigger(p).click();
   const outside = (p) => p.mouse.click(30, 40);
   await accessibility('closed');
-  await step('down', (p) => trigger(p).press('ArrowDown'));
+  await both(p => trigger(p).press('ArrowDown'));
+  const [reference, consumer] = sessions.map(s => s.page);
+  async function offsets(page) {
+    await page.evaluate(() => Promise.all(document.getAnimations().map(a => a.finished.catch(() => {}))));
+    return page.locator('.neu-speed-dial__root').evaluate(root => {
+      const center = el => { const r = el.getBoundingClientRect(); return r.x + r.width / 2 };
+      return [...root.querySelectorAll('.neu-speed-dial__action')].map(a => center(a)-center(root));
+    });
+  }
+  assert.deepEqual(await offsets(reference), [-2,-2,-2,-2]);
+  assert.deepEqual(await offsets(consumer), [0,0,0,0]);
+  await reference.screenshot({path: '.parity/speed-down-2.5.4.png'});
+  // Only the 52px item's origin differs within the 56px trigger box.
+  await reference.addStyleTag({content: '.neu-speed-dial__item { margin: auto; }'});
+  report.expectedDifferences = { itemOffset: { angular: -2, vue: 0 } };
+  await step('down');
   await both(async (p) =>
     assert.equal(await p.evaluate(() => document.activeElement.dataset.neuSpeedIndex), '0'),
   );

@@ -47,7 +47,9 @@ export function useTextField(
   function finish() {
     if (!composing) return;
     const next = field.value!.value;
-    const superseded = display.value !== base;
+    // The IME draft is displayed while the bound value still holds the original.
+    // Only an external write should supersede the composition.
+    const superseded = (value.value ?? '') !== base;
     cancel();
     if (blocked() || superseded) return;
     committed = next;
@@ -69,6 +71,7 @@ export function useTextField(
     focused.value = false;
   }
   function blur() {
+    if (composing) finish();
     reset();
     touch();
   }
