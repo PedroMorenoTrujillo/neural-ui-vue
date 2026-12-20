@@ -6,23 +6,6 @@ import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { PNG } from 'pngjs';
 
-// Request a complete surface paint at the new viewport size before measuring.
-// On a 1px resize Chromium can retain a partial row under the floating label,
-// even between two instances of the same Vue fixture.
-async function paintViewport(page) {
-  const session = await page.context().newCDPSession(page);
-  try {
-    await session.send('Page.enable');
-    await session.send('Page.captureScreenshot', {
-      fromSurface: true,
-      captureBeyondViewport: true,
-      clip: { x: 0, y: 0, ...page.viewportSize(), scale: 1 },
-    });
-  } finally {
-    await session.detach();
-  }
-}
-
 function assertSameFrame(description, before, after) {
   assert.deepEqual([before.width, before.height], [after.width, after.height]);
   assert.ok(before.data.equals(after.data), description);
@@ -60,7 +43,7 @@ try {
     await p.setViewportSize({ width: 722, height: 540 });
     await p.waitForFunction(() => innerWidth === 722);
   });
-  await step('read', async (p) => {
+  await both(async (p) => {
     await p.bringToFront();
     await p.evaluate(() => window.state('read'));
     // Keep this tab active until the renderer has applied the new control
@@ -78,11 +61,21 @@ try {
       return [field.getBoundingClientRect().toJSON(), label.getBoundingClientRect().toJSON(),
         getComputedStyle(label).transform, getComputedStyle(label).backgroundColor];
     }));
-    // Refresh the native control at the comparison width after the state
-    // change. The following step checks it again at the original 720px.
-    await p.setViewportSize({ width: 721, height: 540 });
-    await paintViewport(p);
-    // Finish the resize in the foreground before another page takes focus.
+  });
+  assert.deepEqual(layouts[1], layouts[0]);
+
+  // Flush the read-only paint at 722px before returning to the initial width.
+  // A one-pixel resize alone can reuse part of the old floating label layer.
+  await both(async (p) => {
+    await p.bringToFront();
+    await p.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    await p.screenshot({ animations: 'disabled' });
+  });
+  await step('read-base', (p) => p.setViewportSize({ width: 720, height: 540 }));
+
+  await both((p) => p.setViewportSize({ width: 721, height: 540 }));
+  await step('read', async (p) => {
+    await p.bringToFront();
     await p.waitForFunction(() => innerWidth === 721 && document.hasFocus());
     readLayouts.push(await p.evaluate(async () => {
       await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
@@ -94,7 +87,6 @@ try {
     }));
     foreground.push(PNG.sync.read(await p.screenshot({ animations: 'disabled' })));
   });
-  assert.deepEqual(layouts[1], layouts[0]);
   assert.deepEqual(readLayouts[1], readLayouts[0]);
   assertSameFrame('read before tab switch', foreground[0], foreground[1]);
   for (const [index, framework] of ['angular', 'vue'].entries()) {
