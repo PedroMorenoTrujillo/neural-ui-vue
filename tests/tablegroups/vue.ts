@@ -30,13 +30,22 @@ export function fixture() {
               query.value = e;
             },
           },
-          mode.value === 'custom'
+          mode.value === 'localized'
             ? {
-                groupHeader: ({ level, value, rows }) =>
-                  h('strong', { 'data-level': level, 'data-count': rows.length }, 'Group ' + value),
-                groupFooter: ({ id, expanded }) => h('i', id + ' ' + expanded),
+                groupHeader: ({ value, rows }) =>
+                  h('strong', 'Región ' + value + ' · ' + rows.length + ' pedidos'),
               }
-            : {},
+            : mode.value === 'custom'
+              ? {
+                  groupHeader: ({ level, value, rows }) =>
+                    h(
+                      'strong',
+                      { 'data-level': level, 'data-count': rows.length },
+                      'Group ' + value,
+                    ),
+                  groupFooter: ({ id, expanded }) => h('i', id + ' ' + expanded),
+                }
+              : {},
         ),
       ];
     },

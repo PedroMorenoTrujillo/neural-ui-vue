@@ -75,7 +75,7 @@ const props = defineProps<{
   toggle?: {
     content?: string;
     expanded: boolean;
-    label: string;
+    label?: string;
     controls?: string;
     activate: (e: Event) => void;
   };
