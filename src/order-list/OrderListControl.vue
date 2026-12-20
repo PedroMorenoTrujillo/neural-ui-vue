@@ -160,7 +160,6 @@ function move(index: number, direction: -1 | 1): void {
     optionValueOf(visible[index]!),
     index + direction,
     (item) => optionValueOf(item),
-    (item) => isOptionDisabled(item),
   );
   if (next) dispatch('orderChange', next);
 }
@@ -171,9 +170,7 @@ function canMove(index: number, direction: -1 | 1): boolean {
   return (
     index >= 0 &&
     target >= 0 &&
-    target < visible.length &&
-    !isOptionDisabled(visible[index]!) &&
-    !isOptionDisabled(visible[target]!)
+    target < visible.length
   );
 }
 function toggle(item: T): void {
@@ -227,7 +224,6 @@ function onDrop(event: NeuDropEvent<unknown, string>): void {
     key,
     currentIndex,
     (candidate) => optionValueOf(candidate),
-    (candidate) => isOptionDisabled(candidate),
   );
   if (!next) return;
   dispatch('orderChange', next);
@@ -309,13 +305,13 @@ defineExpose({
               neudragscope="neu-order-list"
               neudragrole="group"
               :class="{ 'is-selected': isSelected(item), 'neu-order-list__item--draggable': dragDrop }"
-              v-bind="dragAttrs(item, isOptionDisabled(item), 'group')"
+              v-bind="dragAttrs(item, false, 'group')"
               ><template v-if="dragDrop"
                 ><span
                   neudraghandle=""
                   class="neu-order-list__drag-handle"
                   aria-hidden="true"
-                  v-bind="handleAttrs(isOptionDisabled(item))"
+                  v-bind="handleAttrs(false)"
                   ><IconOutlet
                     size="1em"
                     aria-hidden="true"

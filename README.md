@@ -2,7 +2,7 @@
 
 [Official documentation · English](https://ui.neuralui.org/vue/v1/en) · [Documentación oficial · Español](https://ui.neuralui.org/vue/v1/es) · [Source](https://github.com/PedroMorenoTrujillo/neural-ui-vue)
 
-**Vue 3.5 · TypeScript · MIT · 1.0.0-beta.6**
+**Vue 3.5 · TypeScript · MIT · 1.0.0-beta.7**
 
 A Vue 3 component library for forms, data tables, navigation and application workflows. It includes 113 components, scoped slots, directives, CSS tokens and light and dark themes. Components use the Composition API and run without Angular or React.
 

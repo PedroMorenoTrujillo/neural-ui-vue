@@ -612,7 +612,7 @@ html[data-theme='dark'] {
 
 // Compact month navigation keeps all seven days visible in narrow containers.
 // The selected day's complete event content remains available in the agenda.
-@container (min-width: 481px) and (max-width: 800px) {
+@container (min-width: 601px) and (max-width: 800px) {
   .neu-calendar--month {
     .neu-calendar__weekdays,
     .neu-calendar__month-grid {
@@ -625,27 +625,36 @@ html[data-theme='dark'] {
   }
 }
 
-@container (max-width: 480px) {
+@container (max-width: 600px) {
   .neu-calendar--month {
     .neu-calendar__weekdays,
     .neu-calendar__month-grid {
       min-width: 0;
-      gap: 2px;
+      gap: 4px;
     }
-    .neu-calendar__month-grid { grid-auto-rows: 48px; }
-    .neu-calendar__weekday { padding: 0; font-size: 9px; letter-spacing: 0; }
-    .neu-calendar__day { padding: 1px; border-radius: 6px; gap: 0; }
+    .neu-calendar__month-grid { grid-auto-rows: 52px; }
+    .neu-calendar__weekday { padding: 0; font-size: 10px; letter-spacing: 0; }
+    .neu-calendar__day { padding: 0; border-radius: 7px; gap: 0; grid-template-rows: 1fr; }
     .neu-calendar__day-top { height: 100%; }
     .neu-calendar__day-select {
+      // The shared 44px touch minimum can exceed a seventh of the grid.
+      // Keep the entire cell tappable without shifting the number or dot.
+      min-inline-size: 0;
       position: relative;
       height: 100%;
+      border-radius: 6px;
       justify-content: center;
       padding-block-end: 6px;
     }
-    .neu-calendar__day-number { width: 24px; height: 24px; font-size: 11px; }
+    .neu-calendar__day-number {
+      inline-size: min(26px, calc(100% - 4px));
+      height: auto;
+      aspect-ratio: 1;
+      font-size: 12px;
+    }
     .neu-calendar__day-count {
       position: absolute;
-      bottom: 3px;
+      bottom: 4px;
       width: 5px;
       height: 5px;
       min-height: 0;
@@ -655,6 +664,9 @@ html[data-theme='dark'] {
     }
     .neu-calendar__event-list { display: none; }
   }
+}
+
+@container (max-width: 480px) {
   .neu-calendar--week {
     .neu-calendar__weekdays { display: none; }
     .neu-calendar__week-grid { grid-template-columns: minmax(0, 1fr); }

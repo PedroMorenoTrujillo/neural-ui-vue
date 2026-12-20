@@ -16,6 +16,7 @@
 // ---- Grupo / Group ----
 .neu-toggle-group {
   display: inline-flex;
+  flex-wrap: wrap;
   max-width: 100%;
   border: 1px solid var(--neu-border);
   border-radius: var(--neu-radius);
@@ -36,7 +37,10 @@
     font-size: var(--neu-text-sm);
     font-weight: 500;
     line-height: 1;
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: break-word;
+    flex-wrap: wrap;
+    max-inline-size: 100%;
     cursor: pointer;
     padding: 0.5rem var(--neu-space-4);
     transition:
@@ -113,8 +117,8 @@
     display: flex;
   }
 
-  .neu-toggle-group__btn {
-    min-width: 0;
+  .neu-toggle-group > .neu-toggle-group__btn {
+    min-inline-size: min-content;
     flex: 1 1 0;
     padding-inline: var(--neu-space-2);
   }

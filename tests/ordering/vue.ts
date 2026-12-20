@@ -1,6 +1,6 @@
 import { Fragment, h, createSSRApp, ref, shallowRef } from 'vue';
 import * as n from '../../dist/neural.js';
-import { data } from './cases.ts';
+import { data, enabledRows } from './cases.ts';
 export function fixture() {
   return createSSRApp({
     setup() {
@@ -8,11 +8,12 @@ export function fixture() {
       if (typeof window !== 'undefined') Object.assign(window, { events });
       const mode = ref('');
       if (typeof window !== 'undefined') Object.assign(window, { state: (s) => (mode.value = s) });
-      const items = shallowRef(data.slice(0, 4)),
-        source = shallowRef(data.slice(0, 4)),
-        target = shallowRef(data.slice(4)),
+      const items = shallowRef<typeof data>(enabledRows.slice(0, 4)),
+        source = shallowRef<typeof data>(enabledRows.slice(0, 4)),
+        target = shallowRef<typeof data>(enabledRows.slice(4)),
         push = (e) => events.push(e),
         drop = ({ originalEvent, ...e }) => push({ ...e, event: originalEvent.type });
+      if (typeof window !== "undefined") Object.assign(window, {disabledRows: () => {items.value=data.slice(0,4);source.value=data.slice(0,4);target.value=data.slice(4);}});
       return () =>
         mode.value === 'plain'
           ? h(Fragment, { key: 'plain' }, [

@@ -116,6 +116,15 @@ try {
       false,
     ]);
   }
+  const vuePage = sessions[1].page;
+  const area = vuePage.locator('textarea');
+  await vuePage.evaluate(() => window.state(''));
+  await area.fill('');
+  const ime = await vuePage.context().newCDPSession(vuePage);
+  await ime.send('Input.imeSetComposition', {text:'Mañana', selectionStart:6, selectionEnd:6});
+  await area.blur();
+  assert.equal(await area.inputValue(), 'Mañana');
+  assert.equal(await vuePage.evaluate(() => window.events.filter(e => e === 'Mañana').length), 1);
   writeFileSync('.parity/forms.json', JSON.stringify(report, null, 2));
   console.log(report.states.length, failures);
   assert.equal(failures.length, 0);
