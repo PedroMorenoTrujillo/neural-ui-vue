@@ -196,8 +196,9 @@ export const vNeuFocusTrap: ObjectDirective<HTMLElement, boolean | undefined> = 
     traps.delete(el);
   },
 };
+export type NeuModalInitialFocus = 'first' | 'container' | string;
 type ModalOptions = {
-  initial?: string;
+  initial?: NeuModalInitialFocus;
   enabled?: boolean;
   restore?: boolean;
   escape?: (e: KeyboardEvent) => void;

@@ -1,4 +1,4 @@
-import type { InjectionKey } from 'vue';
+import { provide, type InjectionKey } from 'vue';
 export type NeuOverlayDismissReason = 'escape' | 'outside-pointer' | 'backdrop' | 'focus-loss';
 
 export type NeuCloseReason = 'escape' | 'outside' | 'action' | 'programmatic-command';
@@ -30,6 +30,11 @@ export type NeuOverlayDismissGuard = (context: NeuOverlayDismissContext) => bool
 export const NEU_OVERLAY_DISMISS_GUARD: InjectionKey<NeuOverlayDismissGuard> = Symbol(
   'NEU_OVERLAY_DISMISS_GUARD',
 );
+/** Register a synchronous dismissal guard for descendants during setup. */
+export function provideNeuOverlayDismissGuard(guard: NeuOverlayDismissGuard): void {
+  provide(NEU_OVERLAY_DISMISS_GUARD, guard);
+}
+
 export function allowsNeuOverlayDismissal(
   guard: NeuOverlayDismissGuard | null,
   context: NeuOverlayDismissContext,
