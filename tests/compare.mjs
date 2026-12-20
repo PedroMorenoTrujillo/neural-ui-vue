@@ -32,7 +32,7 @@ export async function comparator(sessions, { dropzone: fixtureDropzone } = {}) {
       assert.deepEqual(results[1], expected);
     }
   }
-  async function compare(step, { dropzone = fixtureDropzone } = {}) {
+  async function compare(step, { dropzone = fixtureDropzone, groupNames } = {}) {
     const dom = [],
       png = [];
     for (const [i, page] of pages.entries()) {
@@ -103,9 +103,29 @@ export async function comparator(sessions, { dropzone: fixtureDropzone } = {}) {
       threshold: 0,
       includeAA: true,
     });
-    // Keep both raw snapshots. Derive a strict Vue expectation for the single
-    // accessible name that differs from Angular 2.5.4. No other fields change.
-    const expected = dropzone ? structuredClone(dom[0]) : dom[0];
+    // Preserve the raw snapshots and assert each expected accessible name change.
+    const expected = dropzone || groupNames ? structuredClone(dom[0]) : dom[0];
+    if (groupNames) {
+      const differences = [];
+      function visitGroup(node) {
+        if (!Array.isArray(node)) return;
+        const [tag, attrs, ...children] = node;
+        if (tag === 'button' && attrs.class?.includes('neu-table2__disclosure')) {
+          const name = groupNames[differences.length];
+          assert.ok(name);
+          assert.equal(attrs['aria-label'], name);
+          differences.push({ attribute: 'aria-label', angular: name, vue: null, accessibleName: name });
+          delete attrs['aria-label'];
+        }
+        children.forEach(visitGroup);
+      }
+      expected.components.forEach(visitGroup);
+      assert.equal(differences.length, groupNames.length);
+      for (const name of groupNames) {
+        for (const page of pages) assert.equal(await page.getByRole('button', { name, exact: true }).count(), 1);
+      }
+      (report.expectedDifferences ??= {})[step] = differences;
+    }
     if (dropzone) {
       const differences = [];
       function visit(node) {

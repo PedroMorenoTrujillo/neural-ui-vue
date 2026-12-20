@@ -1,5 +1,5 @@
 <script setup lang="ts" generic="T extends object, K extends NeuTableKey, F extends string">
-import { defineAsyncComponent } from 'vue';
+import { Comment, defineAsyncComponent, h, isVNode } from 'vue';
 import { useCellEditor } from './internal/editing/useCellEditor';
 import type {
   NeuTableEditState,
@@ -806,6 +806,29 @@ function aggregateLabel(node: NeuTableGroupNode<T>) {
     .map((a) => a.field + ': ' + (a.error === null ? String(a.value ?? '') : 'unavailable'))
     .join(', ');
 }
+// A projected header normally provides the native button name. Keep the
+// default label for empty slots and decorative icons, including during SSR.
+function hasGroupContent(child: unknown): boolean {
+  if (Array.isArray(child)) return child.some(hasGroupContent);
+  if (typeof child === 'string') return child.trim().length > 0;
+  if (typeof child === 'number') return true;
+  if (!isVNode(child) || child.type === Comment) return false;
+  const attrs = child.props;
+  if (String(attrs?.['aria-hidden']) === 'true' || attrs?.hidden === '' || attrs?.hidden) return false;
+  if (attrs?.['aria-label'] || attrs?.['aria-labelledby'] || attrs?.alt) return true;
+  // Let nested components expose their own rendered text to the browser.
+  if (typeof child.type === 'object' || typeof child.type === 'function') return true;
+  return hasGroupContent(child.children);
+}
+function GroupDisclosure({ node }: { node: NeuTableGroupNode<T> }) {
+  const header = slots.groupHeader?.(node.context);
+  const toggle = groupToggle(node);
+  return h(
+    QueryHost,
+    { toggle: hasGroupContent(header) ? { ...toggle, label: undefined } : toggle },
+    header ? { default: () => header } : undefined,
+  );
+}
 function groupToggle(node: NeuTableGroupNode<T>) {
   const label = ('Group ' + String(node.context.value ?? '')).trim();
   return {
@@ -1145,9 +1168,7 @@ defineExpose({ focusCell, scrollTo, retryData, export: exportData });
                 class="neu-table2__group-row"
                 :data-group-id="node.id"
                 ><th :colspan="columnCount" scope="rowgroup"
-                  ><QueryHost :toggle="groupToggle(node)"
-                    ><template v-if="$slots.groupHeader" #default
-                      ><slot name="groupHeader" v-bind="node.context" /></template></QueryHost></th
+                  ><GroupDisclosure :node="node" /></th
               ></tr>
               <template v-else-if="node.kind === 'group-footer'"
                 ><tr

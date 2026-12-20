@@ -13,7 +13,10 @@ try {
   const { both, compare, report, failures, accessibility } = await comparator(sessions);
   const step = async (name, action) => {
     if (action) await both(action);
-    await compare('tablegroups-' + name);
+    const groupNames = ['custom', 'collapse', 'restore'].includes(name)
+      ? ['Group South', 'Group North']
+      : undefined;
+    await compare('tablegroups-' + name, { groupNames });
   };
   const state = (i) => step(String(i), (p) => p.evaluate((n) => window.state(n), i));
   await step('initial');
@@ -41,6 +44,18 @@ try {
   await toggle('collapse', 0);
   await toggle('restore', 0);
   await accessibility('groups');
+
+  const vuePage = sessions[1].page;
+  await vuePage.evaluate(() => window.state('localized'));
+  const north = vuePage.getByRole('button', { name: 'Región North · 2 pedidos', exact: true });
+  await north.waitFor({ timeout: 2500 });
+  assert.equal(await north.getAttribute('aria-expanded'), 'true');
+  await north.focus();
+  await vuePage.keyboard.press('Enter');
+  assert.equal(await north.getAttribute('aria-expanded'), 'false');
+  await vuePage.keyboard.press('Space');
+  assert.equal(await north.getAttribute('aria-expanded'), 'true');
+  assert.ok(await north.evaluate((el) => document.activeElement === el));
   for (const s of sessions) assert.deepEqual(s.errors, []);
   writeFileSync('.parity/tablegroups.json', JSON.stringify(report, null, 2));
   console.log(report.states.length, failures);
