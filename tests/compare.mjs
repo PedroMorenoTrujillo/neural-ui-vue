@@ -4,7 +4,7 @@ import { writeFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import assert from 'node:assert/strict';
 
-export async function comparator(sessions, { dropzone } = {}) {
+export async function comparator(sessions, { dropzone: fixtureDropzone } = {}) {
   const pages = sessions.map((s) => s.page);
   const failures = [];
   const report = { states: [], accessibility: {}, timing: {} };
@@ -22,7 +22,7 @@ export async function comparator(sessions, { dropzone } = {}) {
       );
     report.accessibility[step] = results;
     assert.deepEqual(results[0], expected);
-    if (dropzone) {
+    if (fixtureDropzone) {
       // Only these fixtures have a known Angular 2.5.4 label mismatch.
       assert.deepEqual(expected, [
         { id: 'label-content-name-mismatch', targets: [['.neu-uploader__dropzone']] },
@@ -32,7 +32,7 @@ export async function comparator(sessions, { dropzone } = {}) {
       assert.deepEqual(results[1], expected);
     }
   }
-  async function compare(step) {
+  async function compare(step, { dropzone = fixtureDropzone } = {}) {
     const dom = [],
       png = [];
     for (const [i, page] of pages.entries()) {
@@ -122,7 +122,7 @@ export async function comparator(sessions, { dropzone } = {}) {
         children.forEach(visit);
       }
       expected.components.forEach(visit);
-      if (step.endsWith('-initial')) assert.equal(differences.length, 1);
+      if (!fixtureDropzone || step.endsWith('-initial')) assert.equal(differences.length, 1);
       if (differences.length) (report.expectedDifferences ??= {})[step] = differences;
     }
     const diff = Object.keys(expected).filter((k) => !isDeepStrictEqual(expected[k], dom[1][k]));

@@ -13,7 +13,20 @@ try {
   const { both, compare, report, failures, accessibility } = await comparator(sessions);
   const step = async (name, action) => {
     if (action) await both(action);
-    await compare('files-' + name);
+    // FileManager mounts Uploader only while the upload dialog is open.
+    // Keep every other state on the unmodified Angular DOM expectation.
+    if (name === 'upload' || name === 'pick') {
+      const dropzone = { context: 'Drop files here', instruction: 'Drop or choose files.' };
+      await compare('files-' + name, { dropzone });
+      for (const [index, { page }] of sessions.entries()) {
+        const zone = page.locator('.neu-uploader__dropzone');
+        assert.equal(await zone.innerText(), dropzone.instruction);
+        const label = index === 0 ? dropzone.context : 'Drop or choose files. Drop files here';
+        assert.equal(await page.getByRole('button', { name: label, exact: true }).count(), 1);
+      }
+    } else {
+      await compare('files-' + name);
+    }
   };
   const state = (i) => step(String(i), (p) => p.evaluate((n) => window.state(n), i));
   await step('initial');
