@@ -3,7 +3,14 @@ import { comparator } from '../compare.mjs';
 import { renderToString } from 'vue/server-renderer';
 import { fixture } from './vue.ts';
 import assert from 'node:assert/strict';
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { PNG } from 'pngjs';
+
+function assertSameFrame(description, before, after) {
+  assert.deepEqual([before.width, before.height], [after.width, after.height]);
+  assert.ok(before.data.equals(after.data), description);
+}
+
 const b = await browser();
 try {
   const sessions = [
@@ -28,13 +35,15 @@ try {
   await step('resize', (p) => p.evaluate(() => window.write('Uno\nDos\nTres\nCuatro')));
   await step('mixed', (p) => p.locator('neu-checkbox input').press('Space'));
   const layouts = [];
+  const foreground = [];
+  const readLayouts = [];
   // Compare the resized fields separately, before switching to read-only.
   await step('resize-width', async (p) => {
     await p.bringToFront();
     await p.setViewportSize({ width: 722, height: 540 });
     await p.waitForFunction(() => innerWidth === 722);
   });
-  await step('read', async (p) => {
+  await both(async (p) => {
     await p.bringToFront();
     await p.evaluate(() => window.state('read'));
     // Keep this tab active until the renderer has applied the new control
@@ -52,11 +61,38 @@ try {
       return [field.getBoundingClientRect().toJSON(), label.getBoundingClientRect().toJSON(),
         getComputedStyle(label).transform, getComputedStyle(label).backgroundColor];
     }));
-    // Refresh the native control at the comparison width after the state
-    // change. The following step checks it again at the original 720px.
-    await p.setViewportSize({ width: 721, height: 540 });
   });
   assert.deepEqual(layouts[1], layouts[0]);
+
+  // Flush the read-only paint at 722px before returning to the initial width.
+  // A one-pixel resize alone can reuse part of the old floating label layer.
+  await both(async (p) => {
+    await p.bringToFront();
+    await p.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    await p.screenshot({ animations: 'disabled' });
+  });
+  await step('read-base', (p) => p.setViewportSize({ width: 720, height: 540 }));
+
+  await both((p) => p.setViewportSize({ width: 721, height: 540 }));
+  await step('read', async (p) => {
+    await p.bringToFront();
+    await p.waitForFunction(() => innerWidth === 721 && document.hasFocus());
+    readLayouts.push(await p.evaluate(async () => {
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      return ['textarea', '.neu-textarea__label'].map(selector => {
+        const node = document.querySelector(selector);
+        const style = getComputedStyle(node);
+        return [node.getBoundingClientRect().toJSON(), style.transform, style.backgroundColor];
+      });
+    }));
+    foreground.push(PNG.sync.read(await p.screenshot({ animations: 'disabled' })));
+  });
+  assert.deepEqual(readLayouts[1], readLayouts[0]);
+  assertSameFrame('read before tab switch', foreground[0], foreground[1]);
+  for (const [index, framework] of ['angular', 'vue'].entries()) {
+    const captured = PNG.sync.read(readFileSync('.parity/forms-read-' + framework + '.png'));
+    assertSameFrame(framework + ' after tab switch', foreground[index], captured);
+  }
   await step('restore-width', (p) => p.setViewportSize({ width: 720, height: 540 }));
   await step('blocked', async (p) => {
     await p.locator('neu-checkbox input').press('Space');
