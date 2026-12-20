@@ -13,7 +13,10 @@ assert.deepEqual(names.sort(), Object.keys(suites).sort());
 const verified = new Set(),
   slots = new Set(),
   results = [];
-for (const suite of ['report', ...Object.keys(suites)]) {
+// Exercise native focus and file-picker behavior early on hosted runners.
+const first = ['behaviors', 'forms', 'media', 'uploads'];
+const ordered = [...first, 'report', ...Object.keys(suites).filter((suite) => !first.includes(suite))];
+for (const suite of ordered) {
   const path = suite === 'report' ? 'tests/parity.mjs' : 'tests/' + suite + '/parity.mjs';
   console.log(path);
   execFileSync(process.execPath, ['--experimental-strip-types', path], { stdio: 'inherit' });

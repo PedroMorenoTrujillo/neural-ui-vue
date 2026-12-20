@@ -27,13 +27,36 @@ try {
   await state('mix');
   await step('resize', (p) => p.evaluate(() => window.write('Uno\nDos\nTres\nCuatro')));
   await step('mixed', (p) => p.locator('neu-checkbox input').press('Space'));
-  await step('read', async (p) => {
-    await p.setViewportSize({ width: 721, height: 540 });
-    // Finish the resize in each browser tab before changing the control state.
+  const layouts = [];
+  // Compare the resized fields separately, before switching to read-only.
+  await step('resize-width', async (p) => {
     await p.bringToFront();
-    await p.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-    await p.evaluate(() => window.state('read'));
+    await p.setViewportSize({ width: 722, height: 540 });
+    await p.waitForFunction(() => innerWidth === 722);
   });
+  await step('read', async (p) => {
+    await p.bringToFront();
+    await p.evaluate(() => window.state('read'));
+    // Keep this tab active until the renderer has applied the new control
+    // state and finished painting the floating label at the new width.
+    await p.waitForFunction(() => {
+      const field = document.querySelector('textarea');
+      return field.readOnly && !field.classList.contains('neu-textarea__field--auto-resize');
+    });
+    layouts.push(await p.evaluate(async () => {
+      const label = document.querySelector('.neu-textarea__label');
+      const field = document.querySelector('textarea');
+      await document.fonts.ready;
+      await Promise.all(label.getAnimations().map((animation) => animation.finished));
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      return [field.getBoundingClientRect().toJSON(), label.getBoundingClientRect().toJSON(),
+        getComputedStyle(label).transform, getComputedStyle(label).backgroundColor];
+    }));
+    // Refresh the native control at the comparison width after the state
+    // change. The following step checks it again at the original 720px.
+    await p.setViewportSize({ width: 721, height: 540 });
+  });
+  assert.deepEqual(layouts[1], layouts[0]);
   await step('restore-width', (p) => p.setViewportSize({ width: 720, height: 540 }));
   await step('blocked', async (p) => {
     await p.locator('neu-checkbox input').press('Space');

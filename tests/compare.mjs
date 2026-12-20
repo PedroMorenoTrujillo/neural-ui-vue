@@ -4,7 +4,7 @@ import { writeFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import assert from 'node:assert/strict';
 
-export async function comparator(sessions) {
+export async function comparator(sessions, { dropzone: fixtureDropzone } = {}) {
   const pages = sessions.map((s) => s.page);
   const failures = [];
   const report = { states: [], accessibility: {}, timing: {} };
@@ -21,10 +21,18 @@ export async function comparator(sessions) {
         }),
       );
     report.accessibility[step] = results;
-    assert.deepEqual(results[1], results[0]);
-    assert.deepEqual(results[1], expected);
+    assert.deepEqual(results[0], expected);
+    if (fixtureDropzone) {
+      // Only these fixtures have a known Angular 2.5.4 label mismatch.
+      assert.deepEqual(expected, [
+        { id: 'label-content-name-mismatch', targets: [['.neu-uploader__dropzone']] },
+      ]);
+      assert.deepEqual(results[1], []);
+    } else {
+      assert.deepEqual(results[1], expected);
+    }
   }
-  async function compare(step) {
+  async function compare(step, { dropzone = fixtureDropzone } = {}) {
     const dom = [],
       png = [];
     for (const [i, page] of pages.entries()) {
@@ -95,7 +103,61 @@ export async function comparator(sessions) {
       threshold: 0,
       includeAA: true,
     });
-    const diff = Object.keys(dom[0]).filter((k) => !isDeepStrictEqual(dom[0][k], dom[1][k]));
+    // Keep both raw snapshots. Derive a strict Vue expectation for the single
+    // accessible name that differs from Angular 2.5.4. No other fields change.
+    const expected = dropzone ? structuredClone(dom[0]) : dom[0];
+    if (dropzone) {
+      const differences = [];
+      function visit(node) {
+        if (!Array.isArray(node)) return;
+        const [tag, attrs, ...children] = node;
+        if (tag === 'div' && attrs.class?.includes('neu-uploader__dropzone')) {
+          assert.equal(attrs['aria-label'], dropzone.context);
+          const name = step === 'uploads-over'
+            ? dropzone.context + ' ' + dropzone.instruction
+            : dropzone.instruction + ' ' + dropzone.context;
+          differences.push({ attribute: 'aria-label', angular: dropzone.context, vue: name });
+          attrs['aria-label'] = name;
+        }
+        children.forEach(visit);
+      }
+      expected.components.forEach(visit);
+      if (!fixtureDropzone || step.endsWith('-initial')) assert.equal(differences.length, 1);
+      if (differences.length) (report.expectedDifferences ??= {})[step] = differences;
+    }
+    const diff = Object.keys(expected).filter((k) => !isDeepStrictEqual(expected[k], dom[1][k]));
+    if (pixels) {
+      // Identify the affected fixture elements without logging their content.
+      const bounds = [png[0].width, png[0].height, 0, 0];
+      const width = png[0].width;
+      for (let i = 0; i < png[0].data.length; i += 4) {
+        if (png[0].data.readUInt32LE(i) === png[1].data.readUInt32LE(i)) continue;
+        const x = (i / 4) % width;
+        const y = Math.floor(i / 4 / width);
+        bounds[0] = Math.min(bounds[0], x);
+        bounds[1] = Math.min(bounds[1], y);
+        bounds[2] = Math.max(bounds[2], x);
+        bounds[3] = Math.max(bounds[3], y);
+      }
+      console.log(step, 'pixel bounds', bounds);
+      for (const page of pages) {
+        await page.bringToFront();
+        console.log(await page.evaluate(([x1, y1, x2, y2]) => {
+          const el = document.elementFromPoint((x1 + x2) / 2, (y1 + y2) / 2);
+          const active = document.activeElement;
+          const style = getComputedStyle(active);
+          const target = el && getComputedStyle(el);
+          return {
+            element: el?.localName, classes: el?.classList.value,
+            font: target?.font, color: target?.color, background: target?.backgroundColor,
+            bounds: el?.getBoundingClientRect().toJSON(), active: active.localName,
+            focusVisible: active.matches(':focus-visible'), outline: style.outline,
+            shadow: style.boxShadow, hovered: active.matches(':hover'),
+            scroll: [scrollX, scrollY],
+          };
+        }, bounds));
+      }
+    }
     report.states.push({ step, diff, pixels });
     if (diff.length || pixels) failures.push({ step, diff, pixels });
   }

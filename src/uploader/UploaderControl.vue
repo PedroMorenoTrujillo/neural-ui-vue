@@ -214,6 +214,15 @@ const descriptionText = computed(() => {
   }
   return parts.join(' · ');
 });
+// Keep the visible instruction in the name, including during drag-over.
+// The supplied label can identify the destination (e.g. an inventory).
+const dropzoneName = computed(() => {
+  const instruction = descriptionText.value.trim();
+  const context = props.dropzoneLabel.trim();
+  if (!instruction || context.includes(instruction)) return context;
+  if (!context || instruction.includes(context)) return instruction;
+  return isDragOver.value ? context + ' ' + instruction : instruction + ' ' + context;
+});
 const summaryText = computed(() => {
   const totalSize = fileItems.value.reduce((acc, item) => acc + item.size, 0);
   const fileCount = fileItems.value.length;
@@ -564,7 +573,7 @@ defineExpose({
           role="button"
           :tabindex="isInteractionBlocked ? -1 : 0"
           :aria-disabled="isInteractionBlocked ? 'true' : undefined"
-          :aria-label="dropzoneLabel"
+          :aria-label="dropzoneName"
           :aria-describedby="describedBy ?? undefined"
           @click="openFilePicker()"
           @keydown.enter="onDropzoneKey($event)"

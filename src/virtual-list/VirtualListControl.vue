@@ -270,3 +270,13 @@ defineExpose({ scrollTo });
   >
 </template>
 <style lang="scss" src="./neu-virtual-list.component.scss"></style>
+
+<style>
+/* The global reduced-motion rule gives every neu-* element a nonzero
+   transition duration. Interpolating a spacer triggers scroll anchoring. */
+@media (prefers-reduced-motion: reduce) {
+  .neu-virtual-list__spacer {
+    transition-property: none;
+  }
+}
+</style>

@@ -10,7 +10,12 @@ try {
     await mount(b, 'angular', '', 'uploads/'),
     await mount(b, 'vue', await renderToString(fixture()), 'uploads/'),
   ];
-  const { both, compare, report, failures, accessibility } = await comparator(sessions);
+  const { both, compare, report, failures, accessibility } = await comparator(sessions, {
+    dropzone: {
+      context: 'Drop files here to add them',
+      instruction: 'Drag files here or select them from your device. · Allowed types: .txt · Max size: 10 B',
+    },
+  });
   const step = async (name, action) => {
     if (action) await both(action);
     await compare('uploads-' + name);
@@ -36,9 +41,14 @@ try {
   ]);
   await step('tab', (p) => zone(p).focus());
   await step('filedialog', async (p) => {
-    const selected = p.waitForEvent('filechooser');
-    await p.keyboard.press('Space');
-    await (await selected).setFiles([file('key.txt')]);
+    // Chromium requires a foreground document for a native file picker.
+    await p.bringToFront();
+    assert.ok(await zone(p).evaluate((el) => el === document.activeElement && document.hasFocus()));
+    const [selected] = await Promise.all([
+      p.waitForEvent('filechooser'),
+      p.keyboard.press('Space'),
+    ]);
+    await selected.setFiles([file('key.txt')]);
   });
   await step('empty-list', (p) => picker(p).dispatchEvent('change'));
   await step('reset', click('Reset'));

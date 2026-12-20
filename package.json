@@ -1,6 +1,6 @@
 {
   "name": "@neural-ui/vue",
-  "version": "1.0.0-beta.1",
+  "version": "1.0.0-beta.2",
   "description": "Neural UI components for Vue 3 and TypeScript",
   "license": "MIT",
   "author": "Pedro Moreno Trujillo",
