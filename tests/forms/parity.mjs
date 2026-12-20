@@ -3,7 +3,27 @@ import { comparator } from '../compare.mjs';
 import { renderToString } from 'vue/server-renderer';
 import { fixture } from './vue.ts';
 import assert from 'node:assert/strict';
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { PNG } from 'pngjs';
+
+function comparePaint(description, before, after) {
+  assert.deepEqual([before.width, before.height], [after.width, after.height]);
+  let changed = 0;
+  let first;
+  for (let i = 0; i < before.data.length; i += 4) {
+    if (before.data.readUInt32LE(i) === after.data.readUInt32LE(i)) continue;
+    first ??= {
+      x: (i / 4) % before.width,
+      y: Math.floor(i / 4 / before.width),
+      before: before.data.toString('hex', i, i + 4),
+      after: after.data.toString('hex', i, i + 4),
+    };
+    changed++;
+  }
+  if (changed) console.log(description, { changed, first });
+  return changed;
+}
+
 const b = await browser();
 try {
   const sessions = [
@@ -28,6 +48,8 @@ try {
   await step('resize', (p) => p.evaluate(() => window.write('Uno\nDos\nTres\nCuatro')));
   await step('mixed', (p) => p.locator('neu-checkbox input').press('Space'));
   const layouts = [];
+  const foreground = [];
+  const readLayouts = [];
   // Compare the resized fields separately, before switching to read-only.
   await step('resize-width', async (p) => {
     await p.bringToFront();
@@ -55,8 +77,27 @@ try {
     // Refresh the native control at the comparison width after the state
     // change. The following step checks it again at the original 720px.
     await p.setViewportSize({ width: 721, height: 540 });
+    // Finish the resize in the foreground before another page takes focus.
+    await p.waitForFunction(() => innerWidth === 721 && document.hasFocus());
+    readLayouts.push(await p.evaluate(async () => {
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      return ['textarea', '.neu-textarea__label'].map(selector => {
+        const node = document.querySelector(selector);
+        const style = getComputedStyle(node);
+        return [node.getBoundingClientRect().toJSON(), style.transform, style.backgroundColor];
+      });
+    }));
+    foreground.push(PNG.sync.read(await p.screenshot({ animations: 'disabled' })));
   });
   assert.deepEqual(layouts[1], layouts[0]);
+  assert.deepEqual(readLayouts[1], readLayouts[0]);
+  const changes = [comparePaint('read before tab switch', foreground[0], foreground[1])];
+  for (const [index, framework] of ['angular', 'vue'].entries()) {
+    const captured = PNG.sync.read(readFileSync('.parity/forms-read-' + framework + '.png'));
+    changes.push(comparePaint(framework + ' after tab switch', foreground[index], captured));
+  }
+  if (changes.some(Boolean)) console.log('read geometry', JSON.stringify(readLayouts));
+  assert.deepEqual(changes, [0, 0, 0]);
   await step('restore-width', (p) => p.setViewportSize({ width: 720, height: 540 }));
   await step('blocked', async (p) => {
     await p.locator('neu-checkbox input').press('Space');
