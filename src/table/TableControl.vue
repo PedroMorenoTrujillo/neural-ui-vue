@@ -1,5 +1,5 @@
 <script setup lang="ts" generic="T extends object, K extends NeuTableKey, F extends string">
-import { Comment, defineAsyncComponent, h, isVNode } from 'vue';
+import { Comment, defineAsyncComponent, h, isVNode, type SetupContext } from 'vue';
 import { useCellEditor } from './internal/editing/useCellEditor';
 import type {
   NeuTableEditState,
@@ -820,8 +820,11 @@ function hasGroupContent(child: unknown): boolean {
   if (typeof child.type === 'object' || typeof child.type === 'function') return true;
   return hasGroupContent(child.children);
 }
-function GroupDisclosure({ node }: { node: NeuTableGroupNode<T> }) {
-  const header = slots.groupHeader?.(node.context);
+function GroupDisclosure(
+  { node }: { node: NeuTableGroupNode<T> },
+  { slots: projected }: SetupContext,
+) {
+  const header = projected.default?.();
   const toggle = groupToggle(node);
   return h(
     QueryHost,
@@ -1168,7 +1171,9 @@ defineExpose({ focusCell, scrollTo, retryData, export: exportData });
                 class="neu-table2__group-row"
                 :data-group-id="node.id"
                 ><th :colspan="columnCount" scope="rowgroup"
-                  ><GroupDisclosure :node="node" /></th
+                  ><GroupDisclosure :node="node"
+                    ><template v-if="$slots.groupHeader" #default
+                      ><slot name="groupHeader" v-bind="node.context" /></template></GroupDisclosure></th
               ></tr>
               <template v-else-if="node.kind === 'group-footer'"
                 ><tr

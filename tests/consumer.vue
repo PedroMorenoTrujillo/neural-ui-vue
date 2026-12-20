@@ -21,6 +21,11 @@ const query = ref<NeuTableQuery<'city'>>({
   <NeuButton type="submit">Save</NeuButton>
   <NeuSelect v-model:value="selected" mode="multiple" :options="options" name="city" label="Ciudad" />
   <NeuTable :data="rows" :columns="columns" :row-key="key" :query="query" @query-change="query = $event">
+    <template #groupHeader="{ id, level, value, rows: members, expanded }">
+      <strong :title="id.toUpperCase() + level.toFixed() + (expanded ? ' open' : ' closed')">
+        {{ value }} · {{ members.length }} · {{ members[0]?.city }}
+      </strong>
+    </template>
     <template #cell-city="{ row }">{{ row.city }}</template>
   </NeuTable>
 </template>
