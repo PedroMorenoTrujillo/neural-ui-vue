@@ -2,7 +2,7 @@
 
 [Official documentation · English](https://ui.neuralui.org/vue/v1/en) · [Documentación oficial · Español](https://ui.neuralui.org/vue/v1/es) · [Source](https://github.com/PedroMorenoTrujillo/neural-ui-vue)
 
-**Vue 3.5 · TypeScript · MIT · 1.0.0-beta.2**
+**Vue 3.5 · TypeScript · MIT · 1.0.0-beta.3**
 
 A Vue 3 component library for forms, data tables, navigation and application workflows. It includes 113 components, scoped slots, directives, CSS tokens and light and dark themes. Components use the Composition API and run without Angular or React.
 
@@ -22,7 +22,7 @@ The documentation URLs above are reserved for the upcoming Vue site. You can try
 In the directory containing your Vue application's `package.json`, install the pinned beta.
 
 ```sh
-npm install @neural-ui/vue@1.0.0-beta.2
+npm install @neural-ui/vue@1.0.0-beta.3
 ```
 
 Vue is a peer dependency. Use a single compatible Vue 3 runtime (`^3.5.0`). Import the public stylesheet once in `src/main.ts`, before your own CSS.
