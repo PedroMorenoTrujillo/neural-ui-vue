@@ -125,7 +125,11 @@ function position() {
   const push = (start: number, size: number, available: number) =>
     start < m ? m : size > available ? start : Math.min(start, available - size);
   const fits = best.area === Math.round(width) * Math.round(height);
-  const x = fits ? best.x : push(best.x, Math.round(width), W);
+  // A start-only panel cannot flip to the other edge. W already excludes
+  // both margins, so convert the right limit back into viewport coordinates.
+  const x = props.startOnly && best.x + width > w - m
+    ? Math.max(m, w - m - width)
+    : fits ? best.x : push(best.x, Math.round(width), W);
   const y = fits ? best.y : push(best.y, Math.round(height), H);
   emit('placed', best.above);
   Object.assign(el.style, {

@@ -194,7 +194,9 @@ export function createPointerDrag<K extends string>(
             if (!styled.has(row) && row.hasAttribute('style') && !row.style.length)
               row.removeAttribute('style');
           }
-          if (columns && current !== zone) el.replaceWith(anchor);
+          // Touch events keep targeting the original node. Detaching it prevents
+          // subsequent moves, end and cancel from reaching the document.
+          if (columns && current !== zone && !('touches' in event)) el.replaceWith(anchor);
           else el.style.display = current === zone ? '' : 'none';
           if (current !== zone) {
             placeholder = el.cloneNode(true) as HTMLElement;

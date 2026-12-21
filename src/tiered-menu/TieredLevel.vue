@@ -53,7 +53,9 @@ function triggerId(key: string): string {
 function submenuId(key: string): string {
   return `${triggerId(key)}-submenu`;
 }
-function onPointerEnter(item: NeuMenuItem): void {
+function onPointerEnter(item: NeuMenuItem, event: PointerEvent): void {
+  // Opening under a resting finger can redirect the tap to the next level.
+  if (event.pointerType === 'touch') return;
   if (item.disabled || !item.children?.length || props.owner.isExpanded(item.key)) return;
   props.owner.openBranch(props.ancestors, item.key);
 }
@@ -185,7 +187,7 @@ function tieredKeyToken(key: string): string {
             :aria-expanded="item.children?.length ? owner.isExpanded(item.key) : undefined"
             :aria-controls="item.children?.length ? submenuId(item.key) : undefined"
             @focus="setActiveIndex(index)"
-            @pointerenter="onPointerEnter(item)"
+            @pointerenter="onPointerEnter(item, $event)"
             @keydown="onKeydown(item, index, $event)"
             @click="onClick(item, $event)"
             v-bind="{ '^tone': 'neutral', '^variant': 'ghost', '^size': 'sm' }"

@@ -218,6 +218,48 @@ $drum-item-h: 36px;
   }
 }
 
+// A populated field shares the row with two 44px touch targets.
+@media (pointer: coarse) {
+  .neu-date-input--has-value:has(.neu-date-input__clear) {
+    container: neu-date-value / inline-size;
+  }
+
+  @container neu-date-value (max-width: 344px) {
+    .neu-date-input__trigger {
+      padding-inline: var(--neu-space-2) 0;
+      gap: 0;
+    }
+
+    .neu-date-input__icon {
+      margin-inline-end: var(--neu-space-1);
+    }
+  }
+
+  // Multi-date and range values are read-only and can show two complete dates.
+  @container neu-date-value (max-width: 306px) {
+    .neu-date-input__icon:has(+ .neu-date-input__field[readonly]) {
+      display: none;
+    }
+
+    .neu-date-input__field[readonly] {
+      // Allow 12em for the dates after both actions, padding and borders.
+      font-size: clamp(var(--neu-text-xs), (100cqi - 90px - var(--neu-space-2)) / 12, var(--neu-text-base));
+    }
+  }
+
+  @container neu-date-value (max-width: 259px) {
+    .neu-date-input__icon {
+      display: none;
+    }
+  }
+
+  @container neu-date-value (max-width: 239px) {
+    .neu-date-input__field:not([readonly]) {
+      font-size: var(--neu-text-sm);
+    }
+  }
+}
+
 .neu-date-input__chevron {
   display: block;
   width: 18px;
@@ -757,7 +799,8 @@ $drum-item-h: 36px;
   &::before {
     content: '';
     position: absolute;
-    top: $drum-item-h; // skip first adjacent item
+    // Touch targets grow to 44px. Keep the band on the middle row.
+    top: calc(50% - #{$drum-item-h * 0.5});
     inset-inline-start: 0;
     inset-inline-end: 0;
     height: $drum-item-h;

@@ -55,10 +55,37 @@ try {
     await p.waitForTimeout(270);
   });
   await state('fixed');
+  const mobile = await mount(b, 'vue', await renderToString(fixture()), 'nav/');
+  await checkToggle(mobile.page);
+  assert.deepEqual(mobile.errors, []);
   for (const s of sessions) assert.deepEqual(s.errors, []);
   writeFileSync('.parity/nav.json', JSON.stringify(report, null, 2));
   console.log(report.states.length, failures);
   assert.equal(failures.length, 0);
 } finally {
   await b.close();
+}
+
+async function checkToggle(page) {
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true });
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.evaluate(() => window.state(''));
+  const button = page.locator('.neu-nav__toggle-tab');
+  await button.waitFor();
+  await button.click();
+  const icon = page.locator('.neu-nav__brand-icon b');
+  await icon.evaluate((el) => { el.style.width = '24px'; });
+  for (const dir of ['ltr', 'rtl']) {
+    await page.evaluate((dir) => window.state(dir), dir);
+    await page.locator('.neu-nav-wrapper--collapsed').waitFor();
+    await button.evaluate((el) => Promise.all(el.getAnimations({ subtree: true }).map((a) => a.finished)));
+    const brand = await icon.boundingBox();
+    const tab = await button.boundingBox();
+    const gap = dir === 'rtl' ? brand.x - tab.x - tab.width : tab.x - brand.x - brand.width;
+    assert.ok(gap >= 8, dir + ' gap ' + gap);
+    assert.ok(tab.width >= 44 && tab.height >= 44);
+    assert.ok(Math.abs(tab.y + tab.height / 2 - brand.y - brand.height / 2) <= 1);
+  }
 }

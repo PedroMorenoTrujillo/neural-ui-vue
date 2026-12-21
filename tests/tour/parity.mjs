@@ -50,10 +50,32 @@ try {
       'third',
     ]),
   );
+  const mobile = await mount(b, 'vue', await renderToString(fixture()), 'tour/');
+  await checkMobileTour(mobile.page);
+  assert.deepEqual(mobile.errors, []);
   for (const s of sessions) assert.deepEqual(s.errors, []);
   writeFileSync('.parity/tour.json', JSON.stringify(report, null, 2));
   console.log(report.states.length, failures);
   assert.equal(failures.length, 0);
 } finally {
   await b.close();
+}
+
+async function checkMobileTour(page) {
+  await page.setViewportSize({ width: 360, height: 800 });
+  const start = page.locator('#first');
+  await start.evaluate((el) => { el.style.marginLeft = '44px'; });
+  await start.click();
+  const panel = page.getByRole('dialog');
+  for (const action of ['Next', 'Done']) {
+    await panel.getByRole('button', { name: action }).waitFor();
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    const box = await panel.boundingBox();
+    const marker = await page.locator('.neu-tour__marker').boundingBox();
+    assert.equal(box.x, 12);
+    assert.equal(360 - box.x - box.width, 12);
+    assert.ok(box.y + box.height <= marker.y || box.y >= marker.y + marker.height);
+    await panel.getByRole('button', { name: action }).click();
+  }
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'first');
 }

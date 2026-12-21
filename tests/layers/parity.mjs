@@ -67,10 +67,43 @@ try {
   await step('no-header', click('#start'));
   await step('finish', key('Escape'));
   await overflow('');
+  const mobile = await mount(b, 'vue', await renderToString(fixture()), 'layers/');
+  await checkSheetMotion(mobile.page);
+  assert.deepEqual(mobile.errors, []);
   for (const s of sessions) assert.deepEqual(s.errors, []);
   writeFileSync('.parity/layers.json', JSON.stringify(report, null, 2));
   console.log(report.states.length, failures);
   assert.equal(failures.length, 0);
 } finally {
   await b.close();
+}
+
+async function checkSheetMotion(page) {
+  await page.setViewportSize({ width: 360, height: 800 });
+  const button = page.locator('#sheet');
+  const panel = page.locator('.neu-bottom-sheet');
+  await page.evaluate(() => {
+    window.motion = [];
+    document.addEventListener('transitionrun', (event) => {
+      if (event.target.matches('.neu-bottom-sheet,.neu-bottom-sheet__backdrop')) {
+        window.motion.push(event.propertyName);
+      }
+    });
+  });
+  const settle = () => page.evaluate(async () => {
+    for (let i = 0; i < 4; i++) await new Promise((resolve) => requestAnimationFrame(resolve));
+    await Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {})));
+  });
+  for (const reducedMotion of ['no-preference', 'reduce']) {
+    await page.emulateMedia({ reducedMotion });
+    await button.click();
+    await settle();
+    assert.ok(await panel.isVisible());
+    await page.keyboard.press('Escape');
+    await panel.waitFor({ state: 'detached' });
+    await settle();
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'sheet');
+    const transitions = await page.evaluate(() => window.motion.splice(0).sort());
+    assert.deepEqual(transitions, reducedMotion === 'reduce' ? [] : ['opacity', 'opacity', 'transform', 'transform']);
+  }
 }

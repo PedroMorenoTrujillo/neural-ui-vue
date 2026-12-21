@@ -13,12 +13,12 @@ import { pathToFileURL } from 'node:url';
 const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
 const version = pkg.version;
 assert.equal(pkg.name, '@neural-ui/vue');
-assert.match(version, /^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)-beta\.[1-9]\d*$/);
+assert.match(version, /^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-beta\.[1-9]\d*)?$/);
 if (process.env.GITHUB_REF_TYPE === 'tag') assert.equal(process.env.GITHUB_REF_NAME, 'v' + version);
 assert.equal(pkg.private, undefined);
 assert.equal(pkg.license, 'MIT');
 assert.equal(pkg.repository.url, 'git+https://github.com/PedroMorenoTrujillo/neural-ui-vue.git');
-assert.deepEqual(pkg.publishConfig, { access: 'public', tag: 'beta' });
+assert.deepEqual(pkg.publishConfig, { access: 'public', tag: version.includes('-beta.') ? 'beta' : 'latest' });
 assert.ok(!Object.keys(pkg.dependencies).some(k => k.startsWith('@angular/') || /^react(?:-dom)?$/.test(k)));
 
 const registry = 'https://registry.npmjs.org/';
@@ -46,7 +46,7 @@ for (const name of files) {
   if (name.endsWith('.js')) assert.doesNotMatch(source, /(?:from\s*|import\s*\()['"](?:@angular\/|react(?:-dom)?['"])/);
 }
 for (const required of ['dist/neural.js', 'dist/neural.css', 'dist/types/index.d.ts']) assert.ok(files.includes(required));
-const cwd = mkdtempSync(join(tmpdir(), 'neu-vue-beta-'));
+const cwd = mkdtempSync(join(tmpdir(), 'neu-vue-package-'));
 const write = (file, content) => writeFileSync(join(cwd, file), content);
 write('package.json', JSON.stringify({
   name: 'vue-standalone-consumer', private: true, type: 'module',

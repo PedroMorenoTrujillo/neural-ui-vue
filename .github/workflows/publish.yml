@@ -1,13 +1,13 @@
-name: Publish Vue beta
+name: Publish Vue
 on:
   push:
-    tags: ['v*.*.*-beta.*']
+    tags: ['v[0-9]+.[0-9]+.[0-9]+', 'v*.*.*-beta.*']
 
 permissions:
   contents: read
 
 concurrency:
-  group: neural-ui-vue-beta
+  group: neural-ui-vue-publish
   cancel-in-progress: false
 
 jobs:
@@ -25,10 +25,10 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22.22.3'
-      - name: Require a beta tag at the tip of main
+      - name: Require a release tag at the tip of main
         run: |
           set -euo pipefail
-          [[ "$GITHUB_REF_NAME" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)-beta\.[1-9][0-9]*$ ]]
+          [[ "$GITHUB_REF_NAME" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-beta\.[1-9][0-9]*)?$ ]]
           test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
           test "$(git rev-parse HEAD)" = "$(git rev-parse refs/remotes/origin/main)"
       - run: npm ci
@@ -36,14 +36,14 @@ jobs:
       - run: ./node_modules/.bin/playwright install --with-deps chromium
       - run: npm test
       - run: npm run check:consumer
-      - run: npm run check:beta
+      - run: npm run check:package
       - id: archive
         run: |
           file=".parity/package/neural-ui-vue-${GITHUB_REF_NAME#v}.tgz"
           echo "digest=$(openssl dgst -sha512 -binary "$file" | openssl base64 -A)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: verified-beta
+          name: verified-package
           if-no-files-found: error
           path: .parity/package/*.tgz
           retention-days: 7
@@ -51,7 +51,7 @@ jobs:
   publish:
     needs: verify
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 12
     permissions:
       contents: read
       id-token: write
@@ -62,7 +62,7 @@ jobs:
       - run: npm install --global npm@11.21.3 --ignore-scripts --no-audit --no-fund
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: verified-beta
+          name: verified-package
       - name: Publish the verified tarball via npm trusted publishing
         env:
           EXPECTED: ${{ needs.verify.outputs.digest }}
@@ -73,21 +73,23 @@ jobs:
           file="neural-ui-vue-$version.tgz"
           test -n "$EXPECTED"
           test "$(openssl dgst -sha512 -binary "$file" | openssl base64 -A)" = "$EXPECTED"
-          tar -xOf "$file" package/package.json | jq -e --arg v "$version" '
+          tag=latest
+          other=beta
+          if [[ "$version" == *-beta.* ]]; then tag=beta; other=latest; fi
+          tar -xOf "$file" package/package.json | jq -e --arg v "$version" --arg tag "$tag" '
             .name == "@neural-ui/vue" and .version == $v and
-            .publishConfig == {"access":"public","tag":"beta"} and
+            .publishConfig == {"access":"public","tag":$tag} and
             .repository.url == "git+https://github.com/PedroMorenoTrujillo/neural-ui-vue.git"'
-          before=$(npm view "@neural-ui/vue@$version" --json 2>/dev/null || true)
-          if jq -e '.version' <<< "$before" >/dev/null; then exit 1; fi
-          tags=$(npm view @neural-ui/vue@beta dist-tags --prefer-online --json)
-          latest=$(jq -r '.latest // ""' <<< "$tags")
-          npm publish "./$file" --access public --tag beta --provenance --ignore-scripts
-          for delay in 1 2 4 8 16 32; do
+          info=$(npm view @neural-ui/vue versions dist-tags --prefer-online --json)
+          jq -e --arg v "$version" '(.versions | type == "array") and (.versions | index($v) == null)' <<< "$info"
+          previous=$(jq -er --arg other "$other" '.["dist-tags"][$other]' <<< "$info")
+          npm publish "./$file" --access public --tag "$tag" --provenance --ignore-scripts
+          for delay in 1 2 4 8 16 32 45 60 60 60; do
             sleep "$delay"
-            if npm view "@neural-ui/vue@$version" --prefer-online --json | jq -e \
-                --arg v "$version" --arg digest "sha512-$EXPECTED" --arg latest "$latest" '
+            if npm view "@neural-ui/vue@$version" --prefer-online --fetch-retries=0 --fetch-timeout=6000 --json | jq -e \
+                --arg v "$version" --arg digest "sha512-$EXPECTED" --arg tag "$tag" --arg other "$other" --arg previous "$previous" '
                 .version == $v and .dist.integrity == $digest and
-                .["dist-tags"].beta == $v and (.["dist-tags"].latest // "") == $latest'; then
+                .["dist-tags"][$tag] == $v and .["dist-tags"][$other] == $previous'; then
               exit 0
             fi
           done

@@ -194,6 +194,18 @@ neu-nav {
     }
   }
 
+  @media (pointer: coarse) {
+    &__toggle-tab {
+      // Preserve the center of the original tab when its touch target grows.
+      top: calc(var(--neu-nav-toggle-offset-top) + min(0px, (var(--neu-nav-toggle-size) - 44px) / 2));
+    }
+
+    &-wrapper--collapsed &__toggle-tab {
+      inset-inline-start: calc(100% - var(--neu-space-3));
+      inset-inline-end: auto;
+    }
+  }
+
   &-wrapper--collapsed &__toggle-tab {
     &:hover {
       transform: translateX(1px);

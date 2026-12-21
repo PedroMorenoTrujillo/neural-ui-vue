@@ -1,6 +1,6 @@
 {
   "name": "@neural-ui/vue",
-  "version": "1.0.0-beta.7",
+  "version": "1.0.0",
   "description": "Neural UI components for Vue 3 and TypeScript",
   "license": "MIT",
   "author": "Pedro Moreno Trujillo",
@@ -14,7 +14,7 @@
   },
   "publishConfig": {
     "access": "public",
-    "tag": "beta"
+    "tag": "latest"
   },
   "keywords": [
     "vue",
@@ -29,7 +29,7 @@
     "test": "npm run build && node --test tests/*.test.mjs && npm run parity",
     "parity": "node tools/run-parity.mjs",
     "check:consumer": "vue-tsc --project tests/tsconfig.consumer.json --noEmit",
-    "check:beta": "node tools/check-beta.mjs"
+    "check:package": "node tools/check-package.mjs"
   },
   "peerDependencies": {
     "vue": "^3.5.0"
