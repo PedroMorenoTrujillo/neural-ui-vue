@@ -2,11 +2,11 @@
 
 [Official documentation · English](https://ui.neuralui.org/vue/v1/en) · [Documentación oficial · Español](https://ui.neuralui.org/vue/v1/es) · [Source](https://github.com/PedroMorenoTrujillo/neural-ui-vue)
 
-**Vue 3.5 · TypeScript · MIT · 1.0.0-beta.7**
+**Vue 3.5 · TypeScript · MIT · 1.0.0**
 
 A Vue 3 component library for forms, data tables, navigation and application workflows. It includes 113 components, scoped slots, directives, CSS tokens and light and dark themes. Components use the Composition API and run without Angular or React.
 
-The documentation URLs above are reserved for the upcoming Vue site. You can try the examples below directly in an existing Vue 3.5 application.
+Try the examples below in a Vue 3.5 application or explore the [interactive component catalog](https://ui.neuralui.org/vue/v1/en/components).
 
 | Area | Components and APIs |
 | --- | --- |
@@ -162,7 +162,7 @@ npm ci --prefix tools/linker
 npx playwright install chromium
 npm test
 npm run check:consumer
-npm run check:beta
+npm run check:package
 ```
 
 Report a reproducible issue with the package version, browser, expected behavior and a minimal component at [GitHub Issues](https://github.com/PedroMorenoTrujillo/neural-ui-vue/issues).

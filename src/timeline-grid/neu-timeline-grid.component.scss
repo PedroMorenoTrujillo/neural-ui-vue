@@ -181,6 +181,8 @@ neu-timeline-grid {
 }
 
 .neu-timeline-grid__item {
+  // Paint after the positioned slot buttons while leaving their edges exposed.
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;

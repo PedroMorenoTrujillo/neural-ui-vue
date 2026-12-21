@@ -90,10 +90,54 @@ try {
   await step('month-choose', (p) => p.locator('select').first().selectOption('2'));
   await step('year-choose', (p) => p.locator('select').last().selectOption('2025'));
   await step('reset', (p) => p.getByText('Reset', { exact: true }).click());
+  const mobile = await mount(b, 'vue', await renderToString(fixture()), 'civil/');
+  await checkTouchTime(mobile.page);
+  for (const mode of ['multiple', 'range']) {
+    await mobile.page.evaluate((value) => window.state(value), mode);
+    await day(mobile.page, 12).click();
+    await day(mobile.page, 19).click();
+    const input = field(mobile.page);
+    assert.ok((await input.inputValue()).length >= 20);
+    for (const width of [250, 290, 320]) {
+      const clipped = await input.evaluate((el, width) => {
+        el.closest('neu-date-input').style.width = width + 'px';
+        return el.scrollWidth - el.clientWidth;
+      }, width);
+      assert.equal(clipped, 0, mode + ' at ' + width);
+    }
+  }
+  assert.deepEqual(mobile.errors, []);
   for (const s of sessions) assert.deepEqual(s.errors, []);
   writeFileSync('.parity/civil.json', JSON.stringify(report, null, 2));
   console.log(report.states.length, failures);
   assert.equal(failures.length, 0);
 } finally {
   await b.close();
+}
+
+async function checkTouchTime(page) {
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true });
+  await page.setViewportSize({ width: 360, height: 800 });
+  for (const mode of ['time', 'datetime']) {
+    await page.evaluate((value) => window.state(value), mode);
+    if (mode === 'time') await page.locator('.neu-date-input__open').first().click();
+    const tracks = page.locator('.neu-date-input__drum-track:visible');
+    await tracks.first().waitFor();
+    assert.equal(await tracks.count(), 2);
+    for (const track of await tracks.all()) {
+      const metrics = await track.evaluate((el) => {
+        const item = el.querySelector('.neu-date-input__drum-item--selected').getBoundingClientRect();
+        const band = getComputedStyle(el, '::before');
+        return {
+          height: item.height,
+          offset: item.y + item.height / 2 - el.getBoundingClientRect().y -
+            parseFloat(band.top) - parseFloat(band.height) / 2,
+        };
+      });
+      assert.ok(metrics.height >= 44);
+      assert.ok(Math.abs(metrics.offset) < 1, mode + ' highlight offset: ' + metrics.offset);
+    }
+    if (mode === 'time') await page.keyboard.press('Escape');
+  }
 }

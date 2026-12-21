@@ -78,10 +78,40 @@ try {
   await state('custom');
   await step('slot', (p) => p.getByText('Standup custom').first().click());
   await step('dismiss', (p) => p.keyboard.press('Escape'));
+  const mobile = await mount(b, 'vue', html, 'schedule/', { formats: JSON.stringify(ctx.neuInitialFormats) });
+  await checkTouchEditor(mobile.page);
+  assert.deepEqual(mobile.errors, []);
   for (const s of sessions) assert.deepEqual(s.errors, []);
   writeFileSync('.parity/schedule.json', JSON.stringify(report, null, 2));
   console.log(report.states.length, failures);
   assert.equal(failures.length, 0);
 } finally {
   await b.close();
+}
+
+async function checkTouchEditor(page) {
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true });
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.getByRole('button', { name: 'Add appointment' }).first().click();
+  const field = page.locator('.neu-scheduler__editor neu-date-input');
+  await field.waitFor();
+  for (const width of [264, 224, 294, 316]) {
+    const metrics = await field.evaluate((el, width) => {
+      el.style.width = width + 'px';
+      const input = el.querySelector('input');
+      const [clear, open] = [...el.querySelectorAll('.neu-date-input__trigger button')].map((btn) =>
+        btn.getBoundingClientRect(),
+      );
+      return {
+        value: input.value,
+        clipped: input.scrollWidth - input.clientWidth,
+        target: Math.min(clear.width, clear.height, open.width, open.height),
+        overlap: clear.right > open.left || input.getBoundingClientRect().right > clear.left,
+      };
+    }, width);
+    assert.match(metrics.value, /\d\d:\d\d/);
+    assert.equal(metrics.clipped, 0, 'clipped datetime at ' + width);
+    assert.ok(metrics.target >= 44 && !metrics.overlap);
+  }
 }

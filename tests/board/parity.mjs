@@ -73,6 +73,9 @@ try {
       'transfer',
     ]),
   );
+  const touchBoard = await mount(b, 'vue', await renderToString(fixture()), 'board/');
+  await touchTransfers(touchBoard.page);
+  assert.deepEqual(touchBoard.errors, []);
   await state('duplicate');
   await state('card');
   await state('empty');
@@ -82,4 +85,39 @@ try {
   assert.equal(failures.length, 0);
 } finally {
   await b.close();
+}
+
+// The fixture leaves the model unchanged so each gesture starts on the same board.
+async function touchTransfers(page) {
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true });
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.locator('.neu-kanban').evaluate((el) => (el.scrollLeft = 125));
+  const box = async (id) => page.locator('[data-neu-kanban-card-id="' + id + '"]').boundingBox();
+  const a = await box('a');
+  const c = await box('c');
+  const touch = (type, x, y) =>
+    cdp.send('Input.dispatchTouchEvent', {
+      type,
+      touchPoints: x == null ? [] : [{ x, y, id: 1 }],
+    });
+  const start = a.x + a.width - 44;
+  const end = c.x + 44;
+  const y = c.y + 16;
+  assert.ok(start > 0 && end < 360);
+  for (const finish of ['touchCancel', 'touchEnd', 'touchEnd']) {
+    await touch('touchStart', start, y);
+    await touch('touchMove', start + 12, y);
+    await touch('touchMove', end, y);
+    const preview = page.locator('.cdk-drag-preview');
+    assert.equal(await page.locator('#done .cdk-drag-placeholder').count(), 1);
+    const before = await preview.boundingBox();
+    await touch('touchMove', end + 20, y);
+    assert.ok((await preview.boundingBox()).x > before.x, 'drag stopped at column boundary');
+    await touch(finish);
+    assert.equal(await page.locator('.cdk-drag-preview,.cdk-drag-placeholder,.cdk-drop-list-dragging').count(), 0);
+    if (finish === 'touchCancel') assert.equal(await page.evaluate(() => window.events.length), 0);
+  }
+  const transfer = { kind: 'transfer', cardId: 'a', fromColumnId: 'todo', toColumnId: 'done', fromIndex: 0, toIndex: 0 };
+  assert.deepEqual(await page.evaluate(() => window.events), [transfer, transfer]);
 }

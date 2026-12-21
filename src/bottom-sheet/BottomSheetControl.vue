@@ -76,42 +76,48 @@ function escape(event: KeyboardEvent) {
 </script>
 <template>
   <neu-bottom-sheet class="neu-bottom-sheet-host" :class="{ 'neu-bottom-sheet-host--open': active }">
-    <div
-      v-if="active && backdrop"
-      class="neu-bottom-sheet__backdrop"
-      aria-hidden="true"
-      @click="requestClose('outside', $event)" />
-    <KeepAlive
-      ><RetainedSection
-        v-if="active"
-        class="neu-bottom-sheet"
-        :initial="initialFocus"
-        :escape="escape"
-        :class="{ 'neu-bottom-sheet--full': size === 'full' }"
-        role="dialog"
-        aria-modal="true"
-        :aria-label="ariaLabel || title || 'Bottom sheet'"
-      >
-        <div class="neu-bottom-sheet__handle" aria-hidden="true" />
-        <header v-if="title" class="neu-bottom-sheet__header"
-          ><h2>{{ title }}</h2>
-          <NeuButton
-            class="neu-bottom-sheet__close"
-            type="button"
-            tone="neutral"
-            variant="ghost"
-            size="sm"
-            v-bind="{ '^tone': 'neutral', '^variant': 'ghost', '^size': 'sm' }"
-            :icon-only="true"
-            :aria-label="closeLabel"
-            :disabled="disableClose"
-            @click="requestClose('action', $event)"
-            ><IconOutlet
-              :icon="iconX"
-              :fallback-path="iconFallbackPath(iconX)"
-              size="1em"
-              v-bind="{ '^size': '1em' }" /></NeuButton
-        ></header>
-        <div class="neu-bottom-sheet__body"><slot /></div></RetainedSection></KeepAlive
-  ></neu-bottom-sheet>
+    <Transition name="neu-sheet-fade">
+      <div
+        v-if="active && backdrop"
+        class="neu-bottom-sheet__backdrop"
+        aria-hidden="true"
+        @click="requestClose('outside', $event)" />
+    </Transition>
+    <Transition
+      name="neu-sheet-slide"
+      @before-enter="(el) => el.removeAttribute('inert')"
+      @before-leave="(el) => el.setAttribute('inert', '')">
+      <KeepAlive
+        ><RetainedSection
+          v-if="active"
+          class="neu-bottom-sheet"
+          :initial="initialFocus"
+          :escape="escape"
+          :class="{ 'neu-bottom-sheet--full': size === 'full' }"
+          role="dialog"
+          aria-modal="true"
+          :aria-label="ariaLabel || title || 'Bottom sheet'"
+        >
+          <div class="neu-bottom-sheet__handle" aria-hidden="true" />
+          <header v-if="title" class="neu-bottom-sheet__header"
+            ><h2>{{ title }}</h2>
+            <NeuButton
+              class="neu-bottom-sheet__close"
+              type="button"
+              tone="neutral"
+              variant="ghost"
+              size="sm"
+              v-bind="{ '^tone': 'neutral', '^variant': 'ghost', '^size': 'sm' }"
+              :icon-only="true"
+              :aria-label="closeLabel"
+              :disabled="disableClose"
+              @click="requestClose('action', $event)"
+              ><IconOutlet
+                :icon="iconX"
+                :fallback-path="iconFallbackPath(iconX)"
+                size="1em"
+                v-bind="{ '^size': '1em' }" /></NeuButton
+          ></header>
+          <div class="neu-bottom-sheet__body"><slot /></div></RetainedSection></KeepAlive>
+    </Transition></neu-bottom-sheet>
 </template>

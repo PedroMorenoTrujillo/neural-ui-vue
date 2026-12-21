@@ -46,10 +46,32 @@ try {
   await step('custom', (p) => item(p, 'Files').click());
   await step('rtl', key('ArrowLeft'));
   await step('back', key('Escape'));
+  const mobile = await mount(b, 'vue', await renderToString(fixture()), 'tiering/');
+  await checkTouchBranches(mobile.page);
+  assert.deepEqual(mobile.errors, []);
   for (const s of sessions) assert.deepEqual(s.errors, []);
   writeFileSync('.parity/tiering.json', JSON.stringify(report, null, 2));
   console.log(report.states.length, failures);
   assert.equal(failures.length, 0);
 } finally {
   await b.close();
+}
+
+async function checkTouchBranches(page) {
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true });
+  await page.setViewportSize({ width: 360, height: 800 });
+  const touch = async (label, depth) => {
+    const row = page.getByRole('menuitem', { name: label }).first();
+    const box = await row.boundingBox();
+    const point = { x: box.x + box.width / 2, y: box.y + box.height / 2, id: 1 };
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [point] });
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    assert.equal(await page.getByRole('menu').count(), depth, 'touchstart must not open a submenu');
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    assert.equal(await page.getByRole('menu').count(), depth + 1);
+  };
+  await touch('Files', 1);
+  await touch('Open', 2);
+  assert.deepEqual(await page.evaluate(() => window.events), [['files'], ['files', 'open']]);
 }
