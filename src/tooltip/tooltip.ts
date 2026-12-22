@@ -1,10 +1,26 @@
-import type { ObjectDirective } from 'vue';
+import {
+  h,
+  render,
+  type AppContext,
+  type FunctionalComponent,
+  type ObjectDirective,
+  type VNodeChild,
+} from 'vue';
 import { nextNeuId } from '../internal/id';
 import './neu-tooltip.component.scss';
 
 export type NeuTooltipPosition = 'top' | 'bottom' | 'left' | 'right';
+export type NeuTooltipTemplate = () => VNodeChild;
 export type NeuTooltipOptions =
-  string | { text: string; disabled?: boolean; position?: NeuTooltipPosition };
+  | string
+  | ({ disabled?: boolean; position?: NeuTooltipPosition } & (
+      | { text: string; template?: NeuTooltipTemplate }
+      | { text?: string; template: NeuTooltipTemplate }
+    ));
+
+// Invoke slots inside a Vue render effect so ref changes update the open hint.
+const TooltipContent: FunctionalComponent<{ template: NeuTooltipTemplate }> = ({ template }) =>
+  template();
 
 function positionPanel(
   host: HTMLElement,
@@ -30,10 +46,10 @@ function positionPanel(
         : p === 'left'
           ? rect.left >= pw + 8
           : w - rect.right >= pw + 8;
-  const side = ([preferred, 'top', 'bottom'] as const).find(fits) ?? preferred;
+  const side = ([preferred, 'top', 'bottom', 'right', 'left'] as const).find(fits) ?? preferred;
   const vertical = side === 'top' || side === 'bottom';
   const half = vertical ? Math.min(x, w - x) : Math.min(y, h - y);
-  const shift = side === 'top' || side === 'left' ? -8 : 8;
+  const shift = fits(side) ? (side === 'top' || side === 'left' ? -8 : 8) : 0;
   if (half * 2 >= (vertical ? pw : ph) && fits(side)) {
     const start = side === 'bottom' || side === 'right';
     const left = vertical ? x - half : start ? rect.right : 0;
@@ -55,7 +71,11 @@ function positionPanel(
     });
     pane.style.position = 'static';
   } else {
-    Object.assign(box.style, { inset: '0 auto auto 0', height: '100%', width: '100%' });
+    Object.assign(box.style, {
+      inset: '0 auto auto 0',
+      height: '100%',
+      width: '100%',
+    });
     const left = vertical ? x - pw / 2 : side === 'right' ? rect.right : rect.left - pw;
     const top = vertical ? (side === 'top' ? rect.top - ph : rect.bottom) : y - ph / 2;
     // CDK pushes overflow by whole pixels, retaining the fractional
@@ -70,25 +90,30 @@ function positionPanel(
   pane.style.transform = 'translate' + (vertical ? 'Y' : 'X') + '(' + shift + 'px)';
 }
 
-function attach(host: HTMLElement, initial: NeuTooltipOptions, allocate: (key: string) => string) {
+function attach(host: HTMLElement, initial: NeuTooltipOptions, context: AppContext) {
+  const allocate = (key: string) => nextNeuId(context.app, key);
   const id = allocate('neu-tooltip-');
-  if (
+  const addedTabIndex =
     !/^(a|button|input|select|textarea|details|summary)$/i.test(host.tagName) &&
-    !host.hasAttribute('tabindex')
-  )
-    host.tabIndex = 0;
+    !host.hasAttribute('tabindex');
+  if (addedTabIndex) host.tabIndex = 0;
   let options = initial;
+  const config = () => (typeof options === 'string' ? { text: options } : options);
   let timeout: ReturnType<typeof setTimeout> | undefined;
   let close: (() => void) | undefined;
+  let refresh: (() => void) | undefined;
   const events = new AbortController();
+  let overHost = false;
+  let overTip = false;
   function detach() {
+    overTip = false;
     clearTimeout(timeout);
+    refresh = undefined;
     close?.();
     close = undefined;
   }
   function show() {
-    const config = typeof options === 'string' ? { text: options } : options;
-    if (!config.text || config.disabled) return;
+    if (config().disabled || (!config().text && !config().template)) return;
     clearTimeout(timeout);
     if (close) return;
     const append = (el: HTMLElement, name: string, cls: string) => {
@@ -112,58 +137,111 @@ function attach(host: HTMLElement, initial: NeuTooltipOptions, allocate: (key: s
     const tip = append(pane, 'neu-tooltip-overlay', 'neu-tooltip');
     tip.setAttribute('role', 'tooltip');
     tip.id = id;
-    append(tip, 'span', 'neu-tooltip__text').textContent = config.text;
-    host.setAttribute('aria-describedby', id);
+    tip.addEventListener('mouseenter', () => {
+      overTip = true;
+      clearTimeout(timeout);
+    });
+    tip.addEventListener('mouseleave', () => {
+      overTip = false;
+      hide();
+    });
+    const body = append(tip, 'span', 'neu-tooltip__text');
+    const descriptions = () =>
+      (host.getAttribute('aria-describedby') ?? '').split(/\s+/).filter(Boolean);
+    let rich = false;
+    const position = () => positionPanel(host, box, pane, config().position ?? 'top');
+    let observer: ResizeObserver | undefined;
+    refresh = () => {
+      const { template, text, disabled } = config();
+      if (disabled || (!template && !text)) return detach();
+      if (template) {
+        if (!rich) body.textContent = '';
+        const node = h(TooltipContent, { template });
+        node.appContext = context;
+        render(node, body);
+      } else {
+        if (rich) render(null, body);
+        body.textContent = text!;
+      }
+      if (template && !rich) {
+        observer = new ResizeObserver(position);
+        observer.observe(body);
+        observer.observe(host);
+      } else if (!template) observer?.disconnect();
+      rich = !!template;
+      const ids = descriptions();
+      if (!ids.includes(id)) host.setAttribute('aria-describedby', [...ids, id].join(' '));
+      position();
+    };
     box.showPopover?.();
-    const position = () => positionPanel(host, box, pane, config.position ?? 'top');
-    position();
     window.addEventListener('resize', position);
     window.addEventListener('scroll', position, true);
+    document.addEventListener('keydown', escape);
     close = () => {
+      observer?.disconnect();
       window.removeEventListener('resize', position);
       window.removeEventListener('scroll', position, true);
-      host.removeAttribute('aria-describedby');
+      document.removeEventListener('keydown', escape);
+      const ids = descriptions().filter((token) => token !== id);
+      if (ids.length) host.setAttribute('aria-describedby', ids.join(' '));
+      else host.removeAttribute('aria-describedby');
+      if (rich) render(null, body);
       box.remove();
       if (!root.childElementCount) root.remove();
     };
+    refresh();
+  }
+  function escape(event: KeyboardEvent) {
+    if (event.key !== 'Escape' || !close) return;
+    if (host.contains(event.target as Node)) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    detach();
   }
   function hide() {
     clearTimeout(timeout);
-    timeout = setTimeout(detach, 100);
+    if (!overHost && !overTip && !host.matches(':focus')) timeout = setTimeout(detach, 100);
   }
-  for (const event of ['mouseenter', 'focus'])
-    host.addEventListener(event, show, { signal: events.signal });
-  for (const event of ['mouseleave', 'blur'])
-    host.addEventListener(event, hide, { signal: events.signal });
+  const listener = { signal: events.signal };
   host.addEventListener(
-    'keydown',
-    (e) => {
-      if (e.key === 'Escape' && close) {
-        e.preventDefault();
-        e.stopPropagation();
-        detach();
-      }
+    'mouseenter',
+    () => {
+      overHost = true;
+      show();
     },
-    { signal: events.signal },
+    listener,
   );
+  host.addEventListener(
+    'mouseleave',
+    () => {
+      overHost = false;
+      hide();
+    },
+    listener,
+  );
+  host.addEventListener('focus', show, listener);
+  host.addEventListener('blur', hide, listener);
+  host.addEventListener('keydown', escape, { signal: events.signal });
   return {
     update: (v: NeuTooltipOptions) => {
+      // Plain hints keep their original description until dismissal (e.g. Nav expands).
+      const hadTemplate = !!config().template;
       options = v;
+      if (config().disabled) detach();
+      else if (hadTemplate || config().template) refresh?.();
     },
     dispose: () => {
       events.abort();
       detach();
+      if (addedTabIndex && host.tabIndex === 0) host.removeAttribute('tabindex');
     },
   };
 }
 const controllers = new WeakMap<HTMLElement, ReturnType<typeof attach>>();
 export const vNeuTooltip: ObjectDirective<HTMLElement, NeuTooltipOptions> = {
   mounted(el, { value, instance }) {
-    const app = instance!.$.appContext.app;
-    controllers.set(
-      el,
-      attach(el, value, (key) => nextNeuId(app, key)),
-    );
+    controllers.set(el, attach(el, value, instance!.$.appContext));
   },
   updated(el, { value }) {
     controllers.get(el)?.update(value);
