@@ -1,3 +1,5 @@
+import { h } from 'vue';
+import type { NeuTooltipOptions, NeuTooltipTemplate } from '@neural-ui/vue';
 import { NeuSelect, NeuTable, type NeuTableQuery } from '@neural-ui/vue';
 import '@neural-ui/vue/style.css';
 
@@ -60,3 +62,15 @@ function useSearch(state: NeuUrlState) {
   // @ts-expect-error clearParams only accepts a history flag
   state.clearParams(['q']);
 }
+
+const hint: NeuTooltipTemplate = () => h('strong', 'Details');
+const hints: NeuTooltipOptions[] = [
+  'Details',
+  { text: 'Details', disabled: false },
+  { template: hint, position: 'right' },
+  // @ts-expect-error A template must return Vue nodes, not be a raw HTML string.
+  { template: '<strong>Details</strong>' },
+  // @ts-expect-error Either text or template is required.
+  { position: 'left' },
+];
+void hints;

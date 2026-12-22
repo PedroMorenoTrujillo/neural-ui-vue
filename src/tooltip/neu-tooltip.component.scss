@@ -4,7 +4,17 @@
 
 .neu-tooltip {
   display: block;
+  position: relative;
+  pointer-events: auto;
   animation: neu-tooltip-in 150ms ease forwards;
+}
+
+/* Cover the 8px gap during a slow pointer move without changing panel geometry. */
+.neu-tooltip::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  z-index: -1;
 }
 
 .neu-tooltip__text {
@@ -21,6 +31,11 @@
   white-space: normal;
   max-width: min(280px, calc(100vw - 16px));
   overflow-wrap: anywhere;
+}
+
+.neu-tooltip__text img {
+  max-width: 100%;
+  height: auto;
 }
 
 @keyframes neu-tooltip-in {
