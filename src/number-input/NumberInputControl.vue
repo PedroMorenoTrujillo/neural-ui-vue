@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { shallowRef, ref, computed, onBeforeUnmount, inject } from 'vue';
+import { currencyDraft, currencyOffset, type CurrencySymbols } from './currency-edit';
 import { NEURAL_LOCALE } from '../foundation/locale';
 import { useNeuId } from '../internal/id';
 import { vLiveValue } from '../internal/native-state';
@@ -12,13 +13,7 @@ type ParseResult =
   | { readonly state: 'valid'; readonly value: number | null }
   | { readonly state: 'incomplete' | 'invalid' };
 
-interface NumberSymbols {
-  readonly decimal: string;
-  readonly group: string;
-  readonly minus: string;
-  readonly plus: string;
-  readonly digits: ReadonlyMap<string, string>;
-  readonly removableAffixes: readonly string[];
+interface NumberSymbols extends CurrencySymbols {
   readonly primaryGroupSize: number;
   readonly secondaryGroupSize: number;
 }
@@ -132,6 +127,7 @@ const editDraft = shallowRef<{
 } | null>(null);
 let destroyed = false;
 const formatter = computed(() => createFormatter(props.formatOptions));
+const currency = computed(() => props.formatOptions.style === 'currency');
 const numberSymbols = computed(() => collectNumberSymbols(formatter.value));
 const resolvedMin = computed<number | null>(() => {
   const minimum = props.min;
@@ -174,18 +170,59 @@ const hostClasses = computed(() => ({
   'neu-number-input--sm': props.size === 'sm',
   'neu-number-input--lg': props.size === 'lg',
 }));
+function setCurrencyText(input: HTMLInputElement, text: string) {
+  const previous = input.value;
+  if (previous === text) return;
+  const offset = (index: number | null) =>
+    currencyOffset(previous, index ?? previous.length, text, numberSymbols.value.decimal);
+  const start = offset(input.selectionStart);
+  const end = offset(input.selectionEnd);
+  const direction = input.selectionDirection ?? 'none';
+  input.value = text;
+  input.setSelectionRange(start, end, direction);
+}
+
+// Enter, reset or an external model update can format the field without moving focus.
+function prepareCurrencyEdit() {
+  if (!currency.value || isInteractionBlocked.value) return;
+  const baseValue = committedValue.value;
+  if (editDraft.value && Object.is(editDraft.value.baseValue, baseValue)) return;
+  const rawText = editableText(baseValue);
+  setCurrencyText(nativeInput.value!, rawText);
+  editDraft.value = { rawText, baseValue };
+}
 function onInput(event: Event): void {
   if (destroyed || isInteractionBlocked.value) return;
-  const rawText = (event.target as HTMLInputElement).value;
+  const input = event.target as HTMLInputElement;
+  const rawText = input.value;
   const before = committedValue.value;
-  const parsed = parse(rawText);
+  const symbols = numberSymbols.value;
+  const candidate = currency.value
+    ? currencyDraft(rawText, symbols, formatter.value.resolvedOptions().maximumFractionDigits ?? 0)
+    : rawText;
+  const parsed: ParseResult = candidate === null ? { state: 'invalid' } : parse(candidate);
+  if (currency.value && parsed.state === 'invalid') {
+    setCurrencyText(input, displayValue.value);
+    dispatch('inputDetail', { rawText, value: before, state: 'invalid' });
+    return;
+  }
   if (parsed.state === 'valid' && !Object.is(parsed.value, before)) model.value = parsed.value;
   const committed = parsed.state === 'valid' ? parsed.value : before;
-  editDraft.value = { rawText, baseValue: committed };
+  let draft = candidate ?? rawText;
+  if (currency.value) {
+    if (parsed.state === 'valid') draft = draft.replaceAll(symbols.group, '');
+    setCurrencyText(input, draft);
+  }
+  editDraft.value = { rawText: draft, baseValue: committed };
   dispatch('inputDetail', { rawText, value: committed, state: parsed.state });
 }
 function onKeyDown(event: KeyboardEvent): void {
   if (isInteractionBlocked.value) return;
+  // Preserve the spinbutton bounds shortcuts outside currency text editing.
+  if (currency.value && (event.key === 'Home' || event.key === 'End')) {
+    prepareCurrencyEdit();
+    return;
+  }
   if (event.key === 'ArrowUp') {
     event.preventDefault();
     increment();
@@ -214,6 +251,13 @@ function decrement(): void {
 function onFocus(): void {
   const input = nativeInput.value!;
   _focused.value = true;
+  if (currency.value) {
+    // Let native select() finish before mapping its selection to the shorter draft.
+    queueMicrotask(() => {
+      if (!destroyed && input.matches(':focus')) prepareCurrencyEdit();
+    });
+    return;
+  }
   const committed = committedValue.value;
   // Native select() may focus before setting its selection. Rewriting value here
   // cancels that selection; a deferred rewrite can cancel a later select-all too.
@@ -406,6 +450,7 @@ defineExpose({
         :aria-describedby="(ariaDescribedBy || undefined) ?? undefined"
         :disabled="disabled"
         v-live-value="displayValue"
+        @beforeinput="prepareCurrencyEdit()"
         @input="onInput($event)"
         @keydown="onKeyDown($event)"
         @focus="onFocus()"
